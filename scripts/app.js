@@ -1,8 +1,18 @@
-import { SITE_CONTENT } from './content.js?v=2';
-import { clamp, easeOutCubic, lerp, range } from './scroll-math.js?v=2';
-import { drive, fitText, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js?v=2';
+import { SITE_CONTENT } from './content.js?v=4';
+import { MOVIE_POSTERS } from './posters.js?v=4';
+import { clamp, easeOutCubic, range } from './scroll-math.js?v=4';
+import { drive, fitText, onFrame, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js?v=4';
+import { createRotundaWell } from './rotunda-well.js?v=4';
 
-const { brand, stage: stageCfg, pipeline: pipeCfg } = SITE_CONTENT;
+const { brand, pipeline: pipeCfg } = SITE_CONTENT;
+
+function setupHeroVideo() {
+  const film = document.querySelector('[data-hero-video]');
+  if (!film) return;
+  const ready = () => film.classList.add('is-ready');
+  if (film.readyState >= 3) ready();
+  else film.addEventListener('canplay', ready, { once: true });
+}
 
 function setupNavigation() {
   const dockButtons = [...document.querySelectorAll('[data-nav]')];
@@ -40,56 +50,140 @@ function setupNavigation() {
   }
 }
 
-function setupOpticalStage() {
-  const stageEl = document.getElementById('stage');
+function setupPosterInspector() {
+  const modal = document.querySelector('[data-poster-modal]');
+  const img = document.querySelector('[data-inspector-img]');
+  const titleEl = document.querySelector('[data-inspector-title]');
+  const metaEl = document.querySelector('[data-inspector-meta]');
+  const closeBtn = document.querySelector('[data-inspector-close]');
+  const prevBtn = document.querySelector('[data-inspector-prev]');
+  const nextBtn = document.querySelector('[data-inspector-next]');
+  if (!modal) return () => {};
+
+  let current = 0;
+
+  const renderPoster = (idx) => {
+    current = (idx + MOVIE_POSTERS.length) % MOVIE_POSTERS.length;
+    const item = MOVIE_POSTERS[current];
+    if (img) {
+      img.src = item.poster;
+      img.alt = `${item.title} (${item.year}) official poster`;
+    }
+    if (titleEl) titleEl.textContent = item.title;
+    if (metaEl) {
+      metaEl.textContent = `${String(current + 1).padStart(2, '0')} / ${MOVIE_POSTERS.length} · ${item.year} · ${item.quality}`;
+    }
+  };
+
+  const openPoster = (idx = 0) => {
+    renderPoster(idx);
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+  };
+
+  const close = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+  };
+
+  closeBtn?.addEventListener('click', close);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) close();
+  });
+  prevBtn?.addEventListener('click', () => renderPoster(current - 1));
+  nextBtn?.addEventListener('click', () => renderPoster(current + 1));
+  window.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') renderPoster(current - 1);
+    if (e.key === 'ArrowRight') renderPoster(current + 1);
+  });
+
+  return openPoster;
+}
+
+function setupRotundaStage(openPoster) {
+  const stageEl = document.getElementById('rotunda');
   if (!stageEl) return;
 
-  const layers = Object.fromEntries(
-    [...stageEl.querySelectorAll('[data-layer]')].map((el) => [el.dataset.layer, el]),
-  );
-  const titleEl = stageEl.querySelector('.stage-title');
-  const playerImg = stageEl.querySelector('[data-device-player]');
-  const hudDepth = stageEl.querySelector('[data-stage-hud-r]');
-  const beats = stageCfg.beats;
+  const canvas = stageEl.querySelector('[data-rotunda-canvas]');
+  const chamberFloor = stageEl.querySelector('[data-chamber-floor]');
+  const apron = stageEl.querySelector('[data-well-apron]');
+  const depthEl = stageEl.querySelector('[data-well-depth]');
+  const pullBtn = stageEl.querySelector('[data-pull-featured]');
 
-  drive(stageEl, (p) => {
-    const settle = easeOutCubic(range(p, ...beats.settle));
-    const titleIn = easeOutCubic(range(p, ...beats.titleIn));
-    const titleOut = range(p, ...beats.titleOut);
-    const rise = easeOutCubic(range(p, ...beats.deviceRise));
-    const swap = easeOutCubic(range(p, ...beats.screenSwap));
-    const exit = range(p, ...beats.exit);
+  const well = canvas
+    ? createRotundaWell({
+        canvas,
+        posters: MOVIE_POSTERS,
+        onSelectPoster: (_item, index) => openPoster(index),
+      })
+    : null;
 
-    if (layers.backdrop) {
-      const y = lerp(0, -6, p) - exit * 10;
-      const scale = lerp(1.12, 1.0, settle);
-      layers.backdrop.style.transform = `translate3d(0, ${y.toFixed(2)}vh, 0) scale(${scale.toFixed(4)})`;
+  let currentP = 0;
+
+  pullBtn?.addEventListener('click', () => {
+    const idx = Math.floor(clamp(currentP, 0, 0.99) * MOVIE_POSTERS.length);
+    openPoster(idx);
+  });
+
+  drive(stageEl, (p, _rect, _vh, reduced) => {
+    currentP = p;
+    well?.update(p, reduced);
+
+    if (depthEl) {
+      const meters = Math.round(clamp(range(p, 0, 0.85)) * 120);
+      depthEl.textContent = `WELL DEPTH · ${meters}M / 120M`;
     }
 
-    if (titleEl) {
-      titleEl.style.opacity = String(clamp(titleIn, 0.25, 1) * (1 - titleOut));
-      titleEl.style.letterSpacing = `${lerp(0.22, -0.03, titleIn).toFixed(4)}em`;
-      titleEl.style.filter = titleIn < 0.99 ? `blur(${((1 - titleIn) * 6).toFixed(2)}px)` : '';
+    if (chamberFloor) {
+      const baseOp = easeOutCubic(range(p, 0.68, 0.86));
+      chamberFloor.style.opacity = String(baseOp * 0.72);
     }
 
-    if (layers.device) {
-      const y = lerp(24, 0, rise) - exit * 38;
-      const scale = lerp(0.92, 1, rise);
-      layers.device.style.transform = `translate3d(0, ${y.toFixed(2)}vh, 0) scale(${scale.toFixed(4)})`;
-      layers.device.style.opacity = String(clamp(rise * 1.4, 0.25, 1) * (1 - exit * 0.85));
+    if (apron) {
+      const exit = range(p, 0.84, 1.0);
+      apron.style.transform = `translate3d(0, ${(-exit * 105).toFixed(2)}svh, 0)`;
     }
+  });
 
-    if (playerImg) {
-      playerImg.style.opacity = String(swap);
+  // Gentle ambient well drift on screen even between wheel ticks when motion is allowed
+  onFrame((_time, reduced) => {
+    if (reduced || !well) return;
+    const rect = stageEl.getBoundingClientRect();
+    if (rect.bottom > 0 && rect.top < window.innerHeight) {
+      well.update(currentP, false);
     }
+  });
+}
 
-    if (layers.ground) {
-      layers.ground.style.transform = `translate3d(0, ${(-exit * 105).toFixed(2)}svh, 0)`;
-    }
+function buildReelCards(openPoster) {
+  const track = document.querySelector('[data-reel-track]');
+  const totalEl = document.querySelector('[data-reel-total]');
+  if (!track) return;
 
-    if (hudDepth) {
-      hudDepth.textContent = `STAGE DEPTH · ${Math.round(p * 100)}%`;
-    }
+  const featured = MOVIE_POSTERS.slice(0, 8);
+  if (totalEl) totalEl.textContent = String(featured.length).padStart(2, '0');
+
+  featured.forEach((item, i) => {
+    const li = document.createElement('li');
+    li.className = 'reel__card';
+    li.setAttribute('data-reel-card', '');
+    li.innerHTML = `
+      <button type="button" class="reel__card-btn" data-open-poster="${i}">
+        <figure>
+          <div class="reel__frame">
+            <img src="${item.poster}" alt="${item.title} (${item.year}) poster" width="360" height="540" loading="eager" decoding="async" />
+          </div>
+          <figcaption class="reel__meta">
+            <div class="reel__cap">${String(i + 1).padStart(2, '0')} · ${item.title}</div>
+            <p class="reel__metric hud">${item.year} · ${item.quality}</p>
+          </figcaption>
+        </figure>
+      </button>
+    `;
+    li.querySelector('[data-open-poster]')?.addEventListener('click', () => openPoster(i));
+    track.appendChild(li);
   });
 }
 
@@ -126,7 +220,7 @@ function setupReelStage() {
       if (imgs[i]) {
         imgs[i].style.transform = reduced
           ? 'none'
-          : `translate3d(${(off * -44).toFixed(1)}px, 0, 0) scale(1.12)`;
+          : `translate3d(${(off * -42).toFixed(1)}px, 0, 0) scale(1.12)`;
       }
 
       if (absOff < best) {
@@ -224,13 +318,13 @@ async function hydrateReleaseMetadata() {
     const sizeLabel = apk?.size ? `${sizeKb} KB (${apk.size.toLocaleString('en-US')} bytes)` : brand.sizeFallback;
     const url = apk?.browser_download_url || brand.apkUrlFallback;
 
-    if (tagPill) tagPill.textContent = `${tag} · Android Release`;
+    if (tagPill) tagPill.textContent = `${tag} · Android Cinema Well`;
     if (heroCta) heroCta.textContent = `Get APK · ${tag}`;
     if (heroLeft && sizeKb) heroLeft.textContent = `${sizeKb} KB SIGNED APK`;
     if (installCta) installCta.textContent = `Download MultiMovies ${tag} APK`;
     if (specTag) specTag.textContent = `${tag} (${brand.buildFallback})`;
     if (specSize) specSize.textContent = sizeLabel;
-    if (notesTitle) notesTitle.textContent = `${tag} Build Manifest`;
+    if (notesTitle) notesTitle.textContent = `${tag} Liquid Glass Shell`;
     apkLinks.forEach((a) => (a.href = url));
     if (statusEl) statusEl.textContent = `GITHUB RELEASES · ${tag.toUpperCase()} VERIFIED`;
   } catch {
@@ -241,8 +335,11 @@ async function hydrateReleaseMetadata() {
 function init() {
   startScroll();
   watchReveals(document);
+  setupHeroVideo();
   setupNavigation();
-  setupOpticalStage();
+  const openPoster = setupPosterInspector();
+  buildReelCards(openPoster);
+  setupRotundaStage(openPoster);
   setupReelStage();
   setupPipelineStage();
   setupCopyChecksum();

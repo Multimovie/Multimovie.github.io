@@ -5,10 +5,10 @@
     <script>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#05070c" />
-    <title>MultiMovies for Android — Direct MovieNation Streaming APK</title>
+    <title>MultiMovies for Android — Rotunda Cinema Well &amp; Direct APK</title>
     <meta
       name="description"
-      content="MultiMovies v2.7 Android APK pairs direct MovieNation playback with ad-stripped WebView guards, 32dp Liquid Glass dock navigation, and pushed GitHub release updates."
+      content="MultiMovies v2.7 Android APK pairs a 3D cylindrical MovieNation poster well with ad-stripped WebView streaming, a 32dp Liquid Glass dock, and pushed GitHub updates."
     />
     <link rel="icon" type="image/png" href="assets/app-icon.png" />
     <link rel="apple-touch-icon" href="assets/app-icon-512.png" />
@@ -20,8 +20,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css" />
-    <link rel="stylesheet" href="styles/tokens.css?v=2" />
-    <link rel="stylesheet" href="styles/main.css?v=2" />
+    <link rel="stylesheet" href="styles/tokens.css?v=4" />
+    <link rel="stylesheet" href="styles/main.css?v=4" />
     <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js" defer></script>
   </head>
   <body>
@@ -33,19 +33,19 @@
           </svg>
           <span>Home</span>
         </button>
-        <button type="button" class="dock-btn" data-nav="stage" aria-label="Optical Stage">
+        <button type="button" class="dock-btn" data-nav="rotunda" aria-label="3D Rotunda Well">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="6" y="3.5" width="12" height="17" rx="2.4" stroke="currentColor" stroke-width="1.7" />
-            <circle cx="12" cy="17.2" r="0.9" fill="currentColor" />
+            <ellipse cx="12" cy="6.5" rx="7" ry="2.6" stroke="currentColor" stroke-width="1.6" />
+            <path d="M5 6.5v11c0 1.44 3.13 2.6 7 2.6s7-1.16 7-2.6v-11" stroke="currentColor" stroke-width="1.6" />
           </svg>
-          <span>Glass</span>
+          <span>Well</span>
         </button>
-        <button type="button" class="dock-btn" data-nav="reel" aria-label="Feature Reel">
+        <button type="button" class="dock-btn" data-nav="reel" aria-label="Movie Posters">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect x="3.5" y="5.5" width="7" height="13" rx="1.6" stroke="currentColor" stroke-width="1.6" />
             <rect x="13.5" y="5.5" width="7" height="13" rx="1.6" stroke="currentColor" stroke-width="1.6" />
           </svg>
-          <span>Reel</span>
+          <span>Posters</span>
         </button>
         <button type="button" class="dock-btn" data-nav="pipeline" aria-label="Playback Path">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -66,23 +66,36 @@
     </div>
 
     <main>
-      <!-- 1. Hero exhibition lockup -->
+      <!-- 1. Looping Omni 1.2 Flash Rotunda Video Hero -->
       <section class="hero" id="cinema" aria-labelledby="hero-title">
         <div class="hero__media" aria-hidden="true">
           <picture>
             <source media="(orientation: portrait)" srcset="assets/flow-hero-m.webp" />
             <img
-              src="assets/flow-hero-d.webp"
+              class="hero__poster"
+              src="assets/rotunda-loop-poster.webp"
               alt=""
-              width="1600"
-              height="900"
+              width="1280"
+              height="720"
               fetchpriority="high"
               decoding="async"
             />
           </picture>
-          <div class="hero__veil-base"></div>
+          <video
+            class="hero__film"
+            data-hero-video
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster="assets/rotunda-loop-poster.webp"
+            aria-hidden="true"
+          >
+            <source src="assets/rotunda-loop.webm" type="video/webm" />
+            <source src="assets/rotunda-loop.mp4" type="video/mp4" />
+          </video>
           <div class="hero__veil-v"></div>
-          <div class="hero__veil-h"></div>
         </div>
 
         <div class="hero__inner">
@@ -97,16 +110,16 @@
               />
               <span class="brand-lockup__name">MultiMovies</span>
             </div>
-            <span class="brand-lockup__kicker" data-live-tag-pill>v2.7 · Android Release</span>
+            <span class="brand-lockup__kicker" data-live-tag-pill>v2.7 · Android Cinema Well</span>
           </div>
 
           <h1 id="hero-title" class="hero__title">
-            Pocket cinema,
-            <em class="serif">unfiltered.</em>
+            Twenty posters.
+            <em class="serif">One rotunda.</em>
           </h1>
 
           <p class="hero__sub">
-            Direct MovieNation playback inside a 32dp Liquid Glass dock for Android — zero redirect traps, pushed GitHub upgrades.
+            Descend down MultiMovies' 3D MovieNation shaft — ad-stripped direct playback inside a 32dp Liquid Glass dock for Android.
           </p>
 
           <div class="hero__actions">
@@ -118,8 +131,8 @@
             >
               <span data-hero-cta-label>Get APK · v2.7</span>
             </a>
-            <button type="button" class="text-cta" data-scroll-to="#stage">
-              Enter optical stage &darr;
+            <button type="button" class="text-cta" data-scroll-to="#rotunda">
+              Descend the well &darr;
             </button>
           </div>
         </div>
@@ -128,169 +141,73 @@
           <span class="hud" data-hero-left>283 KB SIGNED APK</span>
           <div class="hud hero__scroll-hint" aria-hidden="true">
             <strong>Scroll</strong>
-            <span>To Enter Theatre</span>
+            <span>To Fall Down Shaft</span>
           </div>
           <span class="hud">ANDROID 5.0+ · API 21</span>
         </div>
       </section>
 
-      <!-- 2. Pinned optical layer depth showcase -->
-      <section class="stage stage--layers" id="stage" aria-labelledby="stage-title">
+      <!-- 2. Pinned 3D Cylindrical Movie Poster Well (Three.js + Raycaster) -->
+      <section class="stage stage--rotunda" id="rotunda" aria-labelledby="rotunda-title">
         <div class="stage__pin">
-          <div class="stage-hud-row" aria-hidden="true">
-            <span class="hud" data-stage-hud-l>DOCK HEIGHT · 32DP</span>
-            <span class="hud" data-stage-hud-r>STAGE DEPTH · 0%</span>
-          </div>
+          <canvas
+            class="rotunda-canvas"
+            data-rotunda-canvas
+            aria-label="Interactive 3D cylinder of live MovieNation posters. Scroll to descend, drag sideways to spin, or tap a poster to inspect."
+          ></canvas>
 
-          <div class="layer" data-layer="backdrop" aria-hidden="true">
+          <div class="rotunda-chamber-floor" data-chamber-floor aria-hidden="true">
             <picture>
               <source media="(orientation: portrait)" srcset="assets/flow-prism-m.webp" />
-              <img
-                class="layer__img"
-                src="assets/flow-prism-d.webp"
-                alt=""
-                width="1600"
-                height="900"
-                decoding="async"
-              />
+              <img src="assets/rotunda-chamber.webp" alt="" width="1280" height="720" decoding="async" />
             </picture>
-            <div class="layer__scrim"></div>
+            <div class="rotunda-chamber-scrim"></div>
           </div>
 
-          <div class="stage-title-wrap">
-            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>01 · Optical Framing</p>
-            <h2 id="stage-title" class="stage-title">
-              One glass shell.<br />
-              <em class="serif">Zero</em> noise.
-            </h2>
-          </div>
+          <div class="rotunda-vignette" aria-hidden="true"></div>
 
-          <div class="layer layer--device" data-layer="device">
-            <div class="device-shell">
-              <div class="device-screen">
-                <img
-                  src="assets/screen-home.webp"
-                  alt="MultiMovies Android Home screen with 32dp Liquid Glass Dock"
-                  width="720"
-                  height="1600"
-                  decoding="async"
-                />
-                <img
-                  class="device-screen__player"
-                  data-device-player
-                  src="assets/screen-player.webp"
-                  alt="MultiMovies fullscreen ad-stripped playback overlay"
-                  width="1600"
-                  height="720"
-                  decoding="async"
-                />
+          <div class="rotunda-hud">
+            <div class="rotunda-hud__top">
+              <div>
+                <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>01 · Cylindrical Gallery</p>
+                <h2 id="rotunda-title" class="rotunda-title">
+                  Fall down <em class="serif">the shaft.</em>
+                </h2>
               </div>
+              <span class="hud" data-well-depth>WELL DEPTH · 0M / 120M</span>
+            </div>
+
+            <div class="rotunda-hud__bottom">
+              <span class="hud">TAP ANY 3D POSTER TO PULL OFF THE WALL</span>
+              <button type="button" class="rotunda-pull-btn" data-pull-featured>
+                Inspect active poster &rarr;
+              </button>
             </div>
           </div>
 
-          <div class="layer layer--apron" data-layer="ground" aria-hidden="true">
+          <div class="layer--apron" data-well-apron aria-hidden="true">
             <div class="apron"></div>
           </div>
         </div>
       </section>
 
-      <!-- 3. Pinned sideways feature reel -->
+      <!-- 3. Pinned Sideways Live MovieNation Poster Reel -->
       <section class="stage stage--reel" id="reel" aria-labelledby="reel-title">
         <div class="stage__pin reel">
           <div class="reel__intro">
-            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>02 · Interface Cuts</p>
-            <h2 id="reel-title" class="display-h2">Four cuts of a quiet theatre.</h2>
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>02 · Live MovieNation Feed</p>
+            <h2 id="reel-title" class="display-h2">Pull any poster from the wall.</h2>
             <p class="reel__count hud" aria-hidden="true">
-              <span class="now" data-reel-now>01</span> / 04
+              <span class="now" data-reel-now>01</span> / <span data-reel-total>08</span>
               <span class="bar"><span data-reel-bar></span></span>
             </p>
           </div>
 
-          <ol class="reel__track" data-reel-track>
-            <li class="reel__card" data-reel-card>
-              <figure>
-                <div class="reel__frame">
-                  <img
-                    src="assets/screen-home.webp"
-                    alt="MultiMovies Android Home tab showing Liquid Glass floating navigation bar."
-                    width="720"
-                    height="1600"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption class="reel__meta">
-                  <div class="reel__cap">01 · Liquid Glass Dock</div>
-                  <p class="reel__metric hud">32dp capsule · 24px blur</p>
-                  <p class="reel__desc">Thumb-zone pill bar syncs Home, Explore, Search, and Library above Android gesture insets.</p>
-                </figcaption>
-              </figure>
-            </li>
-
-            <li class="reel__card" data-reel-card>
-              <figure>
-                <div class="reel__frame reel__frame--contain">
-                  <img
-                    src="assets/screen-player.webp"
-                    alt="MultiMovies fullscreen player interface streaming Eetha directly with clean header pills."
-                    width="1600"
-                    height="720"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption class="reel__meta">
-                  <div class="reel__cap">02 · Ad-Stripped Stream</div>
-                  <p class="reel__metric hud">0 pop-ups · injected DOM rules</p>
-                  <p class="reel__desc">MovieNation embeds play straight inside the viewport while redirect scripts and banners stay blocked.</p>
-                </figcaption>
-              </figure>
-            </li>
-
-            <li class="reel__card" data-reel-card>
-              <figure>
-                <div class="reel__frame">
-                  <img
-                    src="assets/flow-prism-m.webp"
-                    alt="Anodized optical glass prism refracting a crimson projection beam on dark obsidian."
-                    width="1080"
-                    height="1920"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption class="reel__meta">
-                  <div class="reel__cap">03 · Featherweight Shell</div>
-                  <p class="reel__metric hud">283 KB APK · 0 native libs</p>
-                  <p class="reel__desc">Removes redundant native player overhead so cold launch completes fast on modest hardware.</p>
-                </figcaption>
-              </figure>
-            </li>
-
-            <li class="reel__card" data-reel-card>
-              <figure>
-                <div class="reel__frame">
-                  <img
-                    src="assets/flow-hero-m.webp"
-                    alt="Architectural dark obsidian cinema room with crimson backlit slats."
-                    width="1080"
-                    height="1920"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption class="reel__meta">
-                  <div class="reel__cap">04 · Fullscreen Edge Mode</div>
-                  <p class="reel__metric hud">100svh immersive bars</p>
-                  <p class="reel__desc">System bars hide completely on fullscreen video and stay hidden until you edge-swipe.</p>
-                </figcaption>
-              </figure>
-            </li>
-          </ol>
+          <ol class="reel__track" data-reel-track></ol>
         </div>
       </section>
 
-      <!-- 4. Pinned self-drawing playback pipeline -->
+      <!-- 4. Pinned Self-Drawing Playback Path -->
       <section class="stage stage--drawn" id="pipeline" aria-labelledby="pipeline-title">
         <div class="stage__pin drawn">
           <div class="drawn__inner">
@@ -311,7 +228,6 @@
                 role="img"
                 aria-label="Four-leg MultiMovies request, ad filter, Liquid Glass UI, and APK update path."
               >
-                <!-- Faint baseline route -->
                 <g fill="none" stroke="rgba(243,245,250,0.12)" stroke-width="1.5" stroke-dasharray="4 7">
                   <path d="M70 290 C 135 190, 195 130, 265 145" />
                   <path d="M265 145 C 345 162, 395 305, 470 285" />
@@ -319,7 +235,6 @@
                   <path d="M675 115 C 745 135, 790 230, 835 200" />
                 </g>
 
-                <!-- Active inked legs driven by scroll -->
                 <g fill="none" stroke-width="2.5" stroke-linecap="round">
                   <path data-leg pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="rgba(243,245,250,0.85)" d="M70 290 C 135 190, 195 130, 265 145" />
                   <path data-leg pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#e50922" d="M265 145 C 345 162, 395 305, 470 285" />
@@ -327,7 +242,6 @@
                   <path data-leg pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#e50922" d="M675 115 C 745 135, 790 230, 835 200" />
                 </g>
 
-                <!-- Static landmarks -->
                 <g fill="rgba(243,245,250,0.58)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">
                   <circle cx="70" cy="290" r="4" fill="#f3f5fa" />
                   <text x="58" y="325">01</text>
@@ -341,7 +255,6 @@
                   <text x="814" y="238">APK</text>
                 </g>
 
-                <!-- Scroll rider -->
                 <g data-rider transform="translate(70 290)">
                   <circle r="13" fill="#e50922" opacity="0.28" />
                   <circle r="4.8" fill="#ffffff" />
@@ -352,7 +265,7 @@
             <div class="drawn__step-row">
               <div aria-live="polite">
                 <h3 class="step-title" data-step-title>Resolve MovieNation Catalogue</h3>
-                <p class="step-body" data-step-body>Fetches direct catalog cards and latest release shelves without external scraper hops.</p>
+                <p class="step-body" data-step-body>Fetches live poster feeds and direct watch links straight from movienation.bond without third-party aggregators.</p>
               </div>
               <div class="drawn__bars" aria-hidden="true">
                 <span class="drawn__bar is-active" data-step-bar></span>
@@ -365,7 +278,7 @@
         </div>
       </section>
 
-      <!-- 5. Direct Release & Verify Band -->
+      <!-- 5. Direct Release & App Interface Proof Band -->
       <section class="release-band" id="install" aria-labelledby="install-title">
         <div class="release-band__wrap">
           <div class="release-band__head" data-reveal style="--i: 0">
@@ -373,7 +286,7 @@
               <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>04 · Verified Release</p>
               <h2 id="install-title" class="display-h2">Install straight from GitHub.</h2>
               <p class="release-band__lead">
-                Every APK build is signed with v2+v3 signatures and published directly on GitHub Releases for manual verification or in-app pushed updates.
+                Compiled, v2+v3 APK-signed, and pushed directly via GitHub Releases with verifiable SHA-256 checksums and real in-app screens below.
               </p>
             </div>
             <span class="hud" data-live-status>GITHUB RELEASES · SYNCING</span>
@@ -414,39 +327,46 @@
                   <dd data-spec-size>283 KB (290,070 bytes)</dd>
                 </div>
                 <div class="spec-item">
-                  <dt>Minimum Android</dt>
-                  <dd>Android 5.0 · API 21+</dd>
-                </div>
-                <div class="spec-item">
                   <dt>Stream Source</dt>
                   <dd>movienation.bond</dd>
-                </div>
-                <div class="spec-item">
-                  <dt>Verification</dt>
-                  <dd>v2 + v3 APK Signature</dd>
                 </div>
               </dl>
             </article>
 
             <aside class="release-card" data-reveal style="--i: 2">
               <div>
-                <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Release Notes</p>
-                <h3 class="step-title" style="margin-top: 8px;" data-notes-title>v2.7 Build Manifest</h3>
+                <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>In-App Captures</p>
+                <h3 class="step-title" style="margin-top: 8px;" data-notes-title>v2.7 Liquid Glass Shell</h3>
               </div>
 
-              <ul class="notes-list" data-notes-list>
-                <li>Direct movienation.bond stream playback inside WebView without external downloaders.</li>
-                <li>Request &amp; DOM filter strips pop-up overlays, redirect scripts, and injected player ads.</li>
-                <li>Rebuilt translucent 32dp Liquid Glass dock synced across Home, Explore, Search, and Library.</li>
-                <li>Fullscreen player hides Chrome/Android system bars cleanly until edge-swiped.</li>
-                <li>Built-in Update Tab polls GitHub Releases API to download signed upgrades in-app.</li>
-              </ul>
+              <div class="app-proof-strip">
+                <div class="app-proof-tile">
+                  <img
+                    src="assets/screen-home.webp"
+                    alt="MultiMovies Android Home screen with 32dp Liquid Glass dock"
+                    width="720"
+                    height="1600"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <div class="app-proof-tile app-proof-tile--contain">
+                  <img
+                    src="assets/screen-player.webp"
+                    alt="MultiMovies fullscreen player interface streaming Eetha without pop-up ads"
+                    width="1600"
+                    height="720"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+              </div>
 
               <div class="card-foot">
                 <a class="hud" href="https://github.com/munnighosh965-droid/multimovies/releases" target="_blank" rel="noopener noreferrer">
                   VIEW GITHUB RELEASES &rarr;
                 </a>
-                <span class="hud">OPEN SOURCE BUILD</span>
+                <span class="hud">V2+V3 SIGNED</span>
               </div>
             </aside>
           </div>
@@ -454,17 +374,62 @@
       </section>
     </main>
 
-    <!-- 6. Edge-to-edge measured wordmark closing -->
+    <!-- Pull-out Poster Inspector Modal -->
+    <div
+      class="poster-modal"
+      data-poster-modal
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="inspector-title"
+      aria-hidden="true"
+    >
+      <div class="poster-sheet">
+        <div class="poster-sheet__art">
+          <img src="assets/posters/p01.webp" alt="" data-inspector-img width="360" height="540" />
+        </div>
+        <div class="poster-sheet__body">
+          <div class="poster-sheet__head">
+            <div>
+              <p class="hud" data-inspector-meta>01 / 20 · MOVIENATION HD</p>
+              <h3 id="inspector-title" class="poster-sheet__title" data-inspector-title>Ramayana: Rise of a Legend</h3>
+            </div>
+            <button type="button" class="poster-sheet__close" data-inspector-close aria-label="Close poster inspector">&times;</button>
+          </div>
+
+          <p class="reel__desc" style="font-size: 0.85rem;">
+            Ad-stripped direct playback inside MultiMovies v2.7 WebView without redirect pop-ups or download queues.
+          </p>
+
+          <div class="poster-sheet__actions">
+            <a
+              class="pill-btn pill-btn--primary"
+              style="padding: 10px 18px; font-size: 0.8rem;"
+              data-live-apk-link
+              href="https://github.com/munnighosh965-droid/multimovies/releases/download/v2.7/MultiMovies.apk"
+              download
+            >
+              Watch via APK
+            </a>
+            <div class="poster-sheet__flip">
+              <button type="button" class="mini-pill" data-inspector-prev>&larr; Prev</button>
+              <button type="button" class="mini-pill" data-inspector-next>Next &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Measured Wordmark Closing -->
     <footer class="closing">
       <div class="closing__meta hud">
-        <span>MULTIMOVIES FOR ANDROID · COM.MULTIMOVIES.APP</span>
-        <span>VISUALS BY GOOGLE FLOW NANO BANANA 3</span>
+        <span>MULTIMOVIES ANDROID · COM.MULTIMOVIES.APP</span>
+        <span>OMNI 1.2 FLASH · NANO BANANA 3 · MOVIENATION POSTERS</span>
       </div>
       <div class="closing__wordmark-box">
         <span class="wordmark" data-fit-wordmark>MULTIMOVIES</span>
       </div>
     </footer>
 
-    <script type="module" src="scripts/app.js?v=3"></script>
+    <script type="module" src="scripts/app.js?v=4"></script>
   </body>
 </html>
