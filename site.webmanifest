@@ -1,7 +1,7 @@
 {
   "name": "MultiMovies for Android",
   "short_name": "MultiMovies",
-  "description": "Download MultiMovies v3.20 APK for Android with merged HDPlay4u, MovieNation, and MultiMovies catalogs, pinch-to-zoom curved poster wall, and zero popup ads.",
+  "description": "Download MultiMovies v3.20 APK for Android. Browse HDPlay4u, MovieNation, and MultiMovies titles in a fixed-zoom 3D poster wall — no popups, no ads.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#05070c",

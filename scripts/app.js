@@ -28,12 +28,11 @@ function setupPosterInspector() {
     if (titleEl) titleEl.textContent = item.title;
     const availability = modal.querySelector('[data-inspector-sources]');
     if (availability) {
-      availability.textContent = item.sources.length > 1
-        ? `Recommended: ${item.source}. Highest listed resolution, with HDPlay4u preferred on ties. Available: ${item.sources.join(' / ')}`
-        : `Listed source: ${item.sources[0]}`;
+      availability.textContent =
+        item.sources.length > 1 ? `Available: ${item.sources.join(' / ')}` : `Available: ${item.sources[0]}`;
     }
     if (metaEl) {
-      metaEl.textContent = `${String(current + 1).padStart(2, '0')} / ${MOVIE_POSTERS.length} · ${item.kind} · ${item.year} · ${item.quality}`;
+      metaEl.textContent = `${current + 1} of ${MOVIE_POSTERS.length} — ${item.kind}, ${item.year}`;
     }
   };
 
@@ -95,7 +94,7 @@ function buildReelCards(openPoster) {
           </div>
           <figcaption class="reel__meta">
             <div class="reel__cap"></div>
-            <p class="reel__metric hud">${item.year} · ${item.source}</p>
+            <p class="reel__metric">${item.year} — ${item.source}</p>
           </figcaption>
         </figure>
       </button>
@@ -195,11 +194,11 @@ async function hydrateReleaseMetadata() {
     const buildLabel = buildMatch ? `Build ${buildMatch[1]}` : brand.buildFallback;
     const url = apk?.browser_download_url || brand.apkUrlFallback;
 
-    if (heroCta) heroCta.textContent = `Download APK · ${tag}`;
+    if (heroCta) heroCta.textContent = `Download APK ${tag}`;
     if (installCta) installCta.textContent = `Download MultiMovies ${tag} APK`;
     if (specTag) specTag.textContent = `${tag} (${buildLabel})`;
     if (specSize) specSize.textContent = sizeLabel;
-    if (notesTitle) notesTitle.textContent = `${tag} Liquid Glass Shell`;
+    if (notesTitle) notesTitle.textContent = `${tag} interface`;
     apkLinks.forEach((a) => (a.href = url));
   } catch {
     // Keep the static HTML fallback release info.

@@ -7,5 +7,5 @@
 ## Design System
 - Ground: `#05070c` / `#0b0e16` (`#0e131e` cards)
 - Accent: `#e50922`
-- Typography: `Inter` · `Instrument Serif` (italic emphasis) · `JetBrains Mono` (`tabular-nums`)
+- Typography: `Inter` · `Inter Tight` (display wordmark) · system `monospace` (checksums only)
 - Release Fallback: `v3.20` (`Build 33`, `12.4 MB / 12,978,541 bytes`)
