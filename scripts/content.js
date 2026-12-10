@@ -13,9 +13,4 @@ export const SITE_CONTENT = {
     sourceUrl: 'https://hdplay4u.tv',
     creditsNote: '355 starter posters offline in v3.20; merged catalogs from HDPlay4u, MultiMovies, and MovieNation.',
   },
-
-  reel: {
-    eyebrow: '02 · Movies and shows · All sources',
-    headline: 'Pull any poster off the curve.',
-  },
 };

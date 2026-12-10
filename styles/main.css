@@ -501,43 +501,9 @@ html.js [data-reveal].is-in {
   padding-bottom: 4.5rem;
 }
 
-.reel__intro {
-  padding: 0 20px;
-  position: relative;
-  z-index: 2;
-}
-
-.reel__intro .display-h2 {
-  margin-top: 10px;
-}
-
-.reel__count {
-  margin-top: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.bar {
-  display: inline-block;
-  position: relative;
-  width: 6.5rem;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.bar > span {
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-  transform-origin: left;
-  transform: scaleX(0);
-}
-
 .reel__track {
   display: flex;
   gap: 1rem;
-  margin-top: 1.4rem;
   padding-left: 20px;
   will-change: transform;
   list-style: none;
@@ -595,22 +561,11 @@ html.js [data-reveal].is-in {
 
 @media (min-width: 768px) {
   .reel {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
     padding-bottom: 0;
   }
 
-  .reel__intro {
-    flex: none;
-    width: 34vw;
-    padding-left: 6vw;
-    padding-right: 2.5rem;
-  }
-
   .reel__track {
-    margin-top: 0;
-    padding-left: 0;
+    padding-left: 6vw;
     gap: 1.65rem;
   }
 
@@ -639,27 +594,7 @@ html.js [data-reveal].is-in {
   margin: 0 auto;
 }
 
-.release-band__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.release-band__head .display-h2 {
-  margin-top: 10px;
-}
-
-.release-band__lead {
-  margin-top: 12px;
-  max-width: 540px;
-  color: var(--ink-muted);
-  font-size: 0.95rem;
-}
-
 .release-grid {
-  margin-top: 32px;
   display: grid;
   grid-template-columns: 1fr;
   gap: 18px;

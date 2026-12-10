@@ -1,4 +1,4 @@
-import { SITE_CONTENT } from './content.js?v=11';
+import { SITE_CONTENT } from './content.js?v=12';
 import { MOVIE_POSTERS } from './posters.js?v=10';
 import { clamp, range } from './scroll-math.js?v=7';
 import { drive, fitText, startScroll, watchReveals } from './scroll-engine.js?v=7';
@@ -79,11 +79,9 @@ function setupHeroExploreWall(openPoster) {
 
 function buildReelCards(openPoster) {
   const track = document.querySelector('[data-reel-track]');
-  const totalEl = document.querySelector('[data-reel-total]');
   if (!track || !MOVIE_POSTERS.length) return;
 
   const featured = MOVIE_POSTERS.slice(0, 12);
-  if (totalEl) totalEl.textContent = String(featured.length).padStart(2, '0');
 
   featured.forEach((item, i) => {
     const li = document.createElement('li');
@@ -116,8 +114,6 @@ function setupReelStage() {
   const track = stageEl.querySelector('[data-reel-track]');
   const cards = [...stageEl.querySelectorAll('[data-reel-card]')];
   const imgs = cards.map((card) => card.querySelector('img'));
-  const bar = stageEl.querySelector('[data-reel-bar]');
-  const now = stageEl.querySelector('[data-reel-now]');
 
   drive(stageEl, (p, _rect, _vh, reduced) => {
     const vw = window.innerWidth;
@@ -128,8 +124,6 @@ function setupReelStage() {
     track.style.transform = `translate3d(${(-k * travel).toFixed(1)}px, 0, 0)`;
 
     const rects = cards.map((card) => card.getBoundingClientRect());
-    let nearest = 0;
-    let best = Infinity;
 
     rects.forEach((rect, i) => {
       const off = (rect.left + rect.width / 2 - vw * focus) / vw;
@@ -144,15 +138,7 @@ function setupReelStage() {
           ? 'none'
           : `translate3d(${(off * -42).toFixed(1)}px, 0, 0) scale(1.12)`;
       }
-
-      if (absOff < best) {
-        best = absOff;
-        nearest = i;
-      }
     });
-
-    if (bar) bar.style.transform = `scaleX(${k.toFixed(4)})`;
-    if (now) now.textContent = String(nearest + 1).padStart(2, '0');
   });
 }
 
@@ -185,7 +171,6 @@ function formatApkSize(bytes) {
 }
 
 async function hydrateReleaseMetadata() {
-  const statusEl = document.querySelector('[data-live-status]');
   const heroCta = document.querySelector('[data-hero-cta-label]');
   const installCta = document.querySelector('[data-install-cta]');
   const specTag = document.querySelector('[data-spec-tag]');
@@ -216,9 +201,8 @@ async function hydrateReleaseMetadata() {
     if (specSize) specSize.textContent = sizeLabel;
     if (notesTitle) notesTitle.textContent = `${tag} Liquid Glass Shell`;
     apkLinks.forEach((a) => (a.href = url));
-    if (statusEl) statusEl.textContent = `GITHUB RELEASES · ${tag.toUpperCase()} VERIFIED`;
   } catch {
-    if (statusEl) statusEl.textContent = `GITHUB RELEASES · ${brand.versionFallback.toUpperCase()} READY`;
+    // Keep the static HTML fallback release info.
   }
 }
 
