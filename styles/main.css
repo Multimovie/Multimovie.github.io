@@ -145,11 +145,11 @@ button {
 /* Mobile-First Z-Sandwiched Opening Cover */
 .hero {
   position: relative;
-  min-height: 100svh;
+  min-height: min(100svh, 920px);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 76px 5vw 92px;
+  justify-content: center;
+  padding: clamp(92px, 14vh, 140px) 5vw clamp(68px, 10vh, 112px);
   overflow: hidden;
   isolation: isolate;
 }
@@ -194,7 +194,7 @@ button {
   z-index: 2;
   width: 100%;
   text-align: center;
-  margin-bottom: -5vw;
+  margin-bottom: -2.4vw;
   pointer-events: none;
   will-change: transform, opacity;
 }
@@ -203,8 +203,8 @@ button {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.4rem, 11.4vw, 9.2rem);
-  line-height: 0.92;
+  font-size: clamp(2.15rem, 8.6vw, 6.8rem);
+  line-height: 0.94;
   letter-spacing: -0.045em;
   color: var(--ink);
   text-wrap: balance;
@@ -233,9 +233,9 @@ button {
 .device-phone img {
   width: 100%;
   border-radius: 23px;
-  aspect-ratio: 9 / 19.5;
+  aspect-ratio: 9 / 20;
   object-fit: cover;
-  object-position: top;
+  object-position: center;
 }
 
 .hero-copy-pocket {
@@ -481,7 +481,7 @@ button {
 .device-landscape img {
   width: 100%;
   border-radius: 15px;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 20 / 9;
   object-fit: cover;
 }
 
@@ -707,12 +707,17 @@ button {
   }
 
   .hero {
+    min-height: 100svh;
     justify-content: center;
-    padding: 72px 5vw 96px;
+    padding: 74px 5vw 88px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.15rem, 10.2vw, 4.4rem);
   }
 
   .hero-title-layer {
-    margin-bottom: -18px;
+    margin-bottom: -14px;
   }
 
   .hero-foreground {

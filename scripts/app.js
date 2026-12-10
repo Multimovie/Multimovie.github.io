@@ -286,7 +286,7 @@
       var specSize = document.getElementById('specSize');
       if (specSize && apk.size) {
         var kb = Math.round(apk.size / 1024);
-        specSize.textContent = kb + ' KB (' + apk.size.toLocaleString() + ' bytes)';
+        specSize.textContent = kb + ' KB (' + apk.size.toLocaleString('en-US') + ' bytes)';
       }
     })
     .catch(function () {});
