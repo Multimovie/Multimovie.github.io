@@ -1,9 +1,14 @@
 # MultiMovies Official Website
 
-Mobile-first Rotunda 3D showcase and APK release portal for **MultiMovies for Android** (`com.multimovies.app`), published at [https://multimovie.github.io/](https://multimovie.github.io/).
+Redesigned static showcase and APK release ledger for **MultiMovies for Android** (`com.multimovies.app`), published at [https://multimovie.github.io/](https://multimovie.github.io/).
 
-## Highlights
-- **3D Round Movie-Poster Well Hero (`Three.js`)**: Opens straight inside an 80-panel cylindrical Rotunda wall mapping **48 live `movienation.bond` movie posters** (`p01.webp`–`p48.webp`) onto curved, rounded-corner screens wrapping 360° around mobile and desktop screens
-- **Omni 1.2 Flash Chamber Landing**: Seamless 8-second looping cinema rotunda atmosphere (`rotunda-loop.webm` / `rotunda-loop.mp4`) reveals cleanly at the base of the 3D shaft
-- **Interactive Tap-to-Inspect Pull-Out Drawer**: Tap any poster on the curved 3D wall or in the 12-card sideways reel (`#reel`) to flip across all 48 titles
-- **Thumb-Zone Liquid Glass Navigation & Verified APK**: Translucent bottom dock on mobile and floating top capsule on desktop, synced to live GitHub Releases metadata (`munnighosh965-droid/multimovies`) with SHA-256 verification and real in-app screenshots
+## Key Features
+- **Interactive Viewport Hero**: Switch between `Home feed` (`assets/screen-home.webp`), `Ad-free player` (`assets/screen-player.webp`), and `3D Explore well` (`assets/rotunda-chamber.webp`) alongside verified v3.20 telemetry (`3` live catalogs, `355` offline starter posters, `48 MB` RAM + disk cache, `18` loader workers).
+- **Multi-Source Comparator (`#compare`)**: Compare provider resolution rankings (`4K` down to `CAM` with `HDPlay4u` tie-break) across all multi-source titles indexed in `scripts/posters.js`.
+- **Interactive Ad Filter (`#ad-filter`)**: Draggable pointer and keyboard comparison slider showing stripped betting overlays and popup redirects vs. sanitized MultiMovies playback alongside interception rules.
+- **Catalog & Pinch-to-Zoom 3D Wall (`#wall`)**: Filter all `126` catalog titles across `HDPlay4u`, `MovieNation`, and `MultiMovies`, inspect sources in a native modal, or switch into an inline / fullscreen 3D cylindrical poster wall without zoom button chrome.
+- **Verified GitHub Release Ledger (`#download`)**: Synchronizes live with `munnighosh965-droid/multimovies` releases, with verified `v3.20` (`Build 33`, `12.4 MB / 12,978,541 bytes`, SHA-256) fallback and one-click SHA-256 copy.
+- **Standalone 404 (`404.html`)**: Shared tokens and styles for direct recovery back to `/` or the latest APK.
+
+## License & Design Attribution
+Design tokens and layout constraints informed by [unslop](https://github.com/heydamir/unslop) (CC BY 4.0 by `@heydamir`), [taste-skill](https://github.com/Leonxlnx/taste-skill), and [open-design](https://github.com/nexu-io/open-design).

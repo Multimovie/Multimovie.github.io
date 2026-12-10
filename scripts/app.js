@@ -1,385 +1,501 @@
-import { SITE_CONTENT } from './content.js?v=9';
-import { MOVIE_POSTERS } from './posters.js?v=9';
-import { clamp, easeOutCubic, lerp, range } from './scroll-math.js?v=7';
-import { drive, fitText, onFrame, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js?v=7';
-import { createRotundaWell } from './rotunda-well.js?v=7';
+import { SITE_CONTENT } from './content.js';
+import { MOVIE_POSTERS } from './posters.js';
+import { mountPosterWall } from './poster-wall.js';
 
-const { brand, pipeline: pipeCfg } = SITE_CONTENT;
+const QUALITY_RANK = new Map([
+  ['4K', 5],
+  ['2160P', 5],
+  ['1080P', 4],
+  ['720P', 3],
+  ['HD', 2],
+  ['WEB-DL', 2],
+  ['HDCAM', 1],
+  ['CAM', 1],
+]);
 
-function buildFallbackPosterRing() {
-  const ring = document.querySelector('[data-hero-border]');
-  if (!ring || !MOVIE_POSTERS.length) return;
-  const count = 24;
-  for (let i = 0; i < count; i += 1) {
-    const item = MOVIE_POSTERS[i % MOVIE_POSTERS.length];
-    const cell = document.createElement('div');
-    cell.className = 'rotunda-preload-tile';
-    cell.innerHTML = `<img src="${item.poster}" alt="" width="320" height="480" loading="eager" decoding="async" />`;
-    ring.appendChild(cell);
+function parseSourceEntry(entry) {
+  const parts = String(entry || '').split('·');
+  const provider = (parts[0] || '').trim();
+  const quality = (parts[1] || 'HD').trim();
+  const qUpper = quality.toUpperCase();
+  let score = 0;
+  for (const [token, rank] of QUALITY_RANK) {
+    if (qUpper.includes(token)) {
+      score = Math.max(score, rank);
+    }
   }
+  const tieBonus = provider === 'HDPlay4u' ? 0.5 : 0;
+  return { provider, quality, score: score + tieBonus };
 }
 
-function setupNavigation() {
-  const dockButtons = [...document.querySelectorAll('[data-nav]')];
-  const sections = dockButtons
-    .map((btn) => document.getElementById(btn.dataset.nav))
-    .filter(Boolean);
+function rankSources(item) {
+  const raw = Array.isArray(item.sources) && item.sources.length
+    ? item.sources
+    : [`${item.source} · ${item.quality}`];
+  return raw
+    .map(parseSourceEntry)
+    .sort((a, b) => b.score - a.score);
+}
 
-  const setActive = (id) => {
-    dockButtons.forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.nav === id);
-    });
+function initHeaderNav() {
+  const btn = document.querySelector('[data-menu-btn]');
+  const drawer = document.querySelector('[data-mobile-drawer]');
+  if (!btn || !drawer) return;
+
+  const closeDrawer = () => {
+    drawer.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
   };
 
-  dockButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setActive(btn.dataset.nav);
-      scrollToTarget(`#${btn.dataset.nav}`);
-    });
+  btn.addEventListener('click', () => {
+    const open = drawer.hidden;
+    drawer.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
   });
 
-  document.querySelectorAll('[data-scroll-to]').forEach((el) => {
-    el.addEventListener('click', () => scrollToTarget(el.dataset.scrollTo));
+  drawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeDrawer);
   });
 
-  if ('IntersectionObserver' in window && sections.length) {
-    const spy = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: '-38% 0px -48% 0px' },
-    );
-    sections.forEach((sec) => spy.observe(sec));
-  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !drawer.hidden) {
+      closeDrawer();
+      btn.focus();
+    }
+  });
 }
 
-function setupPosterInspector() {
-  const modal = document.querySelector('[data-poster-modal]');
-  const img = document.querySelector('[data-inspector-img]');
-  const titleEl = document.querySelector('[data-inspector-title]');
-  const metaEl = document.querySelector('[data-inspector-meta]');
-  const closeBtn = document.querySelector('[data-inspector-close]');
-  const prevBtn = document.querySelector('[data-inspector-prev]');
-  const nextBtn = document.querySelector('[data-inspector-next]');
-  if (!modal || !MOVIE_POSTERS.length) return () => {};
+function initHeroPreview() {
+  const tabsWrap = document.querySelector('[data-hero-tabs]');
+  const img = document.querySelector('[data-hero-img]');
+  const note = document.querySelector('[data-hero-note]');
+  if (!tabsWrap || !img || !note) return;
 
-  let current = 0;
+  const tabs = [...tabsWrap.querySelectorAll('[data-view-id]')];
+  const views = new Map(SITE_CONTENT.heroViews.map((v) => [v.id, v]));
 
-  const renderPoster = (idx) => {
-    current = (idx + MOVIE_POSTERS.length) % MOVIE_POSTERS.length;
-    const item = MOVIE_POSTERS[current];
-    if (img) {
-      img.src = item.poster;
-      img.alt = `${item.title} (${item.year}) official poster`;
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const view = views.get(tab.dataset.viewId);
+      if (!view) return;
+      tabs.forEach((b) => {
+        const active = b === tab;
+        b.setAttribute('aria-selected', String(active));
+        b.classList.toggle('is-active', active);
+      });
+      img.src = view.image;
+      img.alt = view.alt;
+      img.classList.toggle('is-portrait', Boolean(view.portrait));
+      img.classList.toggle('is-landscape', !view.portrait);
+      note.textContent = view.note;
+    });
+  });
+}
+
+function initSplitComparator() {
+  const frame = document.querySelector('[data-split-frame]');
+  const range = document.querySelector('[data-split-range]');
+  const readout = document.querySelector('[data-split-readout]');
+  if (!frame || !range) return;
+
+  const update = () => {
+    const val = `${range.value}%`;
+    frame.style.setProperty('--split', val);
+    if (readout) {
+      readout.textContent = val;
+    }
+  };
+
+  range.addEventListener('input', update);
+  update();
+}
+
+function createEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function initPosterInspector() {
+  const dialog = document.querySelector('[data-poster-modal]');
+  if (!dialog) {
+    return { openByIndex() {} };
+  }
+
+  const posterImg = dialog.querySelector('[data-modal-poster]');
+  const titleEl = dialog.querySelector('[data-modal-title]');
+  const metaEl = dialog.querySelector('[data-modal-meta]');
+  const tableEl = dialog.querySelector('[data-modal-sources]');
+  const prevBtn = dialog.querySelector('[data-modal-prev]');
+  const nextBtn = dialog.querySelector('[data-modal-next]');
+  const closeBtn = dialog.querySelector('[data-modal-close]');
+
+  let currentIdx = 0;
+
+  function render(idx) {
+    const total = MOVIE_POSTERS.length;
+    currentIdx = ((idx % total) + total) % total;
+    const item = MOVIE_POSTERS[currentIdx];
+
+    if (posterImg) {
+      posterImg.src = item.poster;
+      posterImg.alt = `${item.title} poster`;
     }
     if (titleEl) titleEl.textContent = item.title;
-    const availability = modal.querySelector('[data-inspector-sources]');
-    if (availability) availability.textContent = item.sources.length > 1
-      ? 'Recommended: ' + item.source + '. Highest listed resolution, with HDPlay4u preferred on ties. Available: ' + item.sources.join(' / ')
-      : 'Listed source: ' + item.sources[0];
     if (metaEl) {
-      metaEl.textContent = `${String(current + 1).padStart(2, '0')} / ${MOVIE_POSTERS.length} · ${item.kind} · ${item.year} · ${item.quality}`;
-    }
-  };
-
-  const openPoster = (idx = 0) => {
-    renderPoster(idx);
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-  };
-
-  const close = () => {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-  };
-
-  closeBtn?.addEventListener('click', close);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) close();
-  });
-  prevBtn?.addEventListener('click', () => renderPoster(current - 1));
-  nextBtn?.addEventListener('click', () => renderPoster(current + 1));
-  window.addEventListener('keydown', (e) => {
-    if (!modal.classList.contains('is-open')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') renderPoster(current - 1);
-    if (e.key === 'ArrowRight') renderPoster(current + 1);
-  });
-
-  return openPoster;
-}
-
-function setupRotundaHeroStage(openPoster) {
-  const stageEl = document.getElementById('rotunda');
-  if (!stageEl) return;
-
-  const canvas = stageEl.querySelector('[data-rotunda-canvas]');
-  const heroCore = stageEl.querySelector('[data-hero-core]');
-  const chamberFloor = stageEl.querySelector('[data-chamber-floor]');
-  const apron = stageEl.querySelector('[data-well-apron]');
-  const depthEl = stageEl.querySelector('[data-well-depth]');
-  const pullBtn = stageEl.querySelector('[data-pull-featured]');
-
-  const well = canvas
-    ? createRotundaWell({
-        canvas,
-        posters: MOVIE_POSTERS,
-        onSelectPoster: (_item, index) => openPoster(index),
-      })
-    : null;
-
-  if (canvas && well) {
-    canvas.classList.add('is-ready');
-  }
-
-  let currentP = 0;
-
-  pullBtn?.addEventListener('click', () => {
-    const idx = Math.floor(clamp(currentP, 0, 0.99) * MOVIE_POSTERS.length);
-    openPoster(idx);
-  });
-
-  drive(stageEl, (p, _rect, _vh, reduced) => {
-    currentP = p;
-    well?.update(p, reduced);
-
-    if (heroCore) {
-      const heroOut = range(p, 0.04, 0.2);
-      heroCore.style.opacity = String(1 - heroOut);
-      heroCore.style.transform = `translate3d(0, ${lerp(0, -32, heroOut).toFixed(1)}px, 0)`;
-      heroCore.style.pointerEvents = heroOut > 0.7 ? 'none' : '';
+      const kindLabel = item.kind === 'show' ? 'Series' : 'Movie';
+      metaEl.textContent = `${item.year} · ${kindLabel} · ${item.quality}`;
     }
 
-    if (depthEl) {
-      const meters = Math.round(clamp(range(p, 0, 0.85)) * 120);
-      depthEl.textContent = `WELL DEPTH · ${meters}M / 120M`;
-    }
-
-    if (chamberFloor) {
-      const baseOp = easeOutCubic(range(p, 0.68, 0.88));
-      chamberFloor.style.opacity = String(baseOp * 0.78);
-    }
-
-    if (apron) {
-      const exit = range(p, 0.84, 1.0);
-      apron.style.transform = `translate3d(0, ${(-exit * 105).toFixed(2)}svh, 0)`;
-    }
-  });
-
-  onFrame((_time, reduced) => {
-    if (reduced || !well) return;
-    const rect = stageEl.getBoundingClientRect();
-    if (rect.bottom > 0 && rect.top < window.innerHeight) {
-      well.update(currentP, false);
-    }
-  });
-}
-
-function buildReelCards(openPoster) {
-  const track = document.querySelector('[data-reel-track]');
-  const totalEl = document.querySelector('[data-reel-total]');
-  if (!track || !MOVIE_POSTERS.length) return;
-
-  const featured = MOVIE_POSTERS.slice(0, 12);
-  if (totalEl) totalEl.textContent = String(featured.length).padStart(2, '0');
-
-  featured.forEach((item, i) => {
-    const li = document.createElement('li');
-    li.className = 'reel__card';
-    li.setAttribute('data-reel-card', '');
-    li.innerHTML = `
-      <button type="button" class="reel__card-btn" data-open-poster="${i}">
-        <figure>
-          <div class="reel__frame">
-            <img src="${item.poster}" alt="" width="320" height="480" loading="eager" decoding="async" />
-          </div>
-          <figcaption class="reel__meta">
-            <div class="reel__cap"></div>
-            <p class="reel__metric hud">${item.year} · ${item.source}</p>
-          </figcaption>
-        </figure>
-      </button>
-    `;
-    li.querySelector('.reel__cap').textContent = item.title;
-    li.querySelector('img').alt = item.title + ' poster';
-    li.querySelector('[data-open-poster]')?.addEventListener('click', () => openPoster(i));
-    track.appendChild(li);
-  });
-}
-
-function setupReelStage() {
-  const stageEl = document.getElementById('reel');
-  if (!stageEl) return;
-
-  const track = stageEl.querySelector('[data-reel-track]');
-  const cards = [...stageEl.querySelectorAll('[data-reel-card]')];
-  const imgs = cards.map((card) => card.querySelector('img'));
-  const bar = stageEl.querySelector('[data-reel-bar]');
-  const now = stageEl.querySelector('[data-reel-now]');
-
-  drive(stageEl, (p, _rect, _vh, reduced) => {
-    const vw = window.innerWidth;
-    const focus = vw < 768 ? 0.5 : 0.62;
-    const k = range(p, 0.04, 0.96);
-    const lastW = cards[cards.length - 1]?.offsetWidth || 0;
-    const travel = Math.max(0, track.offsetLeft + track.scrollWidth - lastW / 2 - vw * focus);
-    track.style.transform = `translate3d(${(-k * travel).toFixed(1)}px, 0, 0)`;
-
-    const rects = cards.map((card) => card.getBoundingClientRect());
-    let nearest = 0;
-    let best = Infinity;
-
-    rects.forEach((rect, i) => {
-      const off = (rect.left + rect.width / 2 - vw * focus) / vw;
-      const absOff = Math.abs(off);
-      const atten = clamp(absOff * 1.55);
-
-      cards[i].style.opacity = String(1 - atten * 0.52);
-      cards[i].style.transform = `scale(${(1 - atten * 0.07).toFixed(4)})`;
-
-      if (imgs[i]) {
-        imgs[i].style.transform = reduced
-          ? 'none'
-          : `translate3d(${(off * -42).toFixed(1)}px, 0, 0) scale(1.12)`;
-      }
-
-      if (absOff < best) {
-        best = absOff;
-        nearest = i;
-      }
-    });
-
-    if (bar) bar.style.transform = `scaleX(${k.toFixed(4)})`;
-    if (now) now.textContent = String(nearest + 1).padStart(2, '0');
-  });
-}
-
-function setupPipelineStage() {
-  const stageEl = document.getElementById('pipeline');
-  if (!stageEl) return;
-
-  const legs = [...stageEl.querySelectorAll('[data-leg]')];
-  const rider = stageEl.querySelector('[data-rider]');
-  const pct = stageEl.querySelector('[data-pipeline-pct]');
-  const stepTitle = stageEl.querySelector('[data-step-title]');
-  const stepBody = stageEl.querySelector('[data-step-body]');
-  const stepBars = [...stageEl.querySelectorAll('[data-step-bar]')];
-  const steps = pipeCfg.steps;
-
-  let activeIndex = -1;
-
-  drive(stageEl, (p) => {
-    const u = range(p, ...pipeCfg.window) * legs.length;
-    const active = clamp(Math.floor(u), 0, legs.length - 1);
-
-    legs.forEach((path, i) => {
-      const k = easeOutCubic(clamp(u - i));
-      path.style.strokeDashoffset = String(1 - k);
-      if (i === active && rider) {
-        const pt = path.getPointAtLength(path.getTotalLength() * k);
-        rider.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
-      }
-    });
-
-    if (pct) {
-      pct.textContent = String(Math.round(clamp(u / legs.length) * pipeCfg.maxFilteredPercent));
-    }
-
-    if (active !== activeIndex && steps[active]) {
-      activeIndex = active;
-      if (stepTitle) stepTitle.textContent = steps[active].title;
-      if (stepBody) stepBody.textContent = steps[active].body;
-      stepBars.forEach((barEl, idx) => {
-        barEl.classList.toggle('is-active', idx === active);
-        barEl.classList.toggle('is-done', idx < active);
+    if (tableEl) {
+      tableEl.replaceChildren();
+      const ranked = rankSources(item);
+      ranked.forEach((entry, i) => {
+        const row = createEl('div', `source-row${i === 0 ? ' is-winner' : ''}`);
+        row.appendChild(createEl('span', 'source-name', entry.provider));
+        row.appendChild(createEl('span', 'source-quality', entry.quality));
+        row.appendChild(
+          createEl('span', i === 0 ? 'badge-ok' : 'badge-alt', i === 0 ? 'Recommended' : 'Fallback'),
+        );
+        tableEl.appendChild(row);
       });
     }
+  }
+
+  prevBtn?.addEventListener('click', () => render(currentIdx - 1));
+  nextBtn?.addEventListener('click', () => render(currentIdx + 1));
+  closeBtn?.addEventListener('click', () => dialog.close());
+
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
   });
+
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') render(currentIdx - 1);
+    if (e.key === 'ArrowRight') render(currentIdx + 1);
+  });
+
+  return {
+    openByIndex(idx) {
+      render(idx);
+      if (!dialog.open) dialog.showModal();
+    },
+  };
 }
 
-function setupCopyChecksum() {
+function initSourceComparator(inspector) {
+  const chipsWrap = document.querySelector('[data-compare-chips]');
+  const titleEl = document.querySelector('[data-compare-title]');
+  const metaEl = document.querySelector('[data-compare-meta]');
+  const tableEl = document.querySelector('[data-compare-table]');
+  const posterImg = document.querySelector('[data-compare-poster]');
+  const posterBtn = document.querySelector('[data-compare-inspect]');
+  const winnerEl = document.querySelector('[data-compare-winner]');
+  if (!chipsWrap || !tableEl) return;
+
+  const multiItems = MOVIE_POSTERS
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ item }) => Array.isArray(item.sources) && item.sources.length > 1);
+
+  if (!multiItems.length) return;
+  let activePos = 0;
+
+  function selectPos(pos) {
+    activePos = pos;
+    const { item, idx } = multiItems[pos];
+    const ranked = rankSources(item);
+    const kindLabel = item.kind === 'show' ? 'Series' : 'Movie';
+
+    chipsWrap.querySelectorAll('.chip-btn').forEach((btn, i) => {
+      const active = i === pos;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    if (titleEl) titleEl.textContent = item.title;
+    if (metaEl) metaEl.textContent = `${item.year} · ${kindLabel} · ${ranked.length} sources matched`;
+    if (posterImg) {
+      posterImg.src = item.poster;
+      posterImg.alt = `${item.title} poster`;
+    }
+    if (winnerEl && ranked[0]) {
+      winnerEl.textContent = `${ranked[0].provider} (${ranked[0].quality})`;
+    }
+    if (posterBtn) {
+      posterBtn.dataset.posterIdx = String(idx);
+    }
+
+    tableEl.replaceChildren();
+    ranked.forEach((entry, i) => {
+      const row = createEl('div', `source-row${i === 0 ? ' is-winner' : ''}`);
+      row.appendChild(createEl('span', 'source-name', entry.provider));
+      row.appendChild(createEl('span', 'source-quality', entry.quality));
+      row.appendChild(
+        createEl('span', i === 0 ? 'badge-ok' : 'badge-alt', i === 0 ? 'Recommended' : 'Fallback'),
+      );
+      tableEl.appendChild(row);
+    });
+  }
+
+  chipsWrap.replaceChildren();
+  multiItems.forEach(({ item }, pos) => {
+    const btn = createEl('button', 'chip-btn', item.title);
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', pos === 0 ? 'true' : 'false');
+    btn.addEventListener('click', () => selectPos(pos));
+    chipsWrap.appendChild(btn);
+  });
+
+  posterBtn?.addEventListener('click', () => {
+    const idx = Number(posterBtn.dataset.posterIdx || 0);
+    inspector.openByIndex(idx);
+  });
+
+  selectPos(activePos);
+}
+
+function initCatalogAndWalls(inspector) {
+  const filtersWrap = document.querySelector('[data-catalog-filters]');
+  const gridEl = document.querySelector('[data-poster-grid]');
+  const gridWrap = document.querySelector('[data-grid-wrap]');
+  const moreBtn = document.querySelector('[data-grid-more]');
+  const countEl = document.querySelector('[data-catalog-count]');
+
+  const inlineWrap = document.querySelector('[data-wall-embed-wrap]');
+  const inlineStage = document.querySelector('[data-inline-wall-stage]');
+  const modeButtons = [...document.querySelectorAll('[data-catalog-mode]')];
+
+  const fullDialog = document.getElementById('poster-wall');
+  const fullStage = document.querySelector('[data-fullscreen-wall-stage]');
+  const fullOpenBtn = document.querySelector('[data-open-fullscreen-wall]');
+  const fullCloseBtn = document.querySelector('[data-close-fullscreen-wall]');
+
+  let activeFilter = 'all';
+  let visibleLimit = 18;
+  let inlineWallApi = null;
+  let fullWallApi = null;
+
+  const indexed = MOVIE_POSTERS.map((item, idx) => ({ item, idx }));
+
+  function matchesFilter(item) {
+    if (activeFilter === 'all') return true;
+    if (activeFilter === 'multi') return Array.isArray(item.sources) && item.sources.length > 1;
+    if (activeFilter === 'movie' || activeFilter === 'show') return item.kind === activeFilter;
+    return (item.sources || []).some((s) => s.startsWith(activeFilter)) || item.source === activeFilter;
+  }
+
+  function renderGrid() {
+    if (!gridEl) return;
+    const matched = indexed.filter(({ item }) => matchesFilter(item));
+    const slice = matched.slice(0, visibleLimit);
+
+    if (countEl) {
+      countEl.textContent = `${matched.length} of ${indexed.length} titles`;
+    }
+
+    const frag = document.createDocumentFragment();
+    slice.forEach(({ item, idx }) => {
+      const card = createEl('button', 'poster-card');
+      card.type = 'button';
+      card.setAttribute('aria-label', `Inspect ${item.title} (${item.quality})`);
+
+      const img = document.createElement('img');
+      img.className = 'poster-thumb';
+      img.src = item.poster;
+      img.alt = '';
+      img.width = 320;
+      img.height = 480;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+
+      const meta = createEl('span', 'poster-meta');
+      meta.appendChild(createEl('span', 'poster-title', item.title));
+      meta.appendChild(createEl('span', 'poster-sub', `${item.year} · ${item.quality}`));
+
+      card.append(img, meta);
+      card.addEventListener('click', () => inspector.openByIndex(idx));
+      frag.appendChild(card);
+    });
+
+    gridEl.replaceChildren(frag);
+
+    if (moreBtn) {
+      const remaining = matched.length - slice.length;
+      moreBtn.hidden = remaining <= 0;
+      if (remaining > 0) {
+        moreBtn.textContent = `Show ${Math.min(24, remaining)} more (${remaining} left)`;
+      }
+    }
+  }
+
+  filtersWrap?.querySelectorAll('[data-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter || 'all';
+      visibleLimit = 18;
+      filtersWrap.querySelectorAll('[data-filter]').forEach((other) => {
+        const active = other === btn;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+      renderGrid();
+    });
+  });
+
+  moreBtn?.addEventListener('click', () => {
+    visibleLimit += 24;
+    renderGrid();
+  });
+
+  modeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.catalogMode;
+      modeButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+
+      const showWall = mode === 'wall3d';
+      if (gridWrap) gridWrap.hidden = showWall;
+      if (inlineWrap) inlineWrap.hidden = !showWall;
+
+      if (showWall && inlineStage) {
+        if (!inlineWallApi) {
+          inlineWallApi = mountPosterWall({
+            stage: inlineStage,
+            posters: MOVIE_POSTERS,
+            onSelect: (idx) => inspector.openByIndex(idx),
+          });
+        }
+        inlineWallApi.refresh();
+      }
+    });
+  });
+
+  fullOpenBtn?.addEventListener('click', () => {
+    if (!fullDialog) return;
+    fullDialog.showModal();
+    if (fullStage && !fullWallApi) {
+      fullWallApi = mountPosterWall({
+        stage: fullStage,
+        posters: MOVIE_POSTERS,
+        onSelect: (idx) => inspector.openByIndex(idx),
+      });
+    }
+    fullWallApi?.refresh();
+  });
+
+  fullCloseBtn?.addEventListener('click', () => {
+    fullDialog?.close();
+  });
+
+  renderGrid();
+}
+
+function parseReleaseNotes(body) {
+  if (!body) return [];
+  return String(body)
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^\s*[-*•]\s*/, '').trim())
+    .filter((line) => line && !/^#{1,6}\s*$/.test(line) && !/^SHA-?256[:\s]/i.test(line))
+    .map((line) => line.replace(/^#{1,6}\s+/, ''))
+    .slice(0, 6);
+}
+
+function formatApkSize(bytes) {
+  if (!Number.isFinite(bytes) || bytes <= 0) return SITE_CONTENT.brand.sizeFallback;
+  const mb = (bytes / (1024 * 1024)).toFixed(1);
+  return `${mb} MB (${bytes.toLocaleString('en-US')} bytes)`;
+}
+
+function initCopySha() {
   const btn = document.querySelector('[data-copy-sha]');
-  const label = document.querySelector('[data-copy-label]');
-  const shaEl = document.querySelector('[data-sha-text]');
+  const shaEl = document.querySelector('[data-live-sha]');
   if (!btn || !shaEl) return;
 
   btn.addEventListener('click', async () => {
-    const value = shaEl.textContent.trim();
+    const val = (shaEl.textContent || '').trim();
+    if (!val) return;
     try {
-      await navigator.clipboard.writeText(value);
-      if (label) label.textContent = 'SHA-256 Copied';
+      await navigator.clipboard.writeText(val);
+      btn.textContent = 'Copied SHA-256';
+      window.setTimeout(() => {
+        btn.textContent = 'Copy SHA-256';
+      }, 1800);
     } catch {
-      if (label) label.textContent = 'Select SHA Below';
+      btn.textContent = 'Select text above';
     }
-    setTimeout(() => {
-      if (label) label.textContent = 'Copy SHA-256';
-    }, 1800);
   });
 }
 
 async function hydrateReleaseMetadata() {
-  const statusEl = document.querySelector('[data-live-status]');
-  const tagPill = document.querySelector('[data-live-tag-pill]');
-  const heroCta = document.querySelector('[data-hero-cta-label]');
-  const heroLeft = document.querySelector('[data-hero-left]');
-  const installCta = document.querySelector('[data-install-cta]');
-  const specTag = document.querySelector('[data-spec-tag]');
-  const specSize = document.querySelector('[data-spec-size]');
-  const notesTitle = document.querySelector('[data-notes-title]');
-  const apkLinks = [...document.querySelectorAll('[data-live-apk-link]')];
+  const versionEls = document.querySelectorAll('[data-live-version]');
+  const buildEls = document.querySelectorAll('[data-live-build]');
+  const sizeEls = document.querySelectorAll('[data-live-size]');
+  const shaEls = document.querySelectorAll('[data-live-sha]');
+  const apkLinks = document.querySelectorAll('[data-live-apk-link]');
+  const notesEl = document.querySelector('[data-live-notes]');
 
   try {
-    const res = await fetch(brand.apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const apk = (data.assets || []).find((a) => a.name && a.name.endsWith('.apk'));
-    if (!apk?.browser_download_url || !/^sha256:[a-f0-9]{64}$/i.test(apk.digest || '')) {
-      throw new Error('Incomplete APK metadata');
-    }
-    const shaText = document.querySelector('[data-sha-text]');
-    if (shaText) shaText.textContent = apk.digest.slice(7);
-    const tag = data.tag_name || brand.versionFallback;
-    const sizeKb = apk?.size ? Math.round(apk.size / 1024) : null;
-    const sizeLabel = apk?.size ? `${sizeKb} KB (${apk.size.toLocaleString('en-US')} bytes)` : brand.sizeFallback;
-    const url = apk?.browser_download_url || brand.apkUrlFallback;
+    const res = await fetch(SITE_CONTENT.brand.apiUrl, {
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+    if (!res.ok) return;
+    const rel = await res.json();
+    const apk = (rel.assets || []).find((a) => String(a.name || '').toLowerCase().endsWith('.apk'));
 
-    if (tagPill) tagPill.textContent = `${tag} · Android Cinema Well`;
-    if (heroCta) heroCta.textContent = `Get APK · ${tag}`;
-    if (heroLeft && sizeKb) heroLeft.textContent = `${MOVIE_POSTERS.length} FILMS · ${sizeKb} KB APK`;
-    if (installCta) installCta.textContent = `Download MultiMovies ${tag} APK`;
-    if (specTag) specTag.textContent = tag === brand.versionFallback ? `${tag} (${brand.buildFallback})` : tag;
-    if (specSize) specSize.textContent = sizeLabel;
-    if (notesTitle) notesTitle.textContent = `${tag} Liquid Glass Shell`;
-    apkLinks.forEach((a) => (a.href = url));
-    if (statusEl) statusEl.textContent = `GITHUB RELEASES · ${tag.toUpperCase()} VERIFIED`;
+    if (rel.tag_name) {
+      versionEls.forEach((el) => {
+        el.textContent = rel.tag_name;
+      });
+    }
+
+    const buildMatch = `${rel.name || ''} ${rel.body || ''}`.match(/Build\s+(\d+)/i);
+    if (buildMatch) {
+      buildEls.forEach((el) => {
+        el.textContent = `Build ${buildMatch[1]}`;
+      });
+    }
+
+    if (apk) {
+      if (apk.size) {
+        const sizeText = formatApkSize(apk.size);
+        sizeEls.forEach((el) => {
+          el.textContent = sizeText;
+        });
+      }
+      if (apk.browser_download_url) {
+        apkLinks.forEach((el) => {
+          el.href = apk.browser_download_url;
+        });
+      }
+      const rawDigest = String(apk.digest || '').replace(/^sha256:/i, '').trim();
+      if (rawDigest) {
+        shaEls.forEach((el) => {
+          el.textContent = rawDigest;
+        });
+      }
+    }
+
+    const parsedNotes = parseReleaseNotes(rel.body);
+    if (notesEl && parsedNotes.length) {
+      const frag = document.createDocumentFragment();
+      parsedNotes.forEach((line) => {
+        frag.appendChild(createEl('li', '', line));
+      });
+      notesEl.replaceChildren(frag);
+    }
   } catch {
-    if (statusEl) statusEl.textContent = `GITHUB RELEASES · ${brand.versionFallback.toUpperCase()} READY`;
+    // Offline or API rate-limited: verified fallback metadata in HTML remains intact.
   }
 }
 
-function init() {
-  startScroll();
-  watchReveals(document);
-  buildFallbackPosterRing();
-  setupNavigation();
-  const openPoster = setupPosterInspector();
-  document.addEventListener('wall-select', event => openPoster(event.detail));
-  document.querySelector('#poster-wall').dataset.inspectorReady = 'true';
-  buildReelCards(openPoster);
-  setupRotundaHeroStage(openPoster);
-  setupReelStage();
-  setupPipelineStage();
-  setupCopyChecksum();
-  hydrateReleaseMetadata();
-
-  const wordmark = document.querySelector('[data-fit-wordmark]');
-  if (wordmark) fitText(wordmark);
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init, { once: true });
-} else {
-  init();
-}
+initHeaderNav();
+initHeroPreview();
+initSplitComparator();
+const inspector = initPosterInspector();
+initSourceComparator(inspector);
+initCatalogAndWalls(inspector);
+initCopySha();
+hydrateReleaseMetadata();

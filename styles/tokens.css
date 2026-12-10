@@ -1,30 +1,54 @@
 :root {
-  /* Ground: cool-tinted obsidian ink surfaces, never pure #000000 */
-  --ground: #05070c;
-  --ground-elevated: #0b0e16;
-  --surface: #0e131e;
-  --surface-hairline: rgba(255, 255, 255, 0.09);
+  /* Neutral obsidian-graphite ramp (unslop dark ramp; zero pure #000, zero violet) */
+  --bg-page: #121214;
+  --bg-elevated: #18181b;
+  --bg-card: #1d1d21;
+  --bg-raised: #25252a;
+  --bg-hover: #2c2c32;
 
-  /* Ink & contrast */
-  --ink: #f3f5fa;
-  --ink-muted: rgba(243, 245, 250, 0.68);
-  --ink-dim: rgba(243, 245, 250, 0.44);
+  /* Hairlines & text roles */
+  --hairline: rgba(244, 244, 246, 0.08);
+  --hairline-strong: rgba(244, 244, 246, 0.15);
+  --ink: #f4f4f6;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #787882;
 
-  /* Single accent hue per page */
-  --accent: #e50922;
-  --accent-soft: rgba(229, 9, 34, 0.22);
+  /* Single brand accent (<80% saturation crimson) + semantic tones */
+  --accent: #d92d3a;
+  --accent-dim: rgba(217, 45, 58, 0.14);
+  --accent-border: rgba(217, 45, 58, 0.38);
+  --ok: #3eb47a;
+  --ok-dim: rgba(62, 180, 122, 0.14);
+  --warn: #d97736;
 
   /* Typography */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* House shape & motion curves */
-  --radius-pill: 999px;
-  --radius-card: 28px;
-  --radius-chip: 4px;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-swap: cubic-bezier(0.2, 0.7, 0.1, 1);
+  /* Strict 4px spatial rhythm */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-24: 96px;
+
+  /* Nested radius scale (outer - padding = inner >= 4px) */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+
+  /* Layout container */
+  --wrap-max: 1240px;
+  --nav-h: 64px;
+
+  /* Emil Kowalski / unslop shared motion curve */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms;
+  --t-mid: 240ms;
 }
