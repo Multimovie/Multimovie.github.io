@@ -127,8 +127,8 @@
                 >
                   <span data-hero-cta-label>Get APK · v3.10</span>
                 </a>
-                <button type="button" class="text-cta" data-scroll-to="#reel">
-                  Poster catalogue &darr;
+                <button type="button" class="text-cta" data-open-wall aria-haspopup="dialog">
+                  Explore poster wall &rarr;
                 </button>
               </div>
             </div>
@@ -336,6 +336,12 @@
         </div>
       </section>
     </main>
+    <dialog id="poster-wall" aria-label="Explore poster wall" data-lenis-prevent>
+      <div class="wall-stage" tabindex="0" aria-label="Poster wall. Drag or use the arrow keys to browse."></div>
+      <button class="wall-close" type="button" aria-label="Close poster wall">Close</button>
+    </dialog>
+    <script type="module" src="scripts/poster-wall.js"></script>
+    <link rel="stylesheet" href="styles/poster-wall.css" />
 
     <!-- Pull-out Poster Inspector Modal -->
     <div
@@ -393,6 +399,6 @@
       </div>
     </footer>
 
-    <script type="module" src="scripts/app.js?v=7"></script>
+    <script type="module" src="scripts/app.js?v=8"></script>
   </body>
 </html>

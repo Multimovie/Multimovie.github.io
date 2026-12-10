@@ -359,6 +359,8 @@ function init() {
   buildFallbackPosterRing();
   setupNavigation();
   const openPoster = setupPosterInspector();
+  document.addEventListener('wall-select', event => openPoster(event.detail));
+  document.querySelector('#poster-wall').dataset.inspectorReady = 'true';
   buildReelCards(openPoster);
   setupRotundaHeroStage(openPoster);
   setupReelStage();
