@@ -1,10 +1,23 @@
-import { SITE_CONTENT } from './content.js?v=4';
-import { MOVIE_POSTERS } from './posters.js?v=4';
-import { clamp, easeOutCubic, range } from './scroll-math.js?v=4';
-import { drive, fitText, onFrame, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js?v=4';
-import { createRotundaWell } from './rotunda-well.js?v=4';
+import { SITE_CONTENT } from './content.js?v=6';
+import { MOVIE_POSTERS } from './posters.js?v=6';
+import { clamp, easeOutCubic, range } from './scroll-math.js?v=6';
+import { drive, fitText, onFrame, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js?v=6';
+import { createRotundaWell } from './rotunda-well.js?v=6';
 
 const { brand, pipeline: pipeCfg } = SITE_CONTENT;
+
+function buildHeroPosterBorder() {
+  const wall = document.querySelector('[data-hero-border]');
+  if (!wall) return;
+  const count = 24;
+  for (let i = 0; i < count; i += 1) {
+    const item = MOVIE_POSTERS[i % MOVIE_POSTERS.length];
+    const cell = document.createElement('div');
+    cell.className = 'hero__border-tile';
+    cell.innerHTML = `<img src="${item.poster}" alt="" width="360" height="540" loading="eager" decoding="async" />`;
+    wall.appendChild(cell);
+  }
+}
 
 function setupHeroVideo() {
   const film = document.querySelector('[data-hero-video]');
@@ -335,6 +348,7 @@ async function hydrateReleaseMetadata() {
 function init() {
   startScroll();
   watchReveals(document);
+  buildHeroPosterBorder();
   setupHeroVideo();
   setupNavigation();
   const openPoster = setupPosterInspector();

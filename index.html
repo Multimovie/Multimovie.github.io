@@ -20,8 +20,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css" />
-    <link rel="stylesheet" href="styles/tokens.css?v=5" />
-    <link rel="stylesheet" href="styles/main.css?v=5" />
+    <link rel="stylesheet" href="styles/tokens.css?v=6" />
+    <link rel="stylesheet" href="styles/main.css?v=6" />
     <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js" defer></script>
   </head>
   <body>
@@ -66,84 +66,89 @@
     </div>
 
     <main>
-      <!-- 1. Looping Omni 1.2 Flash Rotunda Video Hero -->
+      <!-- 1. Looping Omni 1.2 Flash Rotunda Portal Framed by Movie Posters -->
       <section class="hero" id="cinema" aria-labelledby="hero-title">
-        <div class="hero__media" aria-hidden="true">
-          <picture>
-            <source media="(orientation: portrait)" srcset="assets/flow-hero-m.webp" />
-            <img
-              class="hero__poster"
-              src="assets/rotunda-loop-poster.webp"
-              alt=""
-              width="1280"
-              height="720"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </picture>
-          <video
-            class="hero__film"
-            data-hero-video
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="auto"
-            poster="assets/rotunda-loop-poster.webp"
-            aria-hidden="true"
-          >
-            <source src="assets/rotunda-loop.webm" type="video/webm" />
-            <source src="assets/rotunda-loop.mp4" type="video/mp4" />
-          </video>
-          <div class="hero__veil-v"></div>
-        </div>
+        <div class="hero__border-wall" data-hero-border aria-hidden="true"></div>
+        <div class="hero__border-scrim" aria-hidden="true"></div>
 
-        <div class="hero__inner">
-          <div class="brand-lockup">
-            <div class="brand-lockup__row">
+        <div class="hero__portal">
+          <div class="hero__media" aria-hidden="true">
+            <picture>
+              <source media="(orientation: portrait)" srcset="assets/flow-hero-m.webp" />
               <img
-                class="brand-lockup__mark"
-                src="assets/app-icon.png"
-                alt="MultiMovies Android app icon"
-                width="48"
-                height="48"
+                class="hero__poster"
+                src="assets/rotunda-loop-poster.webp"
+                alt=""
+                width="1280"
+                height="720"
+                fetchpriority="high"
+                decoding="async"
               />
-              <span class="brand-lockup__name">MultiMovies</span>
-            </div>
-            <span class="brand-lockup__kicker" data-live-tag-pill>v2.7 · Android Cinema Well</span>
-          </div>
-
-          <h1 id="hero-title" class="hero__title">
-            Twenty posters.
-            <em class="serif">One rotunda.</em>
-          </h1>
-
-          <p class="hero__sub">
-            Descend down MultiMovies' 3D MovieNation shaft — ad-stripped direct playback inside a 32dp Liquid Glass dock for Android.
-          </p>
-
-          <div class="hero__actions">
-            <a
-              class="oval-cta"
-              data-live-apk-link
-              href="https://github.com/munnighosh965-droid/multimovies/releases/download/v2.7/MultiMovies.apk"
-              download
+            </picture>
+            <video
+              class="hero__film"
+              data-hero-video
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              poster="assets/rotunda-loop-poster.webp"
+              aria-hidden="true"
             >
-              <span data-hero-cta-label>Get APK · v2.7</span>
-            </a>
-            <button type="button" class="text-cta" data-scroll-to="#rotunda">
-              Descend the well &darr;
-            </button>
+              <source src="assets/rotunda-loop.webm" type="video/webm" />
+              <source src="assets/rotunda-loop.mp4" type="video/mp4" />
+            </video>
+            <div class="hero__veil-v"></div>
           </div>
-        </div>
 
-        <div class="hero__footer">
-          <span class="hud" data-hero-left>283 KB SIGNED APK</span>
-          <div class="hud hero__scroll-hint" aria-hidden="true">
-            <strong>Scroll</strong>
-            <span>To Fall Down Shaft</span>
+          <div class="hero__inner">
+            <div class="brand-lockup">
+              <div class="brand-lockup__row">
+                <img
+                  class="brand-lockup__mark"
+                  src="assets/app-icon.png"
+                  alt="MultiMovies Android app icon"
+                  width="48"
+                  height="48"
+                />
+                <span class="brand-lockup__name">MultiMovies</span>
+              </div>
+              <span class="brand-lockup__kicker" data-live-tag-pill>v2.7 · Android Cinema Well</span>
+            </div>
+
+            <h1 id="hero-title" class="hero__title">
+              Twenty posters.
+              <em class="serif">One rotunda.</em>
+            </h1>
+
+            <p class="hero__sub">
+              Descend down MultiMovies' 3D MovieNation shaft — ad-stripped direct playback inside a 32dp Liquid Glass dock for Android.
+            </p>
+
+            <div class="hero__actions">
+              <a
+                class="oval-cta"
+                data-live-apk-link
+                href="https://github.com/munnighosh965-droid/multimovies/releases/download/v2.7/MultiMovies.apk"
+                download
+              >
+                <span data-hero-cta-label>Get APK · v2.7</span>
+              </a>
+              <button type="button" class="text-cta" data-scroll-to="#rotunda">
+                Descend the well &darr;
+              </button>
+            </div>
           </div>
-          <span class="hud">ANDROID 5.0+ · API 21</span>
+
+          <div class="hero__footer">
+            <span class="hud" data-hero-left>283 KB SIGNED APK</span>
+            <div class="hud hero__scroll-hint" aria-hidden="true">
+              <strong>Scroll</strong>
+              <span>To Fall Down Shaft</span>
+            </div>
+            <span class="hud">ANDROID 5.0+ · API 21</span>
+          </div>
         </div>
       </section>
 
@@ -430,6 +435,6 @@
       </div>
     </footer>
 
-    <script type="module" src="scripts/app.js?v=4"></script>
+    <script type="module" src="scripts/app.js?v=6"></script>
   </body>
 </html>
