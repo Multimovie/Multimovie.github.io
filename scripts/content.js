@@ -3,11 +3,11 @@ export const SITE_CONTENT = {
     name: 'MultiMovies',
     kicker: 'Android Cinema Well',
     packageId: 'com.multimovies.app',
-    versionFallback: 'v3.10',
-    buildFallback: 'Build 23',
+    versionFallback: 'v3.11',
+    buildFallback: 'Build 24',
     sizeFallback: '311 KB (318,742 bytes)',
-    sha256Fallback: '1d89aa99b273892bcf5215ebb1284a0d3342f053d1873262cf8b26820fab9e95',
-    apkUrlFallback: 'https://github.com/munnighosh965-droid/multimovies/releases/download/v3.10/MultiMovies.apk',
+    sha256Fallback: '2969c3bcaf5601bff70c0ec37df06d67fd1315050e262f97bd3e790fd66908ad',
+    apkUrlFallback: 'https://github.com/munnighosh965-droid/multimovies/releases/download/v3.11/MultiMovies.apk',
     apiUrl: 'https://api.github.com/repos/munnighosh965-droid/multimovies/releases/latest',
     repoUrl: 'https://github.com/munnighosh965-droid/multimovies',
     sourceUrl: 'https://hdplay4u.tv',
@@ -22,17 +22,17 @@ export const SITE_CONTENT = {
   ],
 
   rotunda: {
-    eyebrow: 'Live Poster Well · 48 Films',
-    headlineTop: '48 films.',
+    eyebrow: 'Poster Well · 126 Titles',
+    headlineTop: '126 titles.',
     headlineEmphasis: 'One round wall.',
-    subtext: 'Browse featured HDPlay4u movies and series on Home, then tap a poster to watch on Android.',
-    primaryCta: 'Get APK · v3.10',
+    subtext: 'Browse movies and shows from HDPlay4u, MultiMovies, and MovieNation. Tap a poster to compare listed sources.',
+    primaryCta: 'Get APK · v3.11',
     hudLeft: '80 CURVED SCREENS · MOVIENATION',
     hudPrompt: 'TAP ANY POSTER IN THE RING TO INSPECT',
   },
 
   reel: {
-    eyebrow: '02 · Live MovieNation Catalogue',
+    eyebrow: '02 · Movies and shows · All sources',
     headline: 'Pull any poster off the curve.',
   },
 
@@ -44,8 +44,8 @@ export const SITE_CONTENT = {
     steps: [
       {
         code: 'LEG 01',
-        title: 'Browse HDPlay4u on Home',
-        body: 'Home features HDPlay4u movies and series. Switch sources to browse other catalogs.',
+        title: 'Browse all three catalogs',
+        body: 'Home combines matching titles and recommends a source using its listed resolution.',
       },
       {
         code: 'LEG 02',

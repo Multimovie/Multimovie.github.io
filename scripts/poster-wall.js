@@ -1,4 +1,4 @@
-import { MOVIE_POSTERS } from './posters.js?v=7';
+import { MOVIE_POSTERS } from './posters.js?v=9';
 
 const wall = document.querySelector('#poster-wall');
 const stage = wall.querySelector('.wall-stage');

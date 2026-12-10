@@ -1,5 +1,5 @@
-import { SITE_CONTENT } from './content.js?v=7';
-import { MOVIE_POSTERS } from './posters.js?v=7';
+import { SITE_CONTENT } from './content.js?v=9';
+import { MOVIE_POSTERS } from './posters.js?v=9';
 import { clamp, easeOutCubic, lerp, range } from './scroll-math.js?v=7';
 import { drive, fitText, onFrame, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js?v=7';
 import { createRotundaWell } from './rotunda-well.js?v=7';
@@ -75,8 +75,12 @@ function setupPosterInspector() {
       img.alt = `${item.title} (${item.year}) official poster`;
     }
     if (titleEl) titleEl.textContent = item.title;
+    const availability = modal.querySelector('[data-inspector-sources]');
+    if (availability) availability.textContent = item.sources.length > 1
+      ? 'Recommended: ' + item.source + '. Highest listed resolution, with HDPlay4u preferred on ties. Available: ' + item.sources.join(' / ')
+      : 'Listed source: ' + item.sources[0];
     if (metaEl) {
-      metaEl.textContent = `${String(current + 1).padStart(2, '0')} / ${MOVIE_POSTERS.length} · ${item.year} · ${item.quality}`;
+      metaEl.textContent = `${String(current + 1).padStart(2, '0')} / ${MOVIE_POSTERS.length} · ${item.kind} · ${item.year} · ${item.quality}`;
     }
   };
 
@@ -189,15 +193,17 @@ function buildReelCards(openPoster) {
       <button type="button" class="reel__card-btn" data-open-poster="${i}">
         <figure>
           <div class="reel__frame">
-            <img src="${item.poster}" alt="${item.title} (${item.year}) poster" width="320" height="480" loading="eager" decoding="async" />
+            <img src="${item.poster}" alt="" width="320" height="480" loading="eager" decoding="async" />
           </div>
           <figcaption class="reel__meta">
-            <div class="reel__cap">${String(i + 1).padStart(2, '0')} · ${item.title}</div>
-            <p class="reel__metric hud">${item.year} · ${item.quality}</p>
+            <div class="reel__cap"></div>
+            <p class="reel__metric hud">${item.year} · ${item.source}</p>
           </figcaption>
         </figure>
       </button>
     `;
+    li.querySelector('.reel__cap').textContent = item.title;
+    li.querySelector('img').alt = item.title + ' poster';
     li.querySelector('[data-open-poster]')?.addEventListener('click', () => openPoster(i));
     track.appendChild(li);
   });
