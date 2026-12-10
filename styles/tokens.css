@@ -1,0 +1,25 @@
+:root {
+  --bg: #06080d;
+  --surface: #0d111a;
+  --surface-soft: #131926;
+  --glass: rgba(18, 23, 34, 0.58);
+  --glass-bright: rgba(255, 255, 255, 0.08);
+  --hairline: rgba(255, 255, 255, 0.12);
+  --hairline-strong: rgba(255, 255, 255, 0.24);
+
+  --ink: #f5f7fb;
+  --muted: #a0aabf;
+  --accent: #e50922;
+  --accent-hover: #ff243e;
+  --accent-glow: rgba(229, 9, 34, 0.34);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  --text-heading: clamp(1.85rem, 3.6vw, 3rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.875rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --container: min(1200px, 90vw);
+}
