@@ -2,7 +2,7 @@ import { SITE_CONTENT } from './content.js?v=11';
 import { MOVIE_POSTERS } from './posters.js?v=10';
 import { clamp, range } from './scroll-math.js?v=7';
 import { drive, fitText, startScroll, watchReveals } from './scroll-engine.js?v=7';
-import { mountCurvedWall } from './poster-wall.js?v=12';
+import { mountCurvedWall } from './poster-wall.js?v=13';
 
 const { brand } = SITE_CONTENT;
 
@@ -68,12 +68,11 @@ function setupHeroExploreWall(openPoster) {
   const heroStage = document.querySelector('[data-hero-wall]');
   if (!heroStage) return;
 
-  const initialZoom = window.innerWidth < 768 ? 0.76 : 0.86;
+  const lockedZoom = window.innerWidth < 768 ? 0.71 : 0.78;
   mountCurvedWall({
     stage: heroStage,
     posters: MOVIE_POSTERS,
-    initialZoom,
-    wheelZoomAll: false,
+    lockedZoom,
     onSelect: (_item, idx) => openPoster(idx),
   });
 }
@@ -223,7 +222,33 @@ async function hydrateReleaseMetadata() {
   }
 }
 
+function lockZoomGestures() {
+  const preventDefault = (e) => e.preventDefault();
+
+  // iOS/iPadOS Safari gesture events and trackpad pinch (reported as ctrl+wheel).
+  document.addEventListener('gesturestart', preventDefault, { passive: false });
+  document.addEventListener('gesturechange', preventDefault, { passive: false });
+  document.addEventListener('gestureend', preventDefault, { passive: false });
+  window.addEventListener(
+    'wheel',
+    (e) => {
+      if (e.ctrlKey) e.preventDefault();
+    },
+    { passive: false },
+  );
+
+  // Safety net for browsers that ignore the viewport lock.
+  document.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches.length > 1) e.preventDefault();
+    },
+    { passive: false },
+  );
+}
+
 function init() {
+  lockZoomGestures();
   startScroll();
   watchReveals(document);
   const openPoster = setupPosterInspector();

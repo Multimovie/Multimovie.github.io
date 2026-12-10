@@ -1,15 +1,14 @@
 import { MOVIE_POSTERS } from './posters.js?v=10';
 
 /**
- * Mounts an interactive pinch/swipe 3D curved poster wall matching the Android
- * Explore screen: zoomed edge-to-edge rounded poster deck, 2-finger pinch zoom,
- * 1:1 swipe inertia, idle ambient drift, and tap-to-inspect without overlay controls.
+ * Mounts the fixed-zoom 3D curved poster wall hero: locked at an unzoomed ~4.4-column
+ * spherical framing with swipe inertia, idle drift, vertical page scroll passthrough,
+ * and tap-to-inspect poster modals. Zooming and pinch-to-zoom are locked.
  */
 export function mountCurvedWall({
   stage,
   posters = MOVIE_POSTERS,
-  initialZoom = 0.82,
-  wheelZoomAll = false,
+  lockedZoom = 0.71,
   onSelect,
 }) {
   if (!stage || !posters.length) {
@@ -22,21 +21,18 @@ export function mountCurvedWall({
 
   let column = 0;
   let row = 0;
-  let zoom = initialZoom;
+  const zoom = lockedZoom;
   let velCol = 0;
   let velRow = 0;
   let downX = 0;
   let downY = 0;
   let lastX = 0;
   let lastY = 0;
-  let pinchDist = 0;
   let dragging = false;
   let moved = false;
   let downIdx = -1;
   let frame = 0;
   let driftRaf = 0;
-
-  const clampZoom = (z) => Math.max(0.55, Math.min(2.1, z));
 
   function layoutMetrics() {
     const w = stage.clientWidth;
@@ -53,7 +49,7 @@ export function mountCurvedWall({
     const { w, h, baseW, height, radius, step } = layoutMetrics();
     if (w <= 0 || h <= 0) return;
 
-    const rows = Math.max(2, Math.ceil((h * 0.44) / Math.max(1, height * 1.11)) + 1);
+    const rows = Math.max(2, Math.ceil((h * 0.56) / Math.max(1, height * 1.09)) + 1);
     const cols = Math.ceil(1.38 / step) + 1;
     const visible = new Set();
 
@@ -90,7 +86,6 @@ export function mountCurvedWall({
 
           card.append(img);
           card.addEventListener('click', (e) => {
-            // Assistive / keyboard activation only; pointer taps trigger on pointerup
             if (e.detail === 0) onSelect?.(item, idx);
           });
           stage.append(card);
@@ -142,27 +137,12 @@ export function mountCurvedWall({
     driftRaf = requestAnimationFrame(tickMotion);
   }
 
-  function pairDistance() {
-    const pts = [...activePointers.values()];
-    if (pts.length < 2) return 0;
-    return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-  }
-
-  // Allow vertical scroll past the hero wall while keeping multi-touch pinch zoom crisp
-  stage.addEventListener(
-    'touchstart',
-    (e) => {
-      if (e.touches.length >= 2) e.preventDefault();
-    },
-    { passive: false },
-  );
-  stage.addEventListener(
-    'touchmove',
-    (e) => {
-      if (e.touches.length >= 2) e.preventDefault();
-    },
-    { passive: false },
-  );
+  // Block multi-touch pinch zoom on the poster wall while preserving single-finger page scroll
+  const blockPinch = (e) => {
+    if (e.touches.length >= 2) e.preventDefault();
+  };
+  stage.addEventListener('touchstart', blockPinch, { passive: false });
+  stage.addEventListener('touchmove', blockPinch, { passive: false });
 
   stage.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -179,11 +159,10 @@ export function mountCurvedWall({
       lastY = e.clientY;
       const hit = e.target.closest('.wall-card');
       downIdx = hit ? Number(hit.dataset.idx) : -1;
-    } else if (activePointers.size === 2) {
-      moved = true;
+    } else {
       dragging = false;
+      moved = true;
       downIdx = -1;
-      pinchDist = pairDistance();
     }
   });
 
@@ -191,17 +170,9 @@ export function mountCurvedWall({
     if (!activePointers.has(e.pointerId)) return;
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-    if (activePointers.size >= 2) {
-      const nextDist = pairDistance();
-      if (pinchDist > 8 && nextDist > 8) {
-        zoom = clampZoom(zoom * (nextDist / pinchDist));
-        refresh();
-      }
-      pinchDist = nextDist;
-      return;
-    }
+    // Ignore multi-touch pinch gestures (zoom is locked)
+    if (activePointers.size >= 2 || !dragging) return;
 
-    if (!dragging) return;
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
     lastX = e.clientX;
@@ -238,7 +209,7 @@ export function mountCurvedWall({
       const [rem] = activePointers.values();
       lastX = rem.x;
       lastY = rem.y;
-      dragging = true;
+      dragging = false;
     } else if (activePointers.size === 0) {
       if (wasSingle && !moved && !cancelled && downIdx >= 0) {
         const idx = downIdx;
@@ -248,25 +219,11 @@ export function mountCurvedWall({
       dragging = false;
       moved = false;
       downIdx = -1;
-      pinchDist = 0;
     }
   };
 
   stage.addEventListener('pointerup', (e) => endPointer(e, false));
   stage.addEventListener('pointercancel', (e) => endPointer(e, true));
-
-  stage.addEventListener(
-    'wheel',
-    (e) => {
-      if (e.ctrlKey || wheelZoomAll) {
-        e.preventDefault();
-        const factor = e.deltaY < 0 ? 1.07 : 0.93;
-        zoom = clampZoom(zoom * factor);
-        refresh();
-      }
-    },
-    { passive: false },
-  );
 
   stage.addEventListener('keydown', (e) => {
     const map = {
@@ -281,12 +238,6 @@ export function mountCurvedWall({
       column += delta[0];
       row += delta[1];
       refresh();
-    } else if (e.key === '+' || e.key === '=') {
-      zoom = clampZoom(zoom * 1.12);
-      refresh();
-    } else if (e.key === '-') {
-      zoom = clampZoom(zoom * 0.89);
-      refresh();
     }
   });
 
@@ -299,7 +250,6 @@ export function mountCurvedWall({
   return {
     refresh,
     reset() {
-      zoom = initialZoom;
       column = 0;
       row = 0;
       velCol = 0;
