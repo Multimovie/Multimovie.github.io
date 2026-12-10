@@ -708,8 +708,8 @@ button {
 
   .hero {
     min-height: 100svh;
-    justify-content: center;
-    padding: 66px 5vw 96px;
+    justify-content: flex-start;
+    padding: 68px 5vw 92px;
   }
 
   .hero-title {
@@ -724,11 +724,11 @@ button {
     grid-template-columns: 1fr;
     justify-items: center;
     text-align: center;
-    gap: 14px;
+    gap: 12px;
   }
 
   .device-phone {
-    width: clamp(134px, min(41vw, 24dvh), 190px);
+    width: clamp(124px, min(37vw, 22dvh), 184px);
     padding: 6px;
     border-radius: 24px;
   }
@@ -745,6 +745,8 @@ button {
   }
 
   .hero-lead {
+    font-size: 0.96875rem;
+    line-height: 1.48;
     margin-bottom: 12px;
     max-width: 34ch;
   }
