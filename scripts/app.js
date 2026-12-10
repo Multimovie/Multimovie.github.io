@@ -84,8 +84,8 @@
       heroBg.style.transform = 'translate3d(' + (pointerX * -6).toFixed(1) + 'px,' + (y * 0.14 + pointerY * -4).toFixed(1) + 'px,0)';
     }
     if (heroTitle) {
-      heroTitle.style.transform = 'translate3d(0,' + (y * 0.24).toFixed(1) + 'px,0)';
-      heroTitle.style.opacity = String(Math.max(0.18, 1 - heroRatio * 0.72));
+      heroTitle.style.transform = 'translate3d(0,' + (y * -0.06).toFixed(1) + 'px,0)';
+      heroTitle.style.opacity = String(Math.max(0.08, 1 - heroRatio * 1.15));
     }
     if (heroFg) {
       heroFg.style.transform = 'translate3d(' + (pointerX * 4).toFixed(1) + 'px,' + (y * -0.05 + pointerY * 3).toFixed(1) + 'px,0)';
@@ -225,7 +225,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.04 });
     document.querySelectorAll('.reveal').forEach(function (el) {
       io.observe(el);
     });
