@@ -1,9 +1,9 @@
 # MultiMovies Official Website
 
-Mobile-first Rotunda 3D showcase and APK release portal for **MultiMovies for Android** (`com.multimovies.app`), published at [https://multimovie.github.io/](https://multimovie.github.io/).
+Mobile-first interactive 3D curved poster wall showcase and `v3.20` APK release portal for **MultiMovies for Android** (`com.multimovies.app`), published at [https://multimovie.github.io/](https://multimovie.github.io/).
 
 ## Highlights
-- **3D Round Movie-Poster Well Hero (`Three.js`)**: Opens straight inside an 80-panel cylindrical Rotunda wall mapping **48 live `movienation.bond` movie posters** (`p01.webp`–`p48.webp`) onto curved, rounded-corner screens wrapping 360° around mobile and desktop screens
-- **Omni 1.2 Flash Chamber Landing**: Seamless 8-second looping cinema rotunda atmosphere (`rotunda-loop.webm` / `rotunda-loop.mp4`) reveals cleanly at the base of the 3D shaft
-- **Interactive Tap-to-Inspect Pull-Out Drawer**: Tap any poster on the curved 3D wall or in the 12-card sideways reel (`#reel`) to flip across all 48 titles
-- **Thumb-Zone Liquid Glass Navigation & Verified APK**: Translucent bottom dock on mobile and floating top capsule on desktop, synced to live GitHub Releases metadata (`munnighosh965-droid/multimovies`) with SHA-256 verification and real in-app screenshots
+- **Explore-Style Pinch/Swipe Curved Poster Hero (`scripts/poster-wall.js`)**: Opens full-screen into an interactive pinch-to-zoom (`0.65x`–`2.1x`) and swipe-to-glide 3D curved grid mapping all **126 merged `HDPlay4u`, `MovieNation`, and `MultiMovies` posters** without center text overlays or zoom button clutter.
+- **Corner Download APK Button (`index.html`, `styles/main.css`)**: Fixed top-right Liquid Glass capsule (`Download APK · v3.20`) accessible across mobile and desktop screens without blocking the poster wall.
+- **Interactive Tap-to-Inspect Poster Sheet & Sideways Reel (`#reel`)**: Tap any curved poster or sideways reel card to compare listed stream qualities across providers.
+- **Liquid Glass Navigation & Verified v3.20 APK Release (`#install`)**: Synced live with GitHub Releases (`munnighosh965-droid/multimovies`), bundling `v3.20` (`Build 33`, `12.4 MB / 12,978,541 bytes`, SHA-256) and real in-app screenshots.

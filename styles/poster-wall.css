@@ -4,8 +4,21 @@
   color: white; background: radial-gradient(ellipse, #202734, #05070c 82%);
   overflow: hidden; overscroll-behavior: contain;
 }
-.wall-stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; cursor: grab; }
+.hero-wall-stage,
+.wall-stage {
+  position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; cursor: grab;
+  background: radial-gradient(ellipse at 50% 48%, #151b26, #05070c 82%);
+}
+.hero-wall-stage { z-index: 2; }
+.hero-wall-stage:active,
 .wall-stage:active { cursor: grabbing; }
-.wall-card { position: absolute; top: 0; left: 0; border: 0; padding: 0; border-radius: 12px; overflow: hidden; background: #171b24; cursor: pointer; }
+.wall-card {
+  position: absolute; top: 0; left: 0; border: 1px solid rgba(255, 255, 255, 0.14); padding: 0;
+  border-radius: 14px; overflow: hidden; background: #171b24; cursor: pointer;
+  will-change: transform;
+}
 .wall-card img { width: 100%; height: 100%; display: block; object-fit: cover; pointer-events: none; }
-.wall-close { position: absolute; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); border: 1px solid #ffffff55; border-radius: 2em; color: white; background: #111a; padding: .6em 1em; cursor: pointer; }
+.wall-close {
+  position: absolute; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right));
+  border: 1px solid #ffffff55; border-radius: 2em; color: white; background: #111a; padding: .6em 1em; cursor: pointer;
+}

@@ -1,23 +1,10 @@
-import { SITE_CONTENT } from './content.js?v=9';
-import { MOVIE_POSTERS } from './posters.js?v=9';
+import { SITE_CONTENT } from './content.js?v=10';
+import { MOVIE_POSTERS } from './posters.js?v=10';
 import { clamp, easeOutCubic, lerp, range } from './scroll-math.js?v=7';
-import { drive, fitText, onFrame, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js?v=7';
-import { createRotundaWell } from './rotunda-well.js?v=7';
+import { drive, fitText, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js?v=7';
+import { mountCurvedWall } from './poster-wall.js?v=10';
 
 const { brand, pipeline: pipeCfg } = SITE_CONTENT;
-
-function buildFallbackPosterRing() {
-  const ring = document.querySelector('[data-hero-border]');
-  if (!ring || !MOVIE_POSTERS.length) return;
-  const count = 24;
-  for (let i = 0; i < count; i += 1) {
-    const item = MOVIE_POSTERS[i % MOVIE_POSTERS.length];
-    const cell = document.createElement('div');
-    cell.className = 'rotunda-preload-tile';
-    cell.innerHTML = `<img src="${item.poster}" alt="" width="320" height="480" loading="eager" decoding="async" />`;
-    ring.appendChild(cell);
-  }
-}
 
 function setupNavigation() {
   const dockButtons = [...document.querySelectorAll('[data-nav]')];
@@ -76,9 +63,11 @@ function setupPosterInspector() {
     }
     if (titleEl) titleEl.textContent = item.title;
     const availability = modal.querySelector('[data-inspector-sources]');
-    if (availability) availability.textContent = item.sources.length > 1
-      ? 'Recommended: ' + item.source + '. Highest listed resolution, with HDPlay4u preferred on ties. Available: ' + item.sources.join(' / ')
-      : 'Listed source: ' + item.sources[0];
+    if (availability) {
+      availability.textContent = item.sources.length > 1
+        ? `Recommended: ${item.source}. Highest listed resolution, with HDPlay4u preferred on ties. Available: ${item.sources.join(' / ')}`
+        : `Listed source: ${item.sources[0]}`;
+    }
     if (metaEl) {
       metaEl.textContent = `${String(current + 1).padStart(2, '0')} / ${MOVIE_POSTERS.length} · ${item.kind} · ${item.year} · ${item.quality}`;
     }
@@ -111,69 +100,16 @@ function setupPosterInspector() {
   return openPoster;
 }
 
-function setupRotundaHeroStage(openPoster) {
-  const stageEl = document.getElementById('rotunda');
-  if (!stageEl) return;
+function setupHeroExploreWall(openPoster) {
+  const heroStage = document.querySelector('[data-hero-wall]');
+  if (!heroStage) return;
 
-  const canvas = stageEl.querySelector('[data-rotunda-canvas]');
-  const heroCore = stageEl.querySelector('[data-hero-core]');
-  const chamberFloor = stageEl.querySelector('[data-chamber-floor]');
-  const apron = stageEl.querySelector('[data-well-apron]');
-  const depthEl = stageEl.querySelector('[data-well-depth]');
-  const pullBtn = stageEl.querySelector('[data-pull-featured]');
-
-  const well = canvas
-    ? createRotundaWell({
-        canvas,
-        posters: MOVIE_POSTERS,
-        onSelectPoster: (_item, index) => openPoster(index),
-      })
-    : null;
-
-  if (canvas && well) {
-    canvas.classList.add('is-ready');
-  }
-
-  let currentP = 0;
-
-  pullBtn?.addEventListener('click', () => {
-    const idx = Math.floor(clamp(currentP, 0, 0.99) * MOVIE_POSTERS.length);
-    openPoster(idx);
-  });
-
-  drive(stageEl, (p, _rect, _vh, reduced) => {
-    currentP = p;
-    well?.update(p, reduced);
-
-    if (heroCore) {
-      const heroOut = range(p, 0.04, 0.2);
-      heroCore.style.opacity = String(1 - heroOut);
-      heroCore.style.transform = `translate3d(0, ${lerp(0, -32, heroOut).toFixed(1)}px, 0)`;
-      heroCore.style.pointerEvents = heroOut > 0.7 ? 'none' : '';
-    }
-
-    if (depthEl) {
-      const meters = Math.round(clamp(range(p, 0, 0.85)) * 120);
-      depthEl.textContent = `WELL DEPTH · ${meters}M / 120M`;
-    }
-
-    if (chamberFloor) {
-      const baseOp = easeOutCubic(range(p, 0.68, 0.88));
-      chamberFloor.style.opacity = String(baseOp * 0.78);
-    }
-
-    if (apron) {
-      const exit = range(p, 0.84, 1.0);
-      apron.style.transform = `translate3d(0, ${(-exit * 105).toFixed(2)}svh, 0)`;
-    }
-  });
-
-  onFrame((_time, reduced) => {
-    if (reduced || !well) return;
-    const rect = stageEl.getBoundingClientRect();
-    if (rect.bottom > 0 && rect.top < window.innerHeight) {
-      well.update(currentP, false);
-    }
+  mountCurvedWall({
+    stage: heroStage,
+    posters: MOVIE_POSTERS,
+    initialZoom: 1.24,
+    wheelZoomAll: false,
+    onSelect: (_item, idx) => openPoster(idx),
   });
 }
 
@@ -203,7 +139,7 @@ function buildReelCards(openPoster) {
       </button>
     `;
     li.querySelector('.reel__cap').textContent = item.title;
-    li.querySelector('img').alt = item.title + ' poster';
+    li.querySelector('img').alt = `${item.title} poster`;
     li.querySelector('[data-open-poster]')?.addEventListener('click', () => openPoster(i));
     track.appendChild(li);
   });
@@ -319,11 +255,17 @@ function setupCopyChecksum() {
   });
 }
 
+function formatApkSize(bytes) {
+  if (!Number.isFinite(bytes) || bytes <= 0) return brand.sizeFallback;
+  if (bytes >= 1048576) {
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB (${bytes.toLocaleString('en-US')} bytes)`;
+  }
+  return `${Math.round(bytes / 1024)} KB (${bytes.toLocaleString('en-US')} bytes)`;
+}
+
 async function hydrateReleaseMetadata() {
   const statusEl = document.querySelector('[data-live-status]');
-  const tagPill = document.querySelector('[data-live-tag-pill]');
   const heroCta = document.querySelector('[data-hero-cta-label]');
-  const heroLeft = document.querySelector('[data-hero-left]');
   const installCta = document.querySelector('[data-install-cta]');
   const specTag = document.querySelector('[data-spec-tag]');
   const specSize = document.querySelector('[data-spec-size]');
@@ -338,18 +280,18 @@ async function hydrateReleaseMetadata() {
     if (!apk?.browser_download_url || !/^sha256:[a-f0-9]{64}$/i.test(apk.digest || '')) {
       throw new Error('Incomplete APK metadata');
     }
+
     const shaText = document.querySelector('[data-sha-text]');
     if (shaText) shaText.textContent = apk.digest.slice(7);
     const tag = data.tag_name || brand.versionFallback;
-    const sizeKb = apk?.size ? Math.round(apk.size / 1024) : null;
-    const sizeLabel = apk?.size ? `${sizeKb} KB (${apk.size.toLocaleString('en-US')} bytes)` : brand.sizeFallback;
+    const sizeLabel = apk?.size ? formatApkSize(apk.size) : brand.sizeFallback;
+    const buildMatch = `${data.name || ''} ${data.body || ''}`.match(/Build\s+(\d+)/i);
+    const buildLabel = buildMatch ? `Build ${buildMatch[1]}` : brand.buildFallback;
     const url = apk?.browser_download_url || brand.apkUrlFallback;
 
-    if (tagPill) tagPill.textContent = `${tag} · Android Cinema Well`;
-    if (heroCta) heroCta.textContent = `Get APK · ${tag}`;
-    if (heroLeft && sizeKb) heroLeft.textContent = `${MOVIE_POSTERS.length} FILMS · ${sizeKb} KB APK`;
+    if (heroCta) heroCta.textContent = `Download APK · ${tag}`;
     if (installCta) installCta.textContent = `Download MultiMovies ${tag} APK`;
-    if (specTag) specTag.textContent = tag === brand.versionFallback ? `${tag} (${brand.buildFallback})` : tag;
+    if (specTag) specTag.textContent = `${tag} (${buildLabel})`;
     if (specSize) specSize.textContent = sizeLabel;
     if (notesTitle) notesTitle.textContent = `${tag} Liquid Glass Shell`;
     apkLinks.forEach((a) => (a.href = url));
@@ -362,13 +304,10 @@ async function hydrateReleaseMetadata() {
 function init() {
   startScroll();
   watchReveals(document);
-  buildFallbackPosterRing();
   setupNavigation();
   const openPoster = setupPosterInspector();
-  document.addEventListener('wall-select', event => openPoster(event.detail));
-  document.querySelector('#poster-wall').dataset.inspectorReady = 'true';
+  setupHeroExploreWall(openPoster);
   buildReelCards(openPoster);
-  setupRotundaHeroStage(openPoster);
   setupReelStage();
   setupPipelineStage();
   setupCopyChecksum();

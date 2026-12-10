@@ -1,35 +1,25 @@
 export const SITE_CONTENT = {
   brand: {
     name: 'MultiMovies',
-    kicker: 'Android Cinema Well',
+    kicker: 'Android Streaming APK',
     packageId: 'com.multimovies.app',
-    versionFallback: 'v3.16',
-    buildFallback: 'Build 29',
-    sizeFallback: '311 KB (318,742 bytes)',
-    sha256Fallback: '99c18f1c801224056bf63db309e6a7546d27372072676bc6eeda1c270ec4f06d',
-    apkUrlFallback: 'https://github.com/munnighosh965-droid/multimovies/releases/download/v3.16/MultiMovies.apk',
+    versionFallback: 'v3.20',
+    buildFallback: 'Build 33',
+    sizeFallback: '12.4 MB (12,978,541 bytes)',
+    sha256Fallback: 'ee712851b5459eb2c2188282f16c33e3bd5f549b1ece68b77af984d58ca0ea84',
+    apkUrlFallback: 'https://github.com/munnighosh965-droid/multimovies/releases/download/v3.20/MultiMovies.apk',
     apiUrl: 'https://api.github.com/repos/munnighosh965-droid/multimovies/releases/latest',
     repoUrl: 'https://github.com/munnighosh965-droid/multimovies',
     sourceUrl: 'https://hdplay4u.tv',
-    creditsNote: 'Sanctuary motion by Google Flow (Omni 1.2 Flash); optical imagery by Google Flow (Nano Banana 3); 48 live posters fetched from MovieNation.',
+    creditsNote: '355 starter posters offline in v3.20; merged catalogs from HDPlay4u, MultiMovies, and MovieNation.',
   },
 
   nav: [
-    { id: 'rotunda', label: 'Well' },
+    { id: 'rotunda', label: 'Explore' },
     { id: 'reel', label: 'Posters' },
     { id: 'pipeline', label: 'Path' },
     { id: 'install', label: 'APK' },
   ],
-
-  rotunda: {
-    eyebrow: 'Poster Well · 126 Titles',
-    headlineTop: '126 titles.',
-    headlineEmphasis: 'One round wall.',
-    subtext: 'Browse movies and shows from HDPlay4u, MultiMovies, and MovieNation. Tap a poster to compare listed sources.',
-    primaryCta: 'Get APK · v3.16',
-    hudLeft: '80 CURVED SCREENS · MOVIENATION',
-    hudPrompt: 'TAP ANY POSTER IN THE RING TO INSPECT',
-  },
 
   reel: {
     eyebrow: '02 · Movies and shows · All sources',
@@ -44,23 +34,23 @@ export const SITE_CONTENT = {
     steps: [
       {
         code: 'LEG 01',
-        title: 'Browse all three catalogs',
-        body: 'Home combines matching titles and recommends a source using its listed resolution.',
+        title: 'Browse all three catalogs offline-first',
+        body: 'v3.20 bundles 355 WebP posters in APK assets so Home shelves and the Explore 3D wall open without waiting.',
       },
       {
         code: 'LEG 02',
         title: 'Strip Ad & Pop-Up Vectors',
-        body: 'Intercepts third-party ad requests and blocks pop-under redirects before embeds load.',
+        body: 'Intercepts third-party ad hosts and blocks popunder scripts before video embeds load.',
       },
       {
         code: 'LEG 03',
         title: 'Render Inside Liquid Glass UI',
-        body: 'Frames Home, Explore, Search, and Library cleanly inside the 32dp thumb-zone dock.',
+        body: 'Pinch-to-zoom 3D Explore wall with 18 priority loader threads and 48 MB RAM + 48 MB disk caching.',
       },
       {
         code: 'LEG 04',
         title: 'Verify Pushed GitHub APK Updates',
-        body: 'Polls GitHub Releases from the built-in Update tab and downloads signed APK upgrades in-app.',
+        body: 'Polls GitHub Releases with HTTP 504 retry fallback and downloads verified APK builds in-app.',
       },
     ],
   },
