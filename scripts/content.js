@@ -11,40 +11,29 @@ export const SITE_CONTENT = {
     apiUrl: 'https://api.github.com/repos/munnighosh965-droid/multimovies/releases/latest',
     repoUrl: 'https://github.com/munnighosh965-droid/multimovies',
     sourceUrl: 'https://movienation.bond',
-    creditsNote: 'Hero motion by Google Flow (Omni 1.2 Flash); cinema architectural scenes by Google Flow (Nano Banana 3); live poster catalogue fetched from MovieNation.',
+    creditsNote: 'Sanctuary motion by Google Flow (Omni 1.2 Flash); optical imagery by Google Flow (Nano Banana 3); 48 live posters fetched from MovieNation.',
   },
 
   nav: [
-    { id: 'cinema', label: 'Home' },
     { id: 'rotunda', label: 'Well' },
     { id: 'reel', label: 'Posters' },
     { id: 'pipeline', label: 'Path' },
     { id: 'install', label: 'APK' },
   ],
 
-  hero: {
-    headlineTop: 'Twenty posters.',
-    headlineEmphasis: 'One well.',
-    subtext: 'Descend into MultiMovies for Android — direct MovieNation playback with WebView ad suppression and a 32dp Liquid Glass dock.',
-    primaryCta: 'Get APK · v2.7',
-    secondaryCta: 'Descend the rotunda',
-    footerLeft: '283 KB SIGNED APK',
-    footerCenterLead: 'Scroll',
-    footerCenterTail: 'To Descend Shaft',
-    footerRight: 'ANDROID 5.0+ · API 21',
-  },
-
   rotunda: {
-    eyebrow: '01 · Cylindrical Gallery',
-    headlineTop: 'Fall down',
-    headlineEmphasis: 'the shaft.',
-    hudLeft: '32 SCREENS · MOVIENATION LIVE',
-    hudPrompt: 'TAP ANY POSTER ON THE CURVED WALL TO PULL IT OFF',
+    eyebrow: 'Live Poster Well · 48 Films',
+    headlineTop: '48 films.',
+    headlineEmphasis: 'One round wall.',
+    subtext: 'Direct MovieNation playback inside a 32dp Liquid Glass dock for Android — zero redirect traps, zero pop-ups.',
+    primaryCta: 'Get APK · v2.7',
+    hudLeft: '80 CURVED SCREENS · MOVIENATION',
+    hudPrompt: 'TAP ANY POSTER IN THE RING TO INSPECT',
   },
 
   reel: {
-    eyebrow: '02 · Now Playing Catalogue',
-    headline: 'Pull any release from the wall.',
+    eyebrow: '02 · Live MovieNation Catalogue',
+    headline: 'Pull any poster off the curve.',
   },
 
   pipeline: {
@@ -56,22 +45,22 @@ export const SITE_CONTENT = {
       {
         code: 'LEG 01',
         title: 'Resolve MovieNation Catalogue',
-        body: 'Fetches live poster feeds and direct watch links straight from movienation.bond without third-party aggregators.',
+        body: 'Fetches live poster shelves and direct stream URLs from movienation.bond without third-party scrapers.',
       },
       {
         code: 'LEG 02',
         title: 'Strip Ad & Pop-Up Vectors',
-        body: 'Blocks pop-under scripts, betting overlays, and redirect chains before stream embeds paint.',
+        body: 'Intercepts third-party ad requests and blocks pop-under redirects before embeds load.',
       },
       {
         code: 'LEG 03',
         title: 'Render Inside Liquid Glass UI',
-        body: 'Pins Home, Explore, Search, and Library inside the 32dp translucent thumb-zone dock.',
+        body: 'Frames Home, Explore, Search, and Library cleanly inside the 32dp thumb-zone dock.',
       },
       {
         code: 'LEG 04',
         title: 'Verify Pushed GitHub APK Updates',
-        body: 'Checks GitHub Releases from the in-app Update tab and pulls signed APK builds directly.',
+        body: 'Polls GitHub Releases from the built-in Update tab and downloads signed APK upgrades in-app.',
       },
     ],
   },

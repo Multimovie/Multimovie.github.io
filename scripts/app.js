@@ -1,30 +1,22 @@
-import { SITE_CONTENT } from './content.js?v=6';
-import { MOVIE_POSTERS } from './posters.js?v=6';
-import { clamp, easeOutCubic, range } from './scroll-math.js?v=6';
-import { drive, fitText, onFrame, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js?v=6';
-import { createRotundaWell } from './rotunda-well.js?v=6';
+import { SITE_CONTENT } from './content.js?v=7';
+import { MOVIE_POSTERS } from './posters.js?v=7';
+import { clamp, easeOutCubic, lerp, range } from './scroll-math.js?v=7';
+import { drive, fitText, onFrame, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js?v=7';
+import { createRotundaWell } from './rotunda-well.js?v=7';
 
 const { brand, pipeline: pipeCfg } = SITE_CONTENT;
 
-function buildHeroPosterBorder() {
-  const wall = document.querySelector('[data-hero-border]');
-  if (!wall) return;
+function buildFallbackPosterRing() {
+  const ring = document.querySelector('[data-hero-border]');
+  if (!ring || !MOVIE_POSTERS.length) return;
   const count = 24;
   for (let i = 0; i < count; i += 1) {
     const item = MOVIE_POSTERS[i % MOVIE_POSTERS.length];
     const cell = document.createElement('div');
-    cell.className = 'hero__border-tile';
-    cell.innerHTML = `<img src="${item.poster}" alt="" width="360" height="540" loading="eager" decoding="async" />`;
-    wall.appendChild(cell);
+    cell.className = 'rotunda-preload-tile';
+    cell.innerHTML = `<img src="${item.poster}" alt="" width="320" height="480" loading="eager" decoding="async" />`;
+    ring.appendChild(cell);
   }
-}
-
-function setupHeroVideo() {
-  const film = document.querySelector('[data-hero-video]');
-  if (!film) return;
-  const ready = () => film.classList.add('is-ready');
-  if (film.readyState >= 3) ready();
-  else film.addEventListener('canplay', ready, { once: true });
 }
 
 function setupNavigation() {
@@ -71,7 +63,7 @@ function setupPosterInspector() {
   const closeBtn = document.querySelector('[data-inspector-close]');
   const prevBtn = document.querySelector('[data-inspector-prev]');
   const nextBtn = document.querySelector('[data-inspector-next]');
-  if (!modal) return () => {};
+  if (!modal || !MOVIE_POSTERS.length) return () => {};
 
   let current = 0;
 
@@ -115,11 +107,12 @@ function setupPosterInspector() {
   return openPoster;
 }
 
-function setupRotundaStage(openPoster) {
+function setupRotundaHeroStage(openPoster) {
   const stageEl = document.getElementById('rotunda');
   if (!stageEl) return;
 
   const canvas = stageEl.querySelector('[data-rotunda-canvas]');
+  const heroCore = stageEl.querySelector('[data-hero-core]');
   const chamberFloor = stageEl.querySelector('[data-chamber-floor]');
   const apron = stageEl.querySelector('[data-well-apron]');
   const depthEl = stageEl.querySelector('[data-well-depth]');
@@ -133,6 +126,10 @@ function setupRotundaStage(openPoster) {
       })
     : null;
 
+  if (canvas && well) {
+    canvas.classList.add('is-ready');
+  }
+
   let currentP = 0;
 
   pullBtn?.addEventListener('click', () => {
@@ -144,14 +141,21 @@ function setupRotundaStage(openPoster) {
     currentP = p;
     well?.update(p, reduced);
 
+    if (heroCore) {
+      const heroOut = range(p, 0.04, 0.2);
+      heroCore.style.opacity = String(1 - heroOut);
+      heroCore.style.transform = `translate3d(0, ${lerp(0, -32, heroOut).toFixed(1)}px, 0)`;
+      heroCore.style.pointerEvents = heroOut > 0.7 ? 'none' : '';
+    }
+
     if (depthEl) {
       const meters = Math.round(clamp(range(p, 0, 0.85)) * 120);
       depthEl.textContent = `WELL DEPTH · ${meters}M / 120M`;
     }
 
     if (chamberFloor) {
-      const baseOp = easeOutCubic(range(p, 0.68, 0.86));
-      chamberFloor.style.opacity = String(baseOp * 0.72);
+      const baseOp = easeOutCubic(range(p, 0.68, 0.88));
+      chamberFloor.style.opacity = String(baseOp * 0.78);
     }
 
     if (apron) {
@@ -160,7 +164,6 @@ function setupRotundaStage(openPoster) {
     }
   });
 
-  // Gentle ambient well drift on screen even between wheel ticks when motion is allowed
   onFrame((_time, reduced) => {
     if (reduced || !well) return;
     const rect = stageEl.getBoundingClientRect();
@@ -173,9 +176,9 @@ function setupRotundaStage(openPoster) {
 function buildReelCards(openPoster) {
   const track = document.querySelector('[data-reel-track]');
   const totalEl = document.querySelector('[data-reel-total]');
-  if (!track) return;
+  if (!track || !MOVIE_POSTERS.length) return;
 
-  const featured = MOVIE_POSTERS.slice(0, 8);
+  const featured = MOVIE_POSTERS.slice(0, 12);
   if (totalEl) totalEl.textContent = String(featured.length).padStart(2, '0');
 
   featured.forEach((item, i) => {
@@ -186,7 +189,7 @@ function buildReelCards(openPoster) {
       <button type="button" class="reel__card-btn" data-open-poster="${i}">
         <figure>
           <div class="reel__frame">
-            <img src="${item.poster}" alt="${item.title} (${item.year}) poster" width="360" height="540" loading="eager" decoding="async" />
+            <img src="${item.poster}" alt="${item.title} (${item.year}) poster" width="320" height="480" loading="eager" decoding="async" />
           </div>
           <figcaption class="reel__meta">
             <div class="reel__cap">${String(i + 1).padStart(2, '0')} · ${item.title}</div>
@@ -333,7 +336,7 @@ async function hydrateReleaseMetadata() {
 
     if (tagPill) tagPill.textContent = `${tag} · Android Cinema Well`;
     if (heroCta) heroCta.textContent = `Get APK · ${tag}`;
-    if (heroLeft && sizeKb) heroLeft.textContent = `${sizeKb} KB SIGNED APK`;
+    if (heroLeft && sizeKb) heroLeft.textContent = `${MOVIE_POSTERS.length} FILMS · ${sizeKb} KB APK`;
     if (installCta) installCta.textContent = `Download MultiMovies ${tag} APK`;
     if (specTag) specTag.textContent = `${tag} (${brand.buildFallback})`;
     if (specSize) specSize.textContent = sizeLabel;
@@ -348,12 +351,11 @@ async function hydrateReleaseMetadata() {
 function init() {
   startScroll();
   watchReveals(document);
-  buildHeroPosterBorder();
-  setupHeroVideo();
+  buildFallbackPosterRing();
   setupNavigation();
   const openPoster = setupPosterInspector();
   buildReelCards(openPoster);
-  setupRotundaStage(openPoster);
+  setupRotundaHeroStage(openPoster);
   setupReelStage();
   setupPipelineStage();
   setupCopyChecksum();

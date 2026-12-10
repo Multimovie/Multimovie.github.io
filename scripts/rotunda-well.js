@@ -1,13 +1,13 @@
 import * as THREE from 'https://esm.sh/three@0.170.0';
-import { easeOutCubic, lerp, range } from './scroll-math.js?v=6';
+import { easeOutCubic, lerp, range } from './scroll-math.js?v=7';
 
-const TIERS = 4;
-const PER_RING = 14;
-const RADIUS = 3.65;
-const TIER_GAP = 1.88;
-const POSTER_H = 1.68;
+const TIERS = 5;
+const PER_RING = 16;
+const RADIUS = 3.85;
+const TIER_GAP = 1.64;
+const POSTER_H = 1.44;
 
-/** Procedural rounded-rectangle mask so every curved 3D poster panel has crisp rounded corners. */
+/** Procedural rounded-rectangle mask so every curved poster panel has crisp rounded corners. */
 function makeRoundedMaskTexture() {
   const w = 128;
   const h = 192;
@@ -37,8 +37,8 @@ function makeRoundedMaskTexture() {
 }
 
 /**
- * Builds the interactive Three.js cylindrical movie-poster well driven by the single
- * page scroll loop. Posters bend along the circular perimeter wall as a rounded border.
+ * Builds the 3D Rotunda hero: 80 curved, rounded-corner MovieNation poster panels
+ * lining a circular architectural shaft on both mobile and desktop screens.
  */
 export function createRotundaWell({ canvas, posters, onSelectPoster }) {
   let renderer;
@@ -56,47 +56,47 @@ export function createRotundaWell({ canvas, posters, onSelectPoster }) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.1;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#05070c');
-  scene.fog = new THREE.FogExp2('#05070c', 0.082);
+  scene.fog = new THREE.FogExp2('#05070c', 0.072);
 
-  const camera = new THREE.PerspectiveCamera(64, 1, 0.1, 40);
+  const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 42);
   const wellGroup = new THREE.Group();
   scene.add(wellGroup);
 
-  const ambient = new THREE.AmbientLight('#d4dcf4', 0.52);
+  const ambient = new THREE.AmbientLight('#d4dcf4', 0.56);
   scene.add(ambient);
 
-  const shaftLight = new THREE.PointLight('#ffffff', 20, 18, 1.35);
-  shaftLight.position.set(0, 1.4, 0);
+  const shaftLight = new THREE.PointLight('#ffffff', 22, 18, 1.3);
+  shaftLight.position.set(0, 2.2, 0);
   scene.add(shaftLight);
 
-  const baseAmberLight = new THREE.PointLight('#ff8a2b', 30, 14, 1.4);
-  baseAmberLight.position.set(0, -3.5, 0.5);
+  const baseAmberLight = new THREE.PointLight('#ff8a2b', 32, 16, 1.35);
+  baseAmberLight.position.set(0, -4.1, 0.6);
   scene.add(baseAmberLight);
 
-  const crimsonRimLight = new THREE.PointLight('#e50922', 28, 15, 1.4);
-  crimsonRimLight.position.set(-1.3, -2.0, -1.2);
+  const crimsonRimLight = new THREE.PointLight('#e50922', 30, 16, 1.35);
+  crimsonRimLight.position.set(-1.3, -2.5, -1.2);
   scene.add(crimsonRimLight);
 
-  // Subtle architectural tier bands framing the rounded poster wall rings
+  // Subtle metallic ring rails uniting each tier into an unbroken circular border
   const ringMat = new THREE.MeshBasicMaterial({
     color: '#ffffff',
     transparent: true,
-    opacity: 0.11,
+    opacity: 0.12,
   });
   for (let t = 0; t <= TIERS; t += 1) {
-    const ringGeo = new THREE.TorusGeometry(RADIUS + 0.05, 0.012, 8, 84);
+    const ringGeo = new THREE.TorusGeometry(RADIUS + 0.05, 0.012, 8, 96);
     const ring = new THREE.Mesh(ringGeo, ringMat);
     ring.rotation.x = Math.PI / 2;
-    ring.position.y = (1.5 - t) * TIER_GAP + TIER_GAP * 0.5;
+    ring.position.y = (2 - t) * TIER_GAP + TIER_GAP * 0.5;
     wellGroup.add(ring);
   }
 
-  // Sanctuary circular base floor at the bottom of the cylinder
-  const floorGeo = new THREE.CircleGeometry(RADIUS + 0.45, 72);
+  // Floor sanctuary disk & crimson perimeter ring at the base of the shaft
+  const floorGeo = new THREE.CircleGeometry(RADIUS + 0.5, 72);
   const floorMat = new THREE.MeshStandardMaterial({
     color: '#0b0e16',
     roughness: 0.42,
@@ -104,19 +104,19 @@ export function createRotundaWell({ canvas, posters, onSelectPoster }) {
   });
   const floorMesh = new THREE.Mesh(floorGeo, floorMat);
   floorMesh.rotation.x = -Math.PI / 2;
-  floorMesh.position.y = -4.25;
+  floorMesh.position.y = -4.65;
   scene.add(floorMesh);
 
-  const haloGeo = new THREE.RingGeometry(1.05, 1.48, 72);
+  const haloGeo = new THREE.RingGeometry(1.1, 1.55, 72);
   const haloMat = new THREE.MeshBasicMaterial({
     color: '#e50922',
     transparent: true,
-    opacity: 0.4,
+    opacity: 0.42,
     side: THREE.DoubleSide,
   });
   const haloMesh = new THREE.Mesh(haloGeo, haloMat);
   haloMesh.rotation.x = -Math.PI / 2;
-  haloMesh.position.y = -4.23;
+  haloMesh.position.y = -4.63;
   scene.add(haloMesh);
 
   const loader = new THREE.TextureLoader();
@@ -129,20 +129,19 @@ export function createRotundaWell({ canvas, posters, onSelectPoster }) {
     return tex;
   });
 
-  // Curved cylindrical arc segment so every movie poster bends around the circular rotunda wall
+  // Curved cylindrical arc segments lining all 5 tiers continuously
   const stepTheta = (Math.PI * 2) / PER_RING;
-  const arcTheta = stepTheta * 0.87;
+  const arcTheta = stepTheta * 0.89;
   const curvedArcGeo = new THREE.CylinderGeometry(
     RADIUS,
     RADIUS,
     POSTER_H,
-    8,
+    7,
     1,
     true,
     -arcTheta / 2,
     arcTheta,
   );
-  // Flip horizontal UVs so poster artwork & titles read left-to-right from inside the cylinder
   const uvAttr = curvedArcGeo.attributes.uv;
   for (let i = 0; i < uvAttr.count; i += 1) {
     uvAttr.setX(i, 1 - uvAttr.getX(i));
@@ -151,7 +150,7 @@ export function createRotundaWell({ canvas, posters, onSelectPoster }) {
 
   const panels = [];
   for (let tier = 0; tier < TIERS; tier += 1) {
-    const y = (1.5 - tier) * TIER_GAP;
+    const y = (2 - tier) * TIER_GAP;
     const angleOffset = (tier % 2) * (stepTheta * 0.5);
 
     for (let slot = 0; slot < PER_RING; slot += 1) {
@@ -163,11 +162,11 @@ export function createRotundaWell({ canvas, posters, onSelectPoster }) {
         map: textures[idx],
         emissiveMap: textures[idx],
         emissive: new THREE.Color('#ffffff'),
-        emissiveIntensity: 0.42,
+        emissiveIntensity: 0.48,
         alphaMap: roundedAlpha,
         alphaTest: 0.45,
         side: THREE.BackSide,
-        roughness: 0.48,
+        roughness: 0.45,
         metalness: 0.06,
       });
 
@@ -186,7 +185,7 @@ export function createRotundaWell({ canvas, posters, onSelectPoster }) {
     const h = canvas.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(1, h);
-    camera.fov = w < 768 ? 72 : 54;
+    camera.fov = w < 768 ? 74 : 56;
     camera.updateProjectionMatrix();
   };
   resize();
@@ -257,15 +256,15 @@ export function createRotundaWell({ canvas, posters, onSelectPoster }) {
     const dp = p - prevP;
     prevP = p;
     if (!reduced) {
-      momentum = lerp(momentum, dp * 26, 0.14);
-      spinOffset += spinVel + momentum * 0.18 + 0.0014;
+      momentum = lerp(momentum, dp * 28, 0.14);
+      spinOffset += spinVel + momentum * 0.2 + 0.0014;
       spinVel *= 0.92;
     }
 
     const descend = easeOutCubic(range(p, 0.0, 0.86));
-    const camY = lerp(3.15, -3.35, descend);
-    const camRadius = canvas.clientWidth < 768 ? 1.42 : 1.15;
-    const orbitAngle = p * Math.PI * 1.9 + spinOffset;
+    const camY = lerp(3.45, -3.75, descend);
+    const camRadius = canvas.clientWidth < 768 ? 1.52 : 1.25;
+    const orbitAngle = p * Math.PI * 2.1 + spinOffset;
 
     camera.position.set(
       Math.sin(orbitAngle) * camRadius,
@@ -273,12 +272,13 @@ export function createRotundaWell({ canvas, posters, onSelectPoster }) {
       Math.cos(orbitAngle) * camRadius,
     );
 
-    const lookAngle = orbitAngle + 0.35;
-    const lookDown = lerp(1.45, 0.18, range(p, 0.55, 0.88));
+    // At p=0 gaze downward into the circular rings so posters wrap as a glowing border around center
+    const lookAngle = orbitAngle + 0.28;
+    const lookDown = lerp(1.55, 0.22, range(p, 0.55, 0.88));
     camera.lookAt(
-      -Math.sin(lookAngle) * 2.35,
+      -Math.sin(lookAngle) * 2.3,
       camY - lookDown,
-      -Math.cos(lookAngle) * 2.35,
+      -Math.cos(lookAngle) * 2.3,
     );
 
     wellGroup.rotation.y = orbitAngle * 0.22;

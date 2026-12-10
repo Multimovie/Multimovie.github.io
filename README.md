@@ -3,8 +3,7 @@
 Mobile-first Rotunda 3D showcase and APK release portal for **MultiMovies for Android** (`com.multimovies.app`), published at [https://multimovie.github.io/](https://multimovie.github.io/).
 
 ## Highlights
-- **Omni 1.2 Flash Hero**: Seamless 8-second looping cinema rotunda descent encoded in VP9 WebM (`380 KB`) and faststart H.264 MP4 (`667 KB`) with crisp WebP poster fallback
-- **3D Cylindrical Movie Poster Well (`Three.js`)**: Scroll down through 32 backlit poster panels mapping 20 live MovieNation titles (`Ramayana: Rise of a Legend`, `Eetha`, `Maatrubhumi`, `Sister Midnight`, `Dark`, and more) with raycasted tap-to-inspect pull-out sheets
-- **Nano Banana 3 Architectural Imagery**: Custom portrait and widescreen renders (`flow-hero-m.webp`, `flow-prism-m.webp`, `flow-cinema-d.webp`) anchored to obsidian `#05070c` and `#0b0e16` grounds
-- **Thumb-Zone Liquid Glass Navigation**: Floating translucent dock on mobile bottom / desktop top synced with Lenis smooth scroll
-- **Direct Verified GitHub APK**: Polls `munnighosh965-droid/multimovies` releases live, displays v2+v3 APK specs, in-app screenshots (`screen-home.webp`, `screen-player.webp`), and one-tap SHA-256 copy
+- **3D Round Movie-Poster Well Hero (`Three.js`)**: Opens straight inside an 80-panel cylindrical Rotunda wall mapping **48 live `movienation.bond` movie posters** (`p01.webp`–`p48.webp`) onto curved, rounded-corner screens wrapping 360° around mobile and desktop screens
+- **Omni 1.2 Flash Chamber Landing**: Seamless 8-second looping cinema rotunda atmosphere (`rotunda-loop.webm` / `rotunda-loop.mp4`) reveals cleanly at the base of the 3D shaft
+- **Interactive Tap-to-Inspect Pull-Out Drawer**: Tap any poster on the curved 3D wall or in the 12-card sideways reel (`#reel`) to flip across all 48 titles
+- **Thumb-Zone Liquid Glass Navigation & Verified APK**: Translucent bottom dock on mobile and floating top capsule on desktop, synced to live GitHub Releases metadata (`munnighosh965-droid/multimovies`) with SHA-256 verification and real in-app screenshots
