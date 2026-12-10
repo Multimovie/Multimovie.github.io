@@ -1,4 +1,4 @@
-import { pinProgress } from './scroll-math.js';
+import { pinProgress } from './scroll-math.js?v=2';
 
 const subscribers = new Set();
 let lenis = null;

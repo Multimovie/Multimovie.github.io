@@ -1,6 +1,6 @@
-import { SITE_CONTENT } from './content.js';
-import { clamp, easeOutCubic, lerp, range } from './scroll-math.js';
-import { drive, fitText, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js';
+import { SITE_CONTENT } from './content.js?v=2';
+import { clamp, easeOutCubic, lerp, range } from './scroll-math.js?v=2';
+import { drive, fitText, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js?v=2';
 
 const { brand, stage: stageCfg, pipeline: pipeCfg } = SITE_CONTENT;
 
