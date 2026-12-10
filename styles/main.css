@@ -724,6 +724,7 @@ html.js [data-reveal].is-in {
   .reel {
     flex-direction: row;
     align-items: center;
+    justify-content: flex-start;
     padding-bottom: 0;
   }
 
