@@ -219,11 +219,12 @@ img {
   z-index: 1;
   pointer-events: none;
   writing-mode: vertical-rl;
-  font-family: var(--font-kanji);
+  font-family: var(--font-sans);
   font-weight: 800;
-  font-size: min(19vh, 12.5vw);
-  line-height: 1.02;
-  letter-spacing: 0.02em;
+  font-size: min(14vh, 9.5vw);
+  line-height: 0.96;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .kanji-col span {
@@ -238,18 +239,18 @@ img {
 
 .kanji-left {
   left: 2.4vw;
-  top: 13vh;
+  top: 14vh;
 }
 
 .kanji-right {
   right: 2.4vw;
-  top: 9vh;
+  top: 10vh;
 }
 
 @media (max-width: 767px) {
   .kanji-col {
-    font-size: 20vw;
-    opacity: 0.78;
+    font-size: min(17vw, 10vh);
+    opacity: 0.72;
   }
 }
 
@@ -461,16 +462,16 @@ img {
   margin-left: 2px;
 }
 
-/* Caption directly below shelf */
+/* Caption + direct hero APK action directly below shelf */
 .caption {
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  top: calc(var(--cy) + var(--H) / 2 + 4.2vh);
+  top: calc(var(--cy) + var(--H) / 2 + 2.8vh);
   display: grid;
   justify-items: center;
-  gap: 10px;
-  z-index: 15;
+  gap: 8px;
+  z-index: 23;
   text-align: center;
   pointer-events: none;
 }
@@ -490,7 +491,7 @@ img {
 
 .cap-title {
   font-weight: 600;
-  font-size: clamp(28px, 3.4vw, 46px);
+  font-size: clamp(26px, 3.2vw, 42px);
   line-height: 1.06;
   letter-spacing: -0.015em;
   color: var(--cobalt);
@@ -500,7 +501,7 @@ img {
   font-weight: 600;
   font-size: 9.5px;
   line-height: 1.1;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--cobalt);
 }
@@ -520,10 +521,57 @@ img {
   color: var(--ink);
 }
 
+.hero-apk-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  pointer-events: auto;
+}
+
+.hero-apk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  background: var(--cobalt);
+  border: 1px solid var(--cobalt);
+  color: #fff;
+  transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.hero-apk-btn:hover {
+  background: #173292;
+}
+
+.hero-apk-btn:active {
+  transform: scale(0.97);
+}
+
+.hero-info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--cobalt);
+  color: var(--cobalt);
+  background: rgba(236, 232, 224, 0.85);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.hero-info-btn:hover {
+  background: var(--cobalt-soft);
+}
+
 /* Prev / Next arrows flanking title line (z-index 24 stays above shelf & caption on every size) */
 .arrow-btn {
   position: fixed;
-  top: calc(var(--cy) + var(--H) / 2 + 4.2vh + 2px);
+  top: calc(var(--cy) + var(--H) / 2 + 2.8vh);
   width: 44px;
   height: 44px;
   display: grid;
@@ -547,29 +595,34 @@ img {
 
 @media (max-width: 767px) {
   .caption {
-    top: calc(var(--cy) + var(--H) / 2 + 24px);
-    gap: 8px;
+    top: calc(var(--cy) + var(--H) / 2 + 18px);
+    gap: 6px;
   }
 
   .cap-mask {
-    width: calc(100vw - 120px);
+    width: calc(100vw - 116px);
   }
 
   .cap-title {
-    font-size: clamp(22px, 6.2vw, 27px);
+    font-size: clamp(21px, 5.8vw, 26px);
+  }
+
+  .hero-apk-btn,
+  .hero-info-btn {
+    min-height: 42px;
   }
 
   .arrow-btn {
-    top: calc(var(--cy) + var(--H) / 2 + 16px);
+    top: calc(var(--cy) + var(--H) / 2 + 12px);
   }
 
   .arrow-prev {
-    left: 10px;
+    left: 8px;
   }
 
   .arrow-next {
     left: auto;
-    right: 10px;
+    right: 8px;
   }
 }
 

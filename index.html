@@ -16,8 +16,7 @@
   <link rel="apple-touch-icon" href="assets/app-icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Sans+JP:wght@500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@800&text=%E6%98%A0%E7%94%BB%E3%81%AE%E8%A8%98%E6%86%B6&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/main.css">
 </head>
@@ -46,9 +45,9 @@
     </nav>
   </header>
 
-  <!-- Halftone backdrop columns -->
-  <div class="kanji-col kanji-left" aria-hidden="true"><span>映画</span></div>
-  <div class="kanji-col kanji-right" aria-hidden="true"><span>の記憶</span></div>
+  <!-- Halftone backdrop vertical columns -->
+  <div class="kanji-col kanji-left" aria-hidden="true"><span>MULTI</span></div>
+  <div class="kanji-col kanji-right" aria-hidden="true"><span>MOVIES</span></div>
 
   <!-- Floor shadow under curved arc -->
   <div class="floor-shadow" aria-hidden="true"></div>
@@ -65,12 +64,28 @@
     </svg>
   </button>
 
-  <!-- Mask-slid caption below cover -->
+  <!-- Mask-slid caption + Hero APK Download action below cover -->
   <div class="caption" aria-live="polite">
     <div class="cap-mask"><h1 class="cap-title" id="cap-title" style="margin:0;display:grid"><span>How to Rob a Bank</span></h1></div>
-    <div class="cap-mask"><div class="cap-sub" id="cap-sub" style="display:grid"><span>ALL 3 SOURCES / 銀行強盗</span></div></div>
+    <div class="cap-mask"><div class="cap-sub" id="cap-sub" style="display:grid"><span>ALL 3 SOURCES · 1080P RANKED</span></div></div>
     <div class="cap-rule" aria-hidden="true"></div>
     <div class="cap-mask"><div class="cap-meta" id="cap-meta" style="display:grid"><span>2026 — CRIME THRILLER · 3 SOURCES</span></div></div>
+
+    <div class="hero-apk-row">
+      <a
+        class="hero-apk-btn lbl"
+        data-live-apk-link
+        href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.20/MultiMovies.apk"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"></path>
+          <path d="M7 10l5 5 5-5"></path>
+          <path d="M5 20h14"></path>
+        </svg>
+        <span>DOWNLOAD APK · <span data-live-version>v3.20</span></span>
+      </a>
+      <button class="hero-info-btn lbl" type="button" data-open-sheet="apk-sheet">RELEASE INFO</button>
+    </div>
   </div>
 
   <!-- Prev / Next arrows -->
@@ -108,14 +123,13 @@
     <div class="cur-dot"></div>
     <div class="cur-lbl">
       <span>OPEN</span>
-      <span>開く</span>
     </div>
   </div>
 
   <!-- Expandable Film Detail Sheet with ink blot SVG poster reveal -->
   <section class="sheet-panel" id="detail" hidden aria-modal="true" aria-label="Title detail sheet">
     <div class="sheet-top">
-      <button class="sheet-close lbl" type="button" data-sheet-close>CLOSE / 閉じる</button>
+      <button class="sheet-close lbl" type="button" data-sheet-close>CLOSE</button>
       <div class="sheet-brand lbl">
         <span>MULTIMOVIES</span>
         <span class="brand-line" aria-hidden="true"></span>
@@ -125,20 +139,20 @@
 
     <div class="detail-grid">
       <div class="detail-col">
-        <div class="d-mask"><span class="d-line lbl" style="color:var(--cobalt)" id="d-sub">ALL 3 SOURCES</span></div>
+        <div class="d-mask"><span class="d-line lbl" style="color:var(--cobalt)" id="d-sub">ALL 3 SOURCES · 1080P RANKED</span></div>
         <div class="d-mask"><h2 class="d-line d-title" id="d-title">How to Rob a Bank</h2></div>
         <div class="d-mask"><p class="d-line lbl d-meta" id="d-meta">2026 / CRIME THRILLER / 1080P</p></div>
         <div class="d-mask"><p class="d-line d-syn" id="d-syn"></p></div>
         <div class="d-mask"><div class="d-line d-sources" id="d-sources"></div></div>
-        <div class="d-mask"><p class="d-line d-credit">Curated via MultiMovies Android Engine · No Popup Ads. 監督アーカイブ</p></div>
+        <div class="d-mask"><p class="d-line d-credit">Curated via MultiMovies Android Engine · Zero Popup Ads</p></div>
         <div class="d-mask">
           <div class="d-line" style="display:flex;flex-wrap:wrap;gap:12px">
             <a
-              class="sheet-cta lbl"
+              class="sheet-cta is-fill lbl"
               data-live-apk-link
               href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.20/MultiMovies.apk"
-            >WATCH IN APK (<span data-live-version>v3.20</span>) / 映画を見る</a>
-            <button class="sheet-cta lbl" type="button" data-open-sheet="apk-sheet">APK DETAILS</button>
+            >DOWNLOAD APK (<span data-live-version>v3.20</span>)</a>
+            <button class="sheet-cta lbl" type="button" data-open-sheet="apk-sheet">RELEASE INFO</button>
           </div>
         </div>
       </div>
@@ -165,7 +179,7 @@
   <!-- APK Release & SHA-256 Sheet -->
   <section class="sheet-panel" id="apk-sheet" hidden aria-modal="true" aria-label="MultiMovies APK release sheet">
     <div class="sheet-top">
-      <button class="sheet-close lbl" type="button" data-sheet-close>CLOSE / 閉じる</button>
+      <button class="sheet-close lbl" type="button" data-sheet-close>CLOSE</button>
       <div class="sheet-brand lbl">
         <span>MULTIMOVIES</span>
         <span class="brand-line" aria-hidden="true"></span>
@@ -175,7 +189,7 @@
 
     <div class="sheet-wrap">
       <div>
-        <span class="lbl" style="color:var(--cobalt)">DIRECT GITHUB RELEASE / アプリ配信</span>
+        <span class="lbl" style="color:var(--cobalt)">DIRECT GITHUB RELEASE · ANDROID</span>
         <h2 class="sheet-h" style="margin-top:8px">MultiMovies Android (<span data-live-version>v3.20</span>)</h2>
       </div>
 
@@ -209,7 +223,7 @@
               class="sheet-cta is-fill lbl"
               data-live-apk-link
               href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.20/MultiMovies.apk"
-            >DOWNLOAD APK / ダウンロード</a>
+            >DOWNLOAD APK</a>
             <button class="sheet-cta lbl" id="apk-copy-sha" type="button">COPY SHA-256</button>
             <a
               class="sheet-cta lbl"
@@ -245,7 +259,7 @@
   <!-- Sources & AdBlocker Architecture Sheet -->
   <section class="sheet-panel" id="sources-sheet" hidden aria-modal="true" aria-label="Sources and ad filtering sheet">
     <div class="sheet-top">
-      <button class="sheet-close lbl" type="button" data-sheet-close>CLOSE / 閉じる</button>
+      <button class="sheet-close lbl" type="button" data-sheet-close>CLOSE</button>
       <div class="sheet-brand lbl">
         <span>MULTIMOVIES</span>
         <span class="brand-line" aria-hidden="true"></span>
@@ -255,7 +269,7 @@
 
     <div class="sheet-wrap">
       <div>
-        <span class="lbl" style="color:var(--cobalt)">STREAM PIPELINE / 再生エンジン</span>
+        <span class="lbl" style="color:var(--cobalt)">STREAM PIPELINE · AD ISOLATION</span>
         <h2 class="sheet-h" style="margin-top:8px">Three catalogs ranked, popups isolated</h2>
       </div>
 
@@ -276,7 +290,7 @@
   <!-- Full 126-Title Catalog Sheet -->
   <section class="sheet-panel" id="catalog-sheet" hidden aria-modal="true" aria-label="Full 126-title catalog sheet">
     <div class="sheet-top">
-      <button class="sheet-close lbl" type="button" data-sheet-close>CLOSE / 閉じる</button>
+      <button class="sheet-close lbl" type="button" data-sheet-close>CLOSE</button>
       <div class="sheet-brand lbl">
         <span>MULTIMOVIES</span>
         <span class="brand-line" aria-hidden="true"></span>
@@ -287,7 +301,7 @@
     <div class="sheet-wrap">
       <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
         <div>
-          <span class="lbl" style="color:var(--cobalt)">COMPLETE CATALOG / 全作品目録</span>
+          <span class="lbl" style="color:var(--cobalt)">COMPLETE CATALOG · MERGED INDEX</span>
           <h2 class="sheet-h" style="margin-top:8px">All 126 indexed titles</h2>
         </div>
         <span class="lbl mono" id="cat-count" style="color:var(--cobalt)">126 OF 126 TITLES</span>
@@ -310,7 +324,7 @@
   <!-- Mobile Burger Sheet -->
   <section class="sheet-panel" id="mobile-sheet" hidden aria-modal="true" aria-label="Archive navigation menu">
     <div class="sheet-top">
-      <button class="sheet-close lbl" type="button" data-sheet-close>CLOSE / 閉じる</button>
+      <button class="sheet-close lbl" type="button" data-sheet-close>CLOSE</button>
     </div>
 
     <div class="sheet-wrap">

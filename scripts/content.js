@@ -24,7 +24,7 @@ export const TIMELINE_CFG = {
 const CURATED_SPEC = [
   {
     posterId: 'catalog-7',
-    tag: 'TALK SERIES / トーク番組',
+    tag: 'MULTIMOVIES · TALK SERIES',
     genre: 'SERIES',
     runtime: '8 SEASONS',
     spine: { bg: '#DDD6C7', ink: '#141414', band: '#1F3FB0' },
@@ -32,7 +32,7 @@ const CURATED_SPEC = [
   },
   {
     posterId: 'catalog-55',
-    tag: 'ACTION COMEDY / アクション',
+    tag: 'HDPLAY4U · 1080P ACTION',
     genre: 'ACTION',
     runtime: '120 MIN',
     spine: { bg: '#21252E', ink: '#ECE8E0', band: '#8E2A23' },
@@ -40,7 +40,7 @@ const CURATED_SPEC = [
   },
   {
     posterId: 'catalog-81',
-    tag: 'PSYCHOLOGICAL / サスペンス',
+    tag: 'DUAL SOURCE · MOVIENATION + MULTIMOVIES',
     genre: 'THRILLER',
     runtime: '92 MIN',
     spine: { bg: '#C9BFA9', ink: '#141414', band: '#2B4C7E' },
@@ -48,7 +48,7 @@ const CURATED_SPEC = [
   },
   {
     posterId: 'catalog-6',
-    tag: 'MYSTERY SCI-FI / ダーク',
+    tag: 'DUAL SOURCE · HDPLAY4U + MULTIMOVIES',
     genre: 'SCI-FI SERIES',
     runtime: '26 EPISODES',
     spine: { bg: '#1B1E24', ink: '#ECE8E0', band: '#4B5563' },
@@ -56,7 +56,7 @@ const CURATED_SPEC = [
   },
   {
     posterId: 'catalog-52',
-    tag: 'CYBER THRILLER / ミスター・ロボット',
+    tag: 'HDPLAY4U · 1080P SERIES',
     genre: 'THRILLER SERIES',
     runtime: '45 EPISODES',
     spine: { bg: '#1D1D1B', ink: '#EAE5DA', band: '#9E332B' },
@@ -64,7 +64,7 @@ const CURATED_SPEC = [
   },
   {
     posterId: 'catalog-78',
-    tag: 'SUPERHERO ACTION / スパイダーマン',
+    tag: 'HDPLAY4U · 1080P FEATURE',
     genre: 'ACTION',
     runtime: '148 MIN',
     spine: { bg: '#8B2622', ink: '#F3F0EA', band: '#1F3FB0' },
@@ -72,7 +72,7 @@ const CURATED_SPEC = [
   },
   {
     posterId: 'catalog-68',
-    tag: 'PERIOD CRIME / ピーキー・ブラインダーズ',
+    tag: 'HDPLAY4U · CRIME SERIES',
     genre: 'CRIME SERIES',
     runtime: '36 EPISODES',
     spine: { bg: '#322E2A', ink: '#ECE8E0', band: '#7D6846' },
@@ -80,7 +80,7 @@ const CURATED_SPEC = [
   },
   {
     posterId: 'catalog-83',
-    tag: 'INDEPENDENT DRAMA / マドゥの月',
+    tag: 'MOVIENATION · 1080P HD',
     genre: 'DRAMA',
     runtime: '144 MIN',
     spine: { bg: '#D4CBBA', ink: '#141414', band: '#2D5A4C' },
@@ -88,7 +88,7 @@ const CURATED_SPEC = [
   },
   {
     posterId: 'catalog-14',
-    tag: 'COMING OF AGE / 光ある日々',
+    tag: 'MULTIMOVIES · 2025 FEATURE',
     genre: 'DRAMA',
     runtime: '1080P STREAM',
     spine: { bg: '#D9CDB8', ink: '#141414', band: '#1F3FB0' },
@@ -96,7 +96,7 @@ const CURATED_SPEC = [
   },
   {
     posterId: 'catalog-3',
-    tag: 'ALL 3 SOURCES / 銀行強盗',
+    tag: 'ALL 3 SOURCES · 1080P RANKED',
     genre: 'CRIME THRILLER',
     runtime: '1080P RANKED',
     spine: { bg: '#1E2D58', ink: '#F3F0EA', band: '#C4322B' },
@@ -104,7 +104,7 @@ const CURATED_SPEC = [
   },
   {
     posterId: 'catalog-5',
-    tag: 'DUAL SOURCE / イータ',
+    tag: 'DUAL SOURCE · MOVIENATION + MULTIMOVIES',
     genre: 'DRAMA',
     runtime: '1080P HD',
     spine: { bg: '#7E2E26', ink: '#F3F0EA', band: '#D9C7A3' },
@@ -112,7 +112,7 @@ const CURATED_SPEC = [
   },
   {
     posterId: 'catalog-9',
-    tag: '4K FLAGSHIP / シーン',
+    tag: 'ALL 3 SOURCES · 4K FLAGSHIP',
     genre: 'THRILLER',
     runtime: '4K PRIORITY',
     spine: { bg: '#181A1F', ink: '#ECE8E0', band: '#1F3FB0' },

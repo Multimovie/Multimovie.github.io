@@ -112,7 +112,7 @@ function measure() {
     XS[i] = acc;
   }
 
-  const cyRatio = window.innerWidth < 768 ? 0.39 : 0.41;
+  const cyRatio = window.innerWidth < 768 ? 0.37 : 0.40;
   shelfCenterY = window.innerHeight * cyRatio;
   if (playRingEl) {
     playRingEl.style.left = `${(window.innerWidth / 2 - d / 2 - 6).toFixed(1)}px`;
@@ -925,6 +925,7 @@ function tick(now) {
 }
 
 window.addEventListener('resize', measure);
+window.addEventListener('orientationchange', () => window.setTimeout(measure, 120));
 
 measure();
 buildShelf();

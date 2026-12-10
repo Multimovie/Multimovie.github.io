@@ -10,17 +10,16 @@
   --ease: cubic-bezier(.2, .8, .2, 1);
   --ease-sheet: cubic-bezier(.76, 0, .18, 1);
 
-  --H: min(47vh, 33vw);
-  --cy: 41%;
+  --H: min(44vh, 33vw);
+  --cy: 40%;
 
-  --font-sans: 'Inter Tight', 'Noto Sans JP', system-ui, sans-serif;
+  --font-sans: 'Inter Tight', system-ui, sans-serif;
   --font-serif: 'Newsreader', Georgia, serif;
-  --font-kanji: 'Noto Sans JP Big', 'Noto Sans JP', sans-serif;
 }
 
 @media (max-width: 767px) {
   :root {
-    --H: min(62vw, 35svh);
-    --cy: 39%;
+    --H: min(60vw, 33svh);
+    --cy: 37%;
   }
 }
