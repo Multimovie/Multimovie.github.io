@@ -1,9 +1,9 @@
-# MultiMovies Official Website
+# MultiMovies Official Website — Curved Archive
 
-Mobile-first Rotunda 3D showcase and APK release portal for **MultiMovies for Android** (`com.multimovies.app`), published at [https://multimovie.github.io/](https://multimovie.github.io/).
+Single-screen 3D curved tape/poster archive and APK release sheet for **MultiMovies for Android** (`com.multimovies.app`), published at [https://multimovie.github.io/](https://multimovie.github.io/).
 
 ## Highlights
-- **3D Round Movie-Poster Well Hero (`Three.js`)**: Opens straight inside an 80-panel cylindrical Rotunda wall mapping **48 live `movienation.bond` movie posters** (`p01.webp`–`p48.webp`) onto curved, rounded-corner screens wrapping 360° around mobile and desktop screens
-- **Omni 1.2 Flash Chamber Landing**: Seamless 8-second looping cinema rotunda atmosphere (`rotunda-loop.webm` / `rotunda-loop.mp4`) reveals cleanly at the base of the 3D shaft
-- **Interactive Tap-to-Inspect Pull-Out Drawer**: Tap any poster on the curved 3D wall or in the 12-card sideways reel (`#reel`) to flip across all 48 titles
-- **Thumb-Zone Liquid Glass Navigation & Verified APK**: Translucent bottom dock on mobile and floating top capsule on desktop, synced to live GitHub Releases metadata (`munnighosh965-droid/multimovies`) with SHA-256 verification and real in-app screenshots
+- **3D Curved Poster Shelf (`index.html`, `scripts/app.js`)**: Spines recede along a depth-scaled bowl arc (`perspective: 1400px`) while the center item turns `90°` to face forward over a radial floor shadow with subtle hover parallax tilt.
+- **Warm Off-White Paper & Halftone Craft (`styles/tokens.css`, `styles/main.css`)**: `#ECE8E0` paper surface, `feTurbulence` paper grain, `#1F3FB0` cobalt accents, halftone dot-screen vertical `映画` / `の記憶` columns, custom magnetic cursor on fine pointers, and Web Animations API mask slides.
+- **Expanding Ink-Blot Detail & Catalog Sheets**: Clicking any cover grows a full-screen paper sheet via `clip-path` and reveals real poster artwork through a 7-circle `feDisplacementMap` SVG mask alongside source priority tables (`HDPlay4u` > `MovieNation` > `MultiMovies`), an index of all `126` catalog titles, AdBlocker rules, and live `v3.20` GitHub Releases APK downloads + SHA-256 verification.
+- **Adapted Recreation Prompt**: Full modified specification preserved in [archive-prompt.md](archive-prompt.md).
