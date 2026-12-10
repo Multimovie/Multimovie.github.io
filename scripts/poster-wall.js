@@ -148,6 +148,22 @@ export function mountCurvedWall({
     return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
   }
 
+  // Allow vertical scroll past the hero wall while keeping multi-touch pinch zoom crisp
+  stage.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length >= 2) e.preventDefault();
+    },
+    { passive: false },
+  );
+  stage.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches.length >= 2) e.preventDefault();
+    },
+    { passive: false },
+  );
+
   stage.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });

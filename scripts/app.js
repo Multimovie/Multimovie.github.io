@@ -1,46 +1,10 @@
-import { SITE_CONTENT } from './content.js?v=10';
+import { SITE_CONTENT } from './content.js?v=11';
 import { MOVIE_POSTERS } from './posters.js?v=10';
-import { clamp, easeOutCubic, lerp, range } from './scroll-math.js?v=7';
-import { drive, fitText, scrollToTarget, startScroll, watchReveals } from './scroll-engine.js?v=7';
-import { mountCurvedWall } from './poster-wall.js?v=10';
+import { clamp, range } from './scroll-math.js?v=7';
+import { drive, fitText, startScroll, watchReveals } from './scroll-engine.js?v=7';
+import { mountCurvedWall } from './poster-wall.js?v=11';
 
-const { brand, pipeline: pipeCfg } = SITE_CONTENT;
-
-function setupNavigation() {
-  const dockButtons = [...document.querySelectorAll('[data-nav]')];
-  const sections = dockButtons
-    .map((btn) => document.getElementById(btn.dataset.nav))
-    .filter(Boolean);
-
-  const setActive = (id) => {
-    dockButtons.forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.nav === id);
-    });
-  };
-
-  dockButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setActive(btn.dataset.nav);
-      scrollToTarget(`#${btn.dataset.nav}`);
-    });
-  });
-
-  document.querySelectorAll('[data-scroll-to]').forEach((el) => {
-    el.addEventListener('click', () => scrollToTarget(el.dataset.scrollTo));
-  });
-
-  if ('IntersectionObserver' in window && sections.length) {
-    const spy = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: '-38% 0px -48% 0px' },
-    );
-    sections.forEach((sec) => spy.observe(sec));
-  }
-}
+const { brand } = SITE_CONTENT;
 
 function setupPosterInspector() {
   const modal = document.querySelector('[data-poster-modal]');
@@ -192,49 +156,6 @@ function setupReelStage() {
   });
 }
 
-function setupPipelineStage() {
-  const stageEl = document.getElementById('pipeline');
-  if (!stageEl) return;
-
-  const legs = [...stageEl.querySelectorAll('[data-leg]')];
-  const rider = stageEl.querySelector('[data-rider]');
-  const pct = stageEl.querySelector('[data-pipeline-pct]');
-  const stepTitle = stageEl.querySelector('[data-step-title]');
-  const stepBody = stageEl.querySelector('[data-step-body]');
-  const stepBars = [...stageEl.querySelectorAll('[data-step-bar]')];
-  const steps = pipeCfg.steps;
-
-  let activeIndex = -1;
-
-  drive(stageEl, (p) => {
-    const u = range(p, ...pipeCfg.window) * legs.length;
-    const active = clamp(Math.floor(u), 0, legs.length - 1);
-
-    legs.forEach((path, i) => {
-      const k = easeOutCubic(clamp(u - i));
-      path.style.strokeDashoffset = String(1 - k);
-      if (i === active && rider) {
-        const pt = path.getPointAtLength(path.getTotalLength() * k);
-        rider.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
-      }
-    });
-
-    if (pct) {
-      pct.textContent = String(Math.round(clamp(u / legs.length) * pipeCfg.maxFilteredPercent));
-    }
-
-    if (active !== activeIndex && steps[active]) {
-      activeIndex = active;
-      if (stepTitle) stepTitle.textContent = steps[active].title;
-      if (stepBody) stepBody.textContent = steps[active].body;
-      stepBars.forEach((barEl, idx) => {
-        barEl.classList.toggle('is-active', idx === active);
-        barEl.classList.toggle('is-done', idx < active);
-      });
-    }
-  });
-}
-
 function setupCopyChecksum() {
   const btn = document.querySelector('[data-copy-sha]');
   const label = document.querySelector('[data-copy-label]');
@@ -304,12 +225,10 @@ async function hydrateReleaseMetadata() {
 function init() {
   startScroll();
   watchReveals(document);
-  setupNavigation();
   const openPoster = setupPosterInspector();
   setupHeroExploreWall(openPoster);
   buildReelCards(openPoster);
   setupReelStage();
-  setupPipelineStage();
   setupCopyChecksum();
   hydrateReleaseMetadata();
 
