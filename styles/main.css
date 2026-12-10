@@ -709,7 +709,7 @@ button {
   .hero {
     min-height: 100svh;
     justify-content: center;
-    padding: 74px 5vw 88px;
+    padding: 66px 5vw 96px;
   }
 
   .hero-title {
@@ -717,24 +717,24 @@ button {
   }
 
   .hero-title-layer {
-    margin-bottom: -14px;
+    margin-bottom: -10px;
   }
 
   .hero-foreground {
     grid-template-columns: 1fr;
     justify-items: center;
     text-align: center;
-    gap: 18px;
+    gap: 14px;
   }
 
   .device-phone {
-    width: min(50vw, 198px);
-    padding: 7px;
-    border-radius: 26px;
+    width: clamp(134px, min(41vw, 24dvh), 190px);
+    padding: 6px;
+    border-radius: 24px;
   }
 
   .device-phone img {
-    border-radius: 20px;
+    border-radius: 18px;
   }
 
   .hero-copy-pocket {
@@ -745,7 +745,7 @@ button {
   }
 
   .hero-lead {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     max-width: 34ch;
   }
 
