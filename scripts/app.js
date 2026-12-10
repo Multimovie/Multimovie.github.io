@@ -9,6 +9,8 @@
   var playerBg = document.getElementById('playerBgLayer');
   var playerFrame = document.getElementById('playerDeviceFrame');
   var toastEl = document.getElementById('toastEl');
+  var mobileDockItems = document.querySelectorAll('.mobile-dock-item');
+  var mobileDockLens = document.getElementById('mobileDockLens');
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function showToast(msg) {
@@ -21,6 +23,15 @@
     }, 2400);
   }
 
+  function setActiveMobileDock(idx) {
+    mobileDockItems.forEach(function (item, i) {
+      item.classList.toggle('is-active', i === idx);
+    });
+    if (mobileDockLens) {
+      mobileDockLens.style.transform = 'translateX(' + (idx * 100) + '%)';
+    }
+  }
+
   // Smooth anchor scrolling via window.scrollTo
   document.querySelectorAll('[data-scroll-target]').forEach(function (link) {
     link.addEventListener('click', function (ev) {
@@ -28,13 +39,30 @@
       var target = document.getElementById(targetId);
       if (!target) return;
       ev.preventDefault();
-      var top = targetId === 'top' ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - 68);
+      var top = targetId === 'top' ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - 62);
       window.scrollTo({
         top: top,
         behavior: reducedMotion ? 'auto' : 'smooth'
       });
     });
   });
+
+  // Track active section in mobile Liquid Glass dock
+  var sectionIds = ['top', 'sources', 'playback', 'release'];
+  if ('IntersectionObserver' in window) {
+    var navObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var idx = sectionIds.indexOf(entry.target.id);
+          if (idx !== -1) setActiveMobileDock(idx);
+        }
+      });
+    }, { rootMargin: '-38% 0px -48% 0px', threshold: 0.01 });
+    sectionIds.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) navObserver.observe(el);
+    });
+  }
 
   // Multi-plane scroll and subtle pointer parallax
   var pointerX = 0;
@@ -45,29 +73,29 @@
     ticking = false;
     var y = window.scrollY || window.pageYOffset || 0;
     if (header) {
-      if (y > 36) header.classList.add('is-scrolled');
+      if (y > 32) header.classList.add('is-scrolled');
       else header.classList.remove('is-scrolled');
     }
     if (reducedMotion) return;
 
     var vh = window.innerHeight || 800;
-    var heroRatio = Math.min(1.3, y / vh);
+    var heroRatio = Math.min(1.25, y / vh);
     if (heroBg) {
-      heroBg.style.transform = 'translate3d(' + (pointerX * -8).toFixed(1) + 'px,' + (y * 0.16 + pointerY * -6).toFixed(1) + 'px,0)';
+      heroBg.style.transform = 'translate3d(' + (pointerX * -6).toFixed(1) + 'px,' + (y * 0.14 + pointerY * -4).toFixed(1) + 'px,0)';
     }
     if (heroTitle) {
-      heroTitle.style.transform = 'translate3d(0,' + (y * 0.28).toFixed(1) + 'px,0)';
+      heroTitle.style.transform = 'translate3d(0,' + (y * 0.24).toFixed(1) + 'px,0)';
       heroTitle.style.opacity = String(Math.max(0.18, 1 - heroRatio * 0.72));
     }
     if (heroFg) {
-      heroFg.style.transform = 'translate3d(' + (pointerX * 6).toFixed(1) + 'px,' + (y * -0.06 + pointerY * 4).toFixed(1) + 'px,0)';
+      heroFg.style.transform = 'translate3d(' + (pointerX * 4).toFixed(1) + 'px,' + (y * -0.05 + pointerY * 3).toFixed(1) + 'px,0)';
     }
 
     if (playerBg && playerFrame) {
       var rect = playerFrame.getBoundingClientRect();
       var centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
-      playerBg.style.transform = 'translate3d(0,' + (centerOffset * -32).toFixed(1) + 'px,0)';
-      playerFrame.style.transform = 'translate3d(0,' + (centerOffset * 18).toFixed(1) + 'px,0)';
+      playerBg.style.transform = 'translate3d(0,' + (centerOffset * -24).toFixed(1) + 'px,0)';
+      playerFrame.style.transform = 'translate3d(0,' + (centerOffset * 14).toFixed(1) + 'px,0)';
     }
   }
 
@@ -80,7 +108,7 @@
 
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('pointermove', function (ev) {
-    if (reducedMotion) return;
+    if (reducedMotion || ev.pointerType === 'touch') return;
     pointerX = (ev.clientX / (window.innerWidth || 1)) - 0.5;
     pointerY = (ev.clientY / (window.innerHeight || 1)) - 0.5;
     scheduleUpdate();
@@ -141,7 +169,7 @@
   var DOCK_DATA = [
     {
       title: 'Home',
-      desc: 'Full-bleed rotating hero posters sit directly behind the floating MultiMovies wordmark, followed by network hubs, Continue Watching, and curated shelves.'
+      desc: 'Full-bleed rotating hero posters sit cleanly behind the floating MultiMovies wordmark, followed by network hubs, Continue Watching, and curated shelves.'
     },
     {
       title: 'Explore',
@@ -197,7 +225,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.14 });
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(function (el) {
       io.observe(el);
     });
@@ -247,6 +275,8 @@
           if (el) el.setAttribute('href', dlUrl);
         });
       }
+      var hdrLbl = document.getElementById('headerDownloadLink');
+      if (hdrLbl) hdrLbl.textContent = 'Get ' + tag;
       var heroLbl = document.getElementById('heroDownloadLabel');
       if (heroLbl) heroLbl.textContent = 'Download APK ' + tag;
       var relLbl = document.getElementById('releaseDownloadLabel');

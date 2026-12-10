@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06080d">
   <title>MultiMovies for Android, Cinema in Liquid Glass</title>
-  <meta name="description" content="Native Android streaming app featuring MultiMovies and MovieNation sources, Liquid Glass navigation, direct playback without downloading, ad blocking, and in-app updates.">
+  <meta name="description" content="Mobile-first showcase and APK download for MultiMovies Android featuring Liquid Glass navigation, MultiMovies and MovieNation sources, direct playback without downloading, and ad blocking.">
   <meta property="og:title" content="MultiMovies for Android">
-  <meta property="og:description" content="Stream movies and series directly in native Liquid Glass with MultiMovies and MovieNation, zero popups, and built-in updates.">
-  <meta property="og:image" content="assets/cinema-hero-bg.jpg">
+  <meta property="og:description" content="Stream movies and series directly in Liquid Glass on Android with MultiMovies and MovieNation, zero popups, and built-in updates.">
+  <meta property="og:image" content="assets/flow-hero-mobile.jpg">
   <link rel="icon" type="image/png" href="assets/app-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,21 +19,21 @@
 <body>
   <header class="site-header" id="siteHeader">
     <a class="brand-link" href="#top" data-scroll-target="top">
-      <img src="assets/app-icon-512.png" alt="MultiMovies icon" width="34" height="34">
+      <img src="assets/app-icon-512.png" alt="MultiMovies icon" width="32" height="32">
       <span>MultiMovies</span>
     </a>
     <nav class="header-nav" aria-label="Primary navigation">
       <a class="nav-link" href="#sources" data-scroll-target="sources">Sources</a>
       <a class="nav-link" href="#playback" data-scroll-target="playback">Playback</a>
-      <a class="nav-link" href="#release" data-scroll-target="release">Release</a>
-      <a class="btn-primary header-cta" id="headerDownloadLink" href="https://github.com/munnighosh965-droid/multimovies/releases/download/v2.7/MultiMovies.apk" download>Get APK</a>
+      <a class="nav-link" href="#release" data-scroll-target="release">Install</a>
+      <a class="btn-primary header-cta" id="headerDownloadLink" href="https://github.com/munnighosh965-droid/multimovies/releases/download/v2.7/MultiMovies.apk" download>Get v2.7</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero" aria-label="MultiMovies Android Overview">
       <div class="hero-bg-wrap" id="heroBgLayer">
-        <img class="hero-bg" src="assets/cinema-hero-bg.jpg" alt="Dark nocturnal cinema hall with warm crimson glow along the horizon" fetchpriority="high">
+        <img class="hero-bg" src="assets/flow-hero-mobile.jpg" alt="Nocturnal obsidian cinema theater bathed in subtle crimson light" fetchpriority="high">
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -43,11 +44,11 @@
 
         <div class="hero-foreground" id="heroForeground">
           <div class="device-phone">
-            <img src="assets/screen-home.jpg" alt="MultiMovies Android Home screen showing the hero carousel, Continue Watching shelf, and Liquid Glass bottom dock">
+            <img src="assets/screen-home.jpg" alt="MultiMovies Android Home screen showing rotating hero art, Continue Watching, and the Liquid Glass bottom dock">
           </div>
           <div class="hero-copy-pocket">
-            <p class="hero-lead">Native Android cinema built with translucent Liquid Glass, switchable sources, and direct ad-free streaming without downloading files.</p>
-            <a class="btn-primary" id="heroDownloadBtn" href="https://github.com/munnighosh965-droid/multimovies/releases/download/v2.7/MultiMovies.apk" download>
+            <p class="hero-lead">Native Android cinema in Liquid Glass with MultiMovies and MovieNation, streaming directly without downloading files.</p>
+            <a class="btn-primary hero-cta" id="heroDownloadBtn" href="https://github.com/munnighosh965-droid/multimovies/releases/download/v2.7/MultiMovies.apk" download>
               <span id="heroDownloadLabel">Download APK v2.7</span>
             </a>
           </div>
@@ -59,7 +60,7 @@
       <div class="stage-inner dual-grid">
         <div class="reveal">
           <h2 class="section-heading">Two streaming sources in one native app</h2>
-          <p class="body-copy">Switch catalogs in a single tap from Home, Explore, Search, or Library. Watchlist entries, favorites, and viewing history route cleanly to the source they belong to.</p>
+          <p class="body-copy">Switch catalogs in a single tap from Home, Explore, Search, or Library. Saved watchlist items, favorites, and watch history route cleanly back to their source.</p>
 
           <div class="segmented-control" role="tablist" aria-label="Content sources">
             <button class="segmented-btn is-active" type="button" role="tab" aria-selected="true" data-source="mm">MultiMovies</button>
@@ -81,7 +82,7 @@
           <div class="glass-stage-screen">
             <div class="glass-stage-readout">
               <h3 id="dockTabTitle">Home</h3>
-              <p class="body-copy" id="dockTabDesc">Full-bleed rotating hero posters sit directly behind the floating MultiMovies wordmark, followed by network hubs, Continue Watching, and curated shelves.</p>
+              <p class="body-copy" id="dockTabDesc">Full-bleed rotating hero posters sit cleanly behind the floating MultiMovies wordmark, followed by network hubs, Continue Watching, and curated shelves.</p>
             </div>
 
             <div class="glass-dock" role="tablist" aria-label="App navigation bar preview">
@@ -98,33 +99,33 @@
 
     <section class="stage-section player-stage" id="playback">
       <div class="player-bg-wrap" id="playerBgLayer" aria-hidden="true">
-        <img src="assets/cinema-player-bg.jpg" alt="">
+        <img src="assets/flow-player-mobile.jpg" alt="">
       </div>
       <div class="player-bg-scrim" aria-hidden="true"></div>
 
       <div class="stage-inner player-layout">
+        <div class="device-landscape reveal" id="playerDeviceFrame">
+          <img src="assets/screen-player.jpg" alt="MultiMovies fullscreen landscape video player with auto-hiding top server bar">
+        </div>
+
         <div class="reveal">
-          <h2 class="section-heading">Watch directly without downloading files</h2>
-          <p class="body-copy">Opening any movie or episode from MultiMovies or MovieNation resolves clean streaming players straight inside an isolated fullscreen WebView with popups locked out.</p>
+          <h2 class="section-heading">Watch directly without downloading</h2>
+          <p class="body-copy">Opening any movie or episode from MultiMovies or MovieNation resolves clean streaming players straight inside an isolated fullscreen player with popups locked out.</p>
 
           <div class="layer-list" role="region" aria-label="Streaming and ad shield architecture">
             <button class="layer-item" type="button" aria-expanded="true">
               <span class="layer-item-title">BollyDrive R2 Direct Stream</span>
-              <span class="layer-item-body">Prioritizes ready 480p, 720p, and 1080p Cloudflare R2 streams with in-player quality and multi-audio track switching, skipping zip downloads.</span>
+              <span class="layer-item-body">Prioritizes ready 480p, 720p, and 1080p Cloudflare R2 streams with in-player quality and multi-audio switching, skipping zip downloads.</span>
             </button>
             <button class="layer-item" type="button" aria-expanded="false">
               <span class="layer-item-title">Episode Hubs and Instant HD Fallback</span>
-              <span class="layer-item-body">Parses per-episode BollyDrive hubs on web series and verifies live IMDb embed players automatically if R2 mirrors are still preparing.</span>
+              <span class="layer-item-body">Parses per-episode BollyDrive hubs on web series and verifies live IMDb embed players automatically when R2 mirrors are still preparing.</span>
             </button>
             <button class="layer-item" type="button" aria-expanded="false">
               <span class="layer-item-title">Pre-Load HTML Sanitizer and Popup Lock</span>
-              <span class="layer-item-body">Neutralizes VAST preroll configs, pause banners, endtags, and click-hijack trackers before scripts execute, while blocking off-site popup redirects.</span>
+              <span class="layer-item-body">Neutralizes VAST preroll configs, pause banners, endtags, and click-hijack trackers before scripts execute, blocking off-site redirects.</span>
             </button>
           </div>
-        </div>
-
-        <div class="device-landscape reveal" id="playerDeviceFrame">
-          <img src="assets/screen-player.jpg" alt="MultiMovies fullscreen video player playing Eetha cleanly in landscape mode">
         </div>
       </div>
     </section>
@@ -132,57 +133,61 @@
     <section class="stage-section" id="release">
       <div class="stage-inner release-layout">
         <div class="reveal">
-          <h2 class="section-heading">Built on device, updated inside the app</h2>
-          <p class="body-copy">MultiMovies checks GitHub Releases on launch and surfaces new APK updates cleanly inside the Library Updates tab with one-tap download and Android PackageInstaller handoff.</p>
+          <h2 class="section-heading">Install on Android in three steps</h2>
+          <p class="body-copy">Download the signed APK directly on your phone. Built-in GitHub Releases updates keep future versions one tap away inside Library Updates.</p>
+
+          <ol class="install-steps">
+            <li>Tap Download MultiMovies.apk below to save the verified Android package.</li>
+            <li>Open the downloaded APK from Chrome or your Files app and allow installation from this source if prompted.</li>
+            <li>Open Library then Updates inside MultiMovies anytime for automatic one-tap updates.</li>
+          </ol>
 
           <div class="release-actions">
-            <a class="btn-primary" id="releaseDownloadBtn" href="https://github.com/munnighosh965-droid/multimovies/releases/download/v2.7/MultiMovies.apk" download>
+            <a class="btn-primary release-cta" id="releaseDownloadBtn" href="https://github.com/munnighosh965-droid/multimovies/releases/download/v2.7/MultiMovies.apk" download>
               <span id="releaseDownloadLabel">Download MultiMovies.apk</span>
             </a>
-            <a class="text-action" href="https://github.com/munnighosh965-droid/multimovies/releases" target="_blank" rel="noopener">View all releases</a>
+            <a class="text-action" href="https://github.com/munnighosh965-droid/multimovies/releases" target="_blank" rel="noopener">All releases on GitHub</a>
           </div>
+        </div>
+
+        <div class="reveal">
+          <dl class="spec-list" aria-label="Android APK verification details">
+            <div class="spec-row">
+              <dt>Latest version</dt>
+              <dd id="specVersion">v2.7 (Build 10)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Package ID</dt>
+              <dd>com.multimovies.app</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Compatibility</dt>
+              <dd>Android 5.0+ (API 21 minimum, Liquid Glass shaders API 31+)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Download size</dt>
+              <dd id="specSize">284 KB (290,070 bytes)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Signature verification</dt>
+              <dd>APK Signature Scheme v1, v2, and v3 verified</dd>
+            </div>
+            <div class="spec-row">
+              <dt>SHA-256 checksum</dt>
+              <dd>
+                <div class="hash-row">
+                  <span class="hash-code" id="shaValue">91b5290fb64559cd2f3513e1dd405528d38267f06d57082a8bda3d9d30d471ea</span>
+                  <button class="text-action" type="button" id="copyShaBtn">Copy checksum</button>
+                </div>
+              </dd>
+            </div>
+          </dl>
 
           <ul class="release-notes" id="releaseNotesList">
             <li>Blocked MovieNation and BollyDrive VAST tags, pause banners, and popup redirects</li>
             <li>Replaced HDHub4u with MovieNation supporting direct playback without downloading</li>
             <li>Real RenderNode backdrop sampling and AGSL refraction on Android 12 and newer</li>
           </ul>
-        </div>
-
-        <div class="reveal">
-          <table class="spec-table" aria-label="Android APK technical verification details">
-            <tbody>
-              <tr>
-                <th scope="row">Latest release</th>
-                <td id="specVersion">v2.7 (Build 10)</td>
-              </tr>
-              <tr>
-                <th scope="row">Package identifier</th>
-                <td>com.multimovies.app</td>
-              </tr>
-              <tr>
-                <th scope="row">Android compatibility</th>
-                <td>Android 5.0+ (API 21 minimum, Liquid Glass shaders API 31+)</td>
-              </tr>
-              <tr>
-                <th scope="row">APK download size</th>
-                <td id="specSize">284 KB (290,070 bytes)</td>
-              </tr>
-              <tr>
-                <th scope="row">APK signing</th>
-                <td>APK Signature Scheme v1, v2, and v3 verified</td>
-              </tr>
-              <tr>
-                <th scope="row">SHA-256 checksum (v2.7)</th>
-                <td>
-                  <div class="hash-row">
-                    <span class="hash-code" id="shaValue">91b5290fb64559cd2f3513e1dd405528d38267f06d57082a8bda3d9d30d471ea</span>
-                    <button class="text-action" type="button" id="copyShaBtn">Copy checksum</button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </div>
     </section>
@@ -198,6 +203,14 @@
       </div>
     </div>
   </footer>
+
+  <nav class="mobile-glass-dock" id="mobileDock" aria-label="Mobile quick navigation">
+    <div class="mobile-dock-lens" id="mobileDockLens" aria-hidden="true"></div>
+    <a class="mobile-dock-item is-active" href="#top" data-scroll-target="top" data-section="top">Overview</a>
+    <a class="mobile-dock-item" href="#sources" data-scroll-target="sources" data-section="sources">Sources</a>
+    <a class="mobile-dock-item" href="#playback" data-scroll-target="playback" data-section="playback">Player</a>
+    <a class="mobile-dock-item" href="#release" data-scroll-target="release" data-section="release">Install</a>
+  </nav>
 
   <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
 
