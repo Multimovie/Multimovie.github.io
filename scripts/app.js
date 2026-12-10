@@ -107,7 +107,8 @@ function setupReelStage() {
     const vw = window.innerWidth;
     const focus = vw < 768 ? 0.5 : 0.62;
     const k = range(p, 0.04, 0.96);
-    const travel = Math.max(0, track.offsetLeft + track.scrollWidth - vw * (vw < 768 ? 0.86 : 0.94));
+    const lastW = cards[cards.length - 1]?.offsetWidth || 0;
+    const travel = Math.max(0, track.offsetLeft + track.scrollWidth - lastW / 2 - vw * focus);
     track.style.transform = `translate3d(${(-k * travel).toFixed(1)}px, 0, 0)`;
 
     const rects = cards.map((card) => card.getBoundingClientRect());
