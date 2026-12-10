@@ -27,6 +27,7 @@ const stageEl = document.getElementById('stage');
 const shelfEl = document.getElementById('shelf');
 const probeEl = document.getElementById('h-probe');
 const playRingEl = document.getElementById('play-ring');
+const brandHomeEl = document.getElementById('brand-home');
 
 const capTitleMask = document.getElementById('cap-title');
 const capSubMask = document.getElementById('cap-sub');
@@ -45,8 +46,6 @@ const sourcesSheetEl = document.getElementById('sources-sheet');
 const catalogSheetEl = document.getElementById('catalog-sheet');
 const mobileSheetEl = document.getElementById('mobile-sheet');
 
-const SHEETS = [detailEl, apkSheetEl, sourcesSheetEl, catalogSheetEl, mobileSheetEl].filter(Boolean);
-
 let H = 400;
 let ws = 68;
 let d = 210;
@@ -63,7 +62,10 @@ let dotYear = SHELF_FILMS[activeMod].yearNum;
 
 let dragging = false;
 let dragMoved = false;
+let tlScrubbing = false;
 let startX = 0;
+let startY = 0;
+let downTapeEl = null;
 let wheelTimer = 0;
 
 let mx = -999;
@@ -75,6 +77,8 @@ let tiltY = 0;
 let tiltX = 0;
 let openOriginRect = null;
 let openSheetEl = null;
+let returnSheetEl = null;
+let closeSafetyTimer = 0;
 
 let inkStartAt = -1;
 const inkCircles = [];
@@ -90,7 +94,7 @@ function rel(v, cur) {
 }
 
 function measure() {
-  H = probeEl?.getBoundingClientRect().height || window.innerHeight * 0.45;
+  H = probeEl?.getBoundingClientRect().height || window.innerHeight * 0.42;
   ws = (H * 142) / 840;
   d = (H * 474) / 900;
   gap = H * 0.035;
@@ -108,7 +112,7 @@ function measure() {
     XS[i] = acc;
   }
 
-  const cyRatio = window.innerWidth < 768 ? 0.43 : 0.41;
+  const cyRatio = window.innerWidth < 768 ? 0.39 : 0.41;
   shelfCenterY = window.innerHeight * cyRatio;
   if (playRingEl) {
     playRingEl.style.left = `${(window.innerWidth / 2 - d / 2 - 6).toFixed(1)}px`;
@@ -141,6 +145,18 @@ function createEl(tag, className, text) {
   if (className) el.className = className;
   if (text !== undefined) el.textContent = text;
   return el;
+}
+
+function activateTapeByVirtualIndex(v) {
+  if (openSheetEl || Number.isNaN(v)) return;
+  const r = rel(v, s);
+  const targetTape = tapes[v];
+  if (Math.abs(r) < 0.48 && Math.abs(T - s) < 0.48) {
+    const rect = targetTape?.cv?.getBoundingClientRect() || getActiveCoverRect();
+    openDetailForItem(SHELF_FILMS[v % COUNT], rect);
+  } else {
+    T = Math.round(T + rel(v, T));
+  }
 }
 
 function buildShelf() {
@@ -195,20 +211,40 @@ function buildShelf() {
     tapeEl.addEventListener('pointerleave', () => {
       if (hoveredVirtual === v) hoveredVirtual = -1;
     });
-    tapeEl.addEventListener('click', () => {
-      if (dragMoved || openSheetEl) return;
-      const r = rel(v, s);
-      if (Math.abs(r) < 0.35 && Math.abs(T - s) < 0.35) {
-        openDetailForItem(SHELF_FILMS[v % COUNT], cv.getBoundingClientRect());
-      } else {
-        T = Math.round(T + rel(v, T));
-      }
+    // Handle keyboard/assistive activation only; pointer clicks are handled cleanly on pointerup
+    tapeEl.addEventListener('click', (e) => {
+      if (e.detail === 0) activateTapeByVirtualIndex(v);
     });
 
     frag.appendChild(tapeEl);
     tapes.push({ el: tapeEl, sp, cv, v, lift: 0 });
   }
   stageEl.replaceChildren(frag);
+}
+
+function scrubTimelineAtClientX(clientX) {
+  if (!tlEl) return;
+  const { startYear, endYear } = TIMELINE_CFG;
+  const span = endYear - startYear;
+  const rect = tlEl.getBoundingClientRect();
+  const frac = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+  const targetYear = startYear + frac * span;
+
+  let bestIdx = 0;
+  let bestYearDist = Infinity;
+  SHELF_FILMS.forEach((film, i) => {
+    const yd = Math.abs(film.yearNum - targetYear);
+    if (yd < bestYearDist) {
+      bestYearDist = yd;
+      bestIdx = i;
+    }
+  });
+
+  const curMod = ((Math.round(T) % COUNT) + COUNT) % COUNT;
+  let delta = bestIdx - curMod;
+  if (delta > COUNT / 2) delta -= COUNT;
+  if (delta < -COUNT / 2) delta += COUNT;
+  T = Math.round(T) + delta;
 }
 
 function buildTimeline() {
@@ -239,27 +275,21 @@ function buildTimeline() {
   }
   tlTicksEl.replaceChildren(frag);
 
-  tlEl?.addEventListener('click', (e) => {
+  tlEl?.addEventListener('pointerdown', (e) => {
     if (openSheetEl) return;
-    const rect = tlEl.getBoundingClientRect();
-    const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
-    const targetYear = startYear + frac * span;
+    tlScrubbing = true;
+    scrubTimelineAtClientX(e.clientX);
+  });
 
-    let bestIdx = 0;
-    let bestYearDist = Infinity;
-    SHELF_FILMS.forEach((film, i) => {
-      const yd = Math.abs(film.yearNum - targetYear);
-      if (yd < bestYearDist) {
-        bestYearDist = yd;
-        bestIdx = i;
-      }
-    });
-
-    const curMod = ((Math.round(T) % COUNT) + COUNT) % COUNT;
-    let delta = bestIdx - curMod;
-    if (delta > COUNT / 2) delta -= COUNT;
-    if (delta < -COUNT / 2) delta += COUNT;
-    T = Math.round(T) + delta;
+  tlEl?.addEventListener('keydown', (e) => {
+    if (openSheetEl) return;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      T = Math.round(T) - 1;
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      T = Math.round(T) + 1;
+    }
   });
 }
 
@@ -303,6 +333,7 @@ function setupInkMask() {
   const maskGroup = document.getElementById('poster-ink-mask');
   if (!maskGroup) return;
   maskGroup.replaceChildren();
+  inkCircles.length = 0;
   for (const [cx0, cy0, delay] of INK_CIRCLES) {
     const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
     circle.setAttribute('cx', String(cx0));
@@ -315,7 +346,7 @@ function setupInkMask() {
 }
 
 function clipStrFromRect(rect) {
-  if (!rect) return 'inset(50% 50% 50% 50% round 3px)';
+  if (!rect || (!rect.width && !rect.height)) return 'inset(45% 40% 45% 40% round 3px)';
   const top = Math.max(0, rect.top).toFixed(1);
   const right = Math.max(0, window.innerWidth - rect.right).toFixed(1);
   const bottom = Math.max(0, window.innerHeight - rect.bottom).toFixed(1);
@@ -323,70 +354,83 @@ function clipStrFromRect(rect) {
   return `inset(${top}px ${right}px ${bottom}px ${left}px round 3px)`;
 }
 
-function animateSheetOpen(sheetEl, originRect) {
+function clearSheetAnimations(sheetEl) {
   if (!sheetEl) return;
+  sheetEl.getAnimations?.().forEach((a) => a.cancel());
+  sheetEl.style.clipPath = '';
+}
+
+function animateSheetOpen(sheetEl, originRect, parentToReturn = null) {
+  if (!sheetEl) return;
+  clearTimeout(closeSafetyTimer);
+
   if (openSheetEl && openSheetEl !== sheetEl) {
+    clearSheetAnimations(openSheetEl);
     openSheetEl.hidden = true;
-    openSheetEl.getAnimations?.().forEach((a) => a.cancel());
   }
+
   openSheetEl = sheetEl;
   openOriginRect = originRect;
+  returnSheetEl = parentToReturn;
 
-  sheetEl.getAnimations?.().forEach((a) => a.cancel());
+  clearSheetAnimations(sheetEl);
   sheetEl.hidden = false;
   sheetEl.scrollTop = 0;
 
+  if (reducedMotion || !sheetEl.animate) return;
+
   const clipClosed = clipStrFromRect(originRect);
   const clipOpen = 'inset(0px 0px 0px 0px round 0px)';
-
-  if (reducedMotion || !sheetEl.animate) {
-    sheetEl.style.clipPath = clipOpen;
-    return;
-  }
-
-  sheetEl.animate([{ clipPath: clipClosed }, { clipPath: clipOpen }], {
-    duration: 1050,
-    easing: 'cubic-bezier(.76, 0, .18, 1)',
-    fill: 'forwards',
+  const anim = sheetEl.animate([{ clipPath: clipClosed }, { clipPath: clipOpen }], {
+    duration: 720,
+    easing: 'cubic-bezier(.22, 1, .36, 1)',
+    fill: 'none',
   });
+  anim.onfinish = () => {
+    sheetEl.style.clipPath = '';
+  };
 }
 
-function closeActiveSheet(callback) {
+function closeActiveSheet(forceAll = false) {
   const sheetEl = openSheetEl;
-  if (!sheetEl) {
-    callback?.();
+  if (!sheetEl) return;
+
+  clearTimeout(closeSafetyTimer);
+  const nextParent = forceAll ? null : returnSheetEl;
+  returnSheetEl = null;
+
+  const finalizeClose = () => {
+    clearSheetAnimations(sheetEl);
+    sheetEl.hidden = true;
+    if (openSheetEl === sheetEl) {
+      openSheetEl = null;
+    }
+    inkStartAt = -1;
+    if (nextParent) {
+      openSheetEl = nextParent;
+      clearSheetAnimations(nextParent);
+      nextParent.hidden = false;
+    }
+  };
+
+  if (reducedMotion || !sheetEl.animate || nextParent) {
+    finalizeClose();
     return;
   }
 
   const clipClosed = clipStrFromRect(openOriginRect);
   const clipOpen = 'inset(0px 0px 0px 0px round 0px)';
-
-  if (reducedMotion || !sheetEl.animate) {
-    sheetEl.hidden = true;
-    sheetEl.getAnimations?.().forEach((a) => a.cancel());
-    openSheetEl = null;
-    inkStartAt = -1;
-    callback?.();
-    return;
-  }
-
+  clearSheetAnimations(sheetEl);
   const anim = sheetEl.animate([{ clipPath: clipOpen }, { clipPath: clipClosed }], {
-    duration: 850,
-    easing: 'cubic-bezier(.76, 0, .18, 1)',
-    fill: 'forwards',
+    duration: 580,
+    easing: 'cubic-bezier(.22, 1, .36, 1)',
+    fill: 'none',
   });
-  anim.onfinish = () => {
-    sheetEl.hidden = true;
-    sheetEl.getAnimations?.().forEach((a) => a.cancel());
-    if (openSheetEl === sheetEl) {
-      openSheetEl = null;
-    }
-    inkStartAt = -1;
-    callback?.();
-  };
+  anim.onfinish = finalizeClose;
+  closeSafetyTimer = window.setTimeout(finalizeClose, 640);
 }
 
-function openDetailForItem(item, originRect) {
+function openDetailForItem(item, originRect, parentToReturn = null) {
   const ranked = item.rankedSources || rankSources(item);
   const subEl = document.getElementById('d-sub');
   const titleEl = document.getElementById('d-title');
@@ -403,7 +447,7 @@ function openDetailForItem(item, originRect) {
   }
   if (synEl) {
     synEl.textContent = item.synopsis
-      || `Indexed in ${ranked.length} stream provider${ranked.length > 1 ? 's' : ''} inside MultiMovies Android (${ranked.map((r) => `${r.provider} ${r.quality}`).join(', ')}).`;
+      || `Indexed across ${ranked.length} provider${ranked.length > 1 ? 's' : ''} inside MultiMovies Android (${ranked.map((r) => `${r.provider} ${r.quality}`).join(', ')}).`;
   }
 
   if (sourcesEl) {
@@ -425,7 +469,7 @@ function openDetailForItem(item, originRect) {
     entry.circle.setAttribute('r', reducedMotion ? '720' : '0');
   }
 
-  animateSheetOpen(detailEl, originRect);
+  animateSheetOpen(detailEl, originRect, parentToReturn);
 
   const lines = [...detailEl.querySelectorAll('.d-line')];
   lines.forEach((el, i) => {
@@ -434,8 +478,8 @@ function openDetailForItem(item, originRect) {
       el.animate(
         [{ transform: 'translateY(110%)' }, { transform: 'translateY(0%)' }],
         {
-          duration: 900,
-          delay: 620 + i * 75,
+          duration: 720,
+          delay: 320 + i * 65,
           easing: 'cubic-bezier(.2, .8, .2, 1)',
           fill: 'both',
         },
@@ -451,10 +495,12 @@ function getActiveCoverRect() {
   const activeTape = tapes[curV];
   if (activeTape) return activeTape.cv.getBoundingClientRect();
   return {
-    left: window.innerWidth * 0.42,
-    right: window.innerWidth * 0.58,
-    top: window.innerHeight * 0.25,
-    bottom: window.innerHeight * 0.72,
+    left: window.innerWidth * 0.35,
+    right: window.innerWidth * 0.65,
+    top: window.innerHeight * 0.22,
+    bottom: window.innerHeight * 0.62,
+    width: window.innerWidth * 0.3,
+    height: window.innerHeight * 0.4,
   };
 }
 
@@ -516,7 +562,7 @@ function buildCatalogSheet() {
       card.appendChild(createEl('span', 'cat-item-s mono', `${item.year} · ${item.source} · ${item.quality}`));
 
       card.addEventListener('click', () => {
-        openDetailForItem({ ...item, rankedSources: rankSources(item) }, card.getBoundingClientRect());
+        openDetailForItem({ ...item, rankedSources: rankSources(item) }, card.getBoundingClientRect(), catalogSheetEl);
       });
       frag.appendChild(card);
     });
@@ -535,6 +581,13 @@ function buildCatalogSheet() {
 }
 
 function initInteractions() {
+  brandHomeEl?.addEventListener('click', (e) => {
+    if (openSheetEl) {
+      e.preventDefault();
+      closeActiveSheet(true);
+    }
+  });
+
   prevBtn?.addEventListener('click', () => {
     if (!openSheetEl) T = Math.round(T) - 1;
   });
@@ -550,7 +603,7 @@ function initInteractions() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && openSheetEl) {
-      closeActiveSheet();
+      closeActiveSheet(false);
       return;
     }
     if (openSheetEl) return;
@@ -564,35 +617,56 @@ function initInteractions() {
 
   shelfEl?.addEventListener('pointerdown', (e) => {
     if (openSheetEl) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     dragging = true;
     dragMoved = false;
     startX = e.clientX;
+    startY = e.clientY;
+    downTapeEl = e.target.closest('.tape');
     T0 = T;
   });
 
   window.addEventListener('pointermove', (e) => {
     mx = e.clientX;
     my = e.clientY;
+
+    if (tlScrubbing) {
+      scrubTimelineAtClientX(e.clientX);
+      return;
+    }
+
     if (!dragging) return;
     const dx = e.clientX - startX;
-    if (Math.abs(dx) > 5) dragMoved = true;
+    const dy = e.clientY - startY;
+    const threshold = e.pointerType === 'touch' ? 14 : 6;
+    if (!dragMoved && Math.hypot(dx, dy) > threshold) {
+      dragMoved = true;
+    }
     if (dragMoved) {
       T = T0 - dx / (ws + gap);
     }
   });
 
-  const stopDrag = () => {
+  const handlePointerFinish = (e, cancelled) => {
+    if (tlScrubbing) {
+      tlScrubbing = false;
+      return;
+    }
     if (!dragging) return;
     dragging = false;
+
     if (dragMoved) {
       T = Math.round(T);
-      window.setTimeout(() => {
-        dragMoved = false;
-      }, 40);
+    } else if (!cancelled && downTapeEl && !openSheetEl) {
+      activateTapeByVirtualIndex(Number(downTapeEl.dataset.v));
     }
+
+    dragMoved = false;
+    downTapeEl = null;
   };
-  window.addEventListener('pointerup', stopDrag);
-  window.addEventListener('pointercancel', stopDrag);
+
+  window.addEventListener('pointerup', (e) => handlePointerFinish(e, false));
+  window.addEventListener('pointercancel', (e) => handlePointerFinish(e, true));
 
   window.addEventListener(
     'wheel',
@@ -609,17 +683,19 @@ function initInteractions() {
     { passive: true },
   );
 
-  // Sheet triggers from Top bar, Burger, Close buttons
   document.querySelectorAll('[data-open-sheet]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const target = document.getElementById(btn.dataset.openSheet);
-      if (target) animateSheetOpen(target, btn.getBoundingClientRect());
+      if (target) animateSheetOpen(target, btn.getBoundingClientRect(), null);
     });
   });
 
   document.querySelectorAll('[data-sheet-close]').forEach((btn) => {
-    btn.addEventListener('click', () => closeActiveSheet());
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeActiveSheet(false);
+    });
   });
 }
 
@@ -708,7 +784,6 @@ function tick(now) {
   const dt = Math.min(0.05, Math.max(0.001, (now - prevFrameTime) / 1000));
   prevFrameTime = now;
 
-  // Spring physics
   if (reducedMotion) {
     s = T;
   } else {
@@ -726,7 +801,6 @@ function tick(now) {
     T0 += TOTAL;
   }
 
-  // Active film detection + caption swap
   const nextMod = ((Math.round(s) % COUNT) + COUNT) % COUNT;
   if (nextMod !== activeMod) {
     const dir = T >= s ? 1 : -1;
@@ -734,7 +808,6 @@ function tick(now) {
     updateCaption(SHELF_FILMS[activeMod], dir);
   }
 
-  // Timeline dot interpolation
   if (tlDotEl) {
     const lo = Math.floor(s);
     const hi = lo + 1;
@@ -752,7 +825,6 @@ function tick(now) {
     tlDotEl.style.left = `${Math.max(0, Math.min(100, pct)).toFixed(3)}%`;
   }
 
-  // Pointer cover proximity & tilt
   const settled = Math.abs(T - s) < 0.3 && !openSheetEl;
   const W = window.innerWidth;
   const onCover = settled
@@ -769,7 +841,6 @@ function tick(now) {
   tiltY += (targetTiltY - tiltY) * tiltEase;
   tiltX += (targetTiltX - tiltX) * tiltEase;
 
-  // Render every virtual tape along curved 3D shelf
   for (const item of tapes) {
     const r = rel(item.v, s);
     const u = F(r);
@@ -795,20 +866,21 @@ function tick(now) {
     item.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
     item.el.style.zIndex = String(Math.round(3000 + z));
 
+    item.sp.style.pointerEvents = o > 0.5 ? 'none' : 'auto';
+    item.cv.style.pointerEvents = o < 0.5 ? 'none' : 'auto';
+
     const spShade = Math.min(0.6, o * 0.55 + (1 - sc) * 0.32);
     const cvShade = (1 - o) * 0.82;
     item.sp.style.setProperty('--shade', spShade.toFixed(3));
     item.cv.style.setProperty('--shade', cvShade.toFixed(3));
   }
 
-  // Play ring scale
   if (playRingEl) {
     const prScale = openSheetEl ? 0 : smoothstep(1 - Math.abs(T - s) * 3);
     playRingEl.style.transform = `translate(-50%, -50%) scale(${prScale.toFixed(3)})`;
-    playRingEl.style.pointerEvents = prScale > 0.5 ? 'auto' : 'none';
+    playRingEl.style.pointerEvents = prScale > 0.45 ? 'auto' : 'none';
   }
 
-  // Custom magnetic cursor
   if (cursorEl && mx >= 0) {
     const curEase = reducedMotion ? 1 : 1 - Math.exp(-16 * dt);
     if (cx < 0) {
@@ -829,20 +901,19 @@ function tick(now) {
     cursorEl.classList.toggle('is-spine', onSpine);
   }
 
-  // Detail sheet SVG ink blot progression
   if (inkStartAt > 0 && openSheetEl === detailEl) {
     const elapsed = now - inkStartAt;
     let done = true;
     for (const entry of inkCircles) {
-      const local = elapsed - (520 + entry.delay);
+      const local = elapsed - (260 + entry.delay);
       if (local <= 0) {
         done = false;
         entry.circle.setAttribute('r', '0');
-      } else if (local >= 1250) {
+      } else if (local >= 1150) {
         entry.circle.setAttribute('r', '720');
       } else {
         done = false;
-        const p = local / 1250;
+        const p = local / 1150;
         const easeOut = 1 - Math.pow(1 - p, 3);
         entry.circle.setAttribute('r', (720 * easeOut).toFixed(1));
       }
