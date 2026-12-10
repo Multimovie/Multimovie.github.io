@@ -8,7 +8,7 @@ import { MOVIE_POSTERS } from './posters.js?v=10';
 export function mountCurvedWall({
   stage,
   posters = MOVIE_POSTERS,
-  initialZoom = 1.24,
+  initialZoom = 0.82,
   wheelZoomAll = false,
   onSelect,
 }) {
@@ -36,15 +36,15 @@ export function mountCurvedWall({
   let frame = 0;
   let driftRaf = 0;
 
-  const clampZoom = (z) => Math.max(0.65, Math.min(2.1, z));
+  const clampZoom = (z) => Math.max(0.55, Math.min(2.1, z));
 
   function layoutMetrics() {
     const w = stage.clientWidth;
     const h = stage.clientHeight;
     const baseW = Math.min(w * 0.305, h * 0.36) * zoom;
     const height = baseW * 1.46;
-    const radius = Math.max(w * 0.68, (baseW / 0.305) * 0.72);
-    const step = 0.42;
+    const radius = (baseW / 0.305) * 0.72;
+    const step = Math.min(0.42, baseW / Math.max(1, radius));
     return { w, h, baseW, height, radius, step };
   }
 
@@ -53,7 +53,7 @@ export function mountCurvedWall({
     const { w, h, baseW, height, radius, step } = layoutMetrics();
     if (w <= 0 || h <= 0) return;
 
-    const rows = Math.max(2, Math.ceil((h * 0.62) / Math.max(1, height * 1.09)) + 1);
+    const rows = Math.max(2, Math.ceil((h * 0.44) / Math.max(1, height * 1.11)) + 1);
     const cols = Math.ceil(1.38 / step) + 1;
     const visible = new Set();
 

@@ -2,7 +2,7 @@ import { SITE_CONTENT } from './content.js?v=11';
 import { MOVIE_POSTERS } from './posters.js?v=10';
 import { clamp, range } from './scroll-math.js?v=7';
 import { drive, fitText, startScroll, watchReveals } from './scroll-engine.js?v=7';
-import { mountCurvedWall } from './poster-wall.js?v=11';
+import { mountCurvedWall } from './poster-wall.js?v=12';
 
 const { brand } = SITE_CONTENT;
 
@@ -68,10 +68,11 @@ function setupHeroExploreWall(openPoster) {
   const heroStage = document.querySelector('[data-hero-wall]');
   if (!heroStage) return;
 
+  const initialZoom = window.innerWidth < 768 ? 0.76 : 0.86;
   mountCurvedWall({
     stage: heroStage,
     posters: MOVIE_POSTERS,
-    initialZoom: 1.24,
+    initialZoom,
     wheelZoomAll: false,
     onSelect: (_item, idx) => openPoster(idx),
   });

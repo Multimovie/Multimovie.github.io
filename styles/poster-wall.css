@@ -7,7 +7,7 @@
 .hero-wall-stage,
 .wall-stage {
   position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; cursor: grab;
-  background: radial-gradient(ellipse at 50% 48%, #151b26, #05070c 82%);
+  background: radial-gradient(ellipse at 50% 48%, #202734, #05070c 82%);
 }
 .hero-wall-stage { z-index: 2; touch-action: pan-y; }
 .hero-wall-stage:active,
