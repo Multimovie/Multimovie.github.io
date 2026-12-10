@@ -67,9 +67,9 @@ function setupOpticalStage() {
     }
 
     if (titleEl) {
-      titleEl.style.opacity = String(titleIn * (1 - titleOut));
-      titleEl.style.letterSpacing = `${lerp(0.28, -0.03, titleIn).toFixed(4)}em`;
-      titleEl.style.filter = titleIn < 0.99 ? `blur(${((1 - titleIn) * 8).toFixed(2)}px)` : '';
+      titleEl.style.opacity = String(clamp(titleIn, 0.25, 1) * (1 - titleOut));
+      titleEl.style.letterSpacing = `${lerp(0.22, -0.03, titleIn).toFixed(4)}em`;
+      titleEl.style.filter = titleIn < 0.99 ? `blur(${((1 - titleIn) * 6).toFixed(2)}px)` : '';
     }
 
     if (layers.device) {

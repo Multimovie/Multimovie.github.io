@@ -37,18 +37,28 @@ export function startScroll() {
   mq.addEventListener?.('change', onMotionChange);
 
   let raf = 0;
+  const flush = (time = performance.now()) => {
+    subscribers.forEach((fn) => fn(time, reducedMotion));
+  };
+
   const loop = (time) => {
     if (!lenis && !reducedMotion && typeof window.Lenis === 'function') {
       initLenis();
     }
     lenis?.raf(time);
-    subscribers.forEach((fn) => fn(time, reducedMotion));
+    flush(time);
     raf = requestAnimationFrame(loop);
   };
   raf = requestAnimationFrame(loop);
 
+  const onViewportMove = () => flush();
+  window.addEventListener('scroll', onViewportMove, { passive: true });
+  window.addEventListener('resize', onViewportMove, { passive: true });
+
   return () => {
     cancelAnimationFrame(raf);
+    window.removeEventListener('scroll', onViewportMove);
+    window.removeEventListener('resize', onViewportMove);
     mq.removeEventListener?.('change', onMotionChange);
     lenis?.destroy();
     lenis = null;
