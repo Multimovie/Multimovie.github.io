@@ -1,11 +1,12 @@
-# MultiMovies Website Specification
-
-## Design System
-- **Tokens (`styles/tokens.css`)**: Neutral dark obsidian-graphite ramp (`#121214`, `#18181b`, `#1d1d21`, `#25252a`), `1px` neutral hairlines (`rgba(244, 244, 246, 0.08)`), 3 neutral ink levels (`#f4f4f6`, `#a1a1aa`, `#787882`), and 1 muted crimson brand accent (`#d92d3a`), using a strict `4px` spacing ramp and nested border radii (`outer - padding = inner >= 4px`).
-- **Typography**: `Plus Jakarta Sans` (weights `400`, `500`, `600`) paired with `JetBrains Mono` (`tabular-nums`) for technical telemetry, file byte counts, and SHA-256 digests.
-- **Reference Calibration**: Built from scratch incorporating [unslop](https://github.com/heydamir/unslop) (CC BY 4.0 by `@heydamir`), [taste-skill](https://github.com/Leonxlnx/taste-skill), [open-design](https://github.com/nexu-io/open-design), Launchpad, Recordmee, and Kesai.
+# MultiMovies Rotunda Web Specification
 
 ## Media Assets
-- **Merged Catalog Deck (126 titles, 320x480 WebP/JPEG)**: `assets/posters/p01.webp`–`p48.webp` and `assets/posters/catalog-*.jpg` mapped in `scripts/posters.js`.
-- **Android UI Captures**: `assets/screen-home.webp` (`720x1600`), `assets/screen-player.webp` (`1600x720`), `assets/rotunda-chamber.webp` (`1280x720`).
-- **Icons**: `assets/app-icon.png`, `assets/app-icon-512.png`.
+- **Live MovieNation Poster Deck (48 titles, 320×480 WebP)**: `assets/posters/p01.webp` – `assets/posters/p48.webp` via [posters.js](scripts/posters.js)
+- **Chamber Sanctuary Video Loop (Google Flow `Omni 1.2 Flash`)**: `assets/rotunda-loop.webm` (`380 KB`), `assets/rotunda-loop.mp4` (`667 KB`), `assets/rotunda-chamber.webp` (`35 KB`)
+- **Architectural Stills (Google Flow `Nano Banana 3`)**: `assets/flow-hero-m.webp`, `assets/flow-prism-m.webp`, `assets/flow-prism-d.webp`, `assets/flow-cinema-d.webp`
+- **Official App Icon & Captures**: `assets/app-icon.png`, `assets/app-icon-512.png`, `assets/screen-home.webp`, `assets/screen-player.webp`
+
+## Design System
+- Ground: `#05070c` / `#0b0e16` (`#0e131e` cards)
+- Accent: `#e50922` (warm `#ff8a2b` floor light accent inside 3D Three.js well)
+- Typography: `Inter` · `Instrument Serif` (italic emphasis) · `JetBrains Mono` (`tabular-nums`)

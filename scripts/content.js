@@ -1,90 +1,67 @@
 export const SITE_CONTENT = {
   brand: {
     name: 'MultiMovies',
+    kicker: 'Android Cinema Well',
     packageId: 'com.multimovies.app',
-    versionFallback: 'v3.20',
-    buildFallback: 'Build 33',
-    sizeFallback: '12.4 MB (12,978,541 bytes)',
-    sha256Fallback: 'ee712851b5459eb2c2188282f16c33e3bd5f549b1ece68b77af984d58ca0ea84',
-    apkUrlFallback: 'https://github.com/munnighosh965-droid/multimovies/releases/download/v3.20/MultiMovies.apk',
+    versionFallback: 'v3.16',
+    buildFallback: 'Build 29',
+    sizeFallback: '311 KB (318,742 bytes)',
+    sha256Fallback: '99c18f1c801224056bf63db309e6a7546d27372072676bc6eeda1c270ec4f06d',
+    apkUrlFallback: 'https://github.com/munnighosh965-droid/multimovies/releases/download/v3.16/MultiMovies.apk',
     apiUrl: 'https://api.github.com/repos/munnighosh965-droid/multimovies/releases/latest',
     repoUrl: 'https://github.com/munnighosh965-droid/multimovies',
-    releasesUrl: 'https://github.com/munnighosh965-droid/multimovies/releases',
+    sourceUrl: 'https://hdplay4u.tv',
+    creditsNote: 'Sanctuary motion by Google Flow (Omni 1.2 Flash); optical imagery by Google Flow (Nano Banana 3); 48 live posters fetched from MovieNation.',
   },
 
-  metrics: [
-    { value: '3', label: 'Live catalog sources' },
-    { value: '355', label: 'Offline starter posters' },
-    { value: '48 MB', label: 'RAM + 48 MB disk cache' },
-    { value: '18', label: 'Priority loader workers' },
+  nav: [
+    { id: 'rotunda', label: 'Well' },
+    { id: 'reel', label: 'Posters' },
+    { id: 'pipeline', label: 'Path' },
+    { id: 'install', label: 'APK' },
   ],
 
-  heroViews: [
-    {
-      id: 'home',
-      label: 'Home feed',
-      image: 'assets/screen-home.webp',
-      alt: 'MultiMovies Android Home feed with source badges and watch dock',
-      portrait: true,
-      note: 'Combined HDPlay4u, MultiMovies, and MovieNation shelves with offline-bundled posters',
-    },
-    {
-      id: 'player',
-      label: 'Ad-free player',
-      image: 'assets/screen-player.webp',
-      alt: 'MultiMovies fullscreen player streaming Eetha with provider switcher and no ads',
-      portrait: false,
-      note: 'Top bar provider switcher with popup windows and third-party ad hosts blocked',
-    },
-    {
-      id: 'wall',
-      label: '3D Explore well',
-      image: 'assets/rotunda-chamber.webp',
-      alt: 'MultiMovies 3D cylindrical poster wall overview',
-      portrait: false,
-      note: 'Pinch to zoom between 65% and 200% across all merged catalogs',
-    },
-  ],
+  rotunda: {
+    eyebrow: 'Poster Well · 126 Titles',
+    headlineTop: '126 titles.',
+    headlineEmphasis: 'One round wall.',
+    subtext: 'Browse movies and shows from HDPlay4u, MultiMovies, and MovieNation. Tap a poster to compare listed sources.',
+    primaryCta: 'Get APK · v3.16',
+    hudLeft: '80 CURVED SCREENS · MOVIENATION',
+    hudPrompt: 'TAP ANY POSTER IN THE RING TO INSPECT',
+  },
 
-  adRules: [
-    {
-      target: 'window.open & target="_blank"',
-      action: 'Blocked in WebChromeClient.onCreateWindow',
-    },
-    {
-      target: 'DisableDevtool & inline gtag scripts',
-      action: 'Stripped before HTML parses',
-    },
-    {
-      target: 'adsboosters, stokedroster, mysmartprice, 4rabet',
-      action: 'Dropped at request intercept with 204',
-    },
-    {
-      target: 'Off-host main-frame redirects',
-      action: 'Rejected by isAllowedPlayerNav allowlist',
-    },
-  ],
+  reel: {
+    eyebrow: '02 · Movies and shows · All sources',
+    headline: 'Pull any poster off the curve.',
+  },
 
-  pipelineSteps: [
-    {
-      num: '01',
-      title: 'Instant cold-start catalogs',
-      detail: '355 compressed WebP posters and feed snapshots ship inside APK assets for zero-wait launch.',
-    },
-    {
-      num: '02',
-      title: 'Resolution-aware source ranking',
-      detail: 'Matches duplicate titles across providers, selects 4K/1080p first, and breaks ties with HDPlay4u.',
-    },
-    {
-      num: '03',
-      title: 'Sanitized WebView playback',
-      detail: 'Filters ad domains, popunder scripts, and off-host redirects before embed frames execute.',
-    },
-    {
-      num: '04',
-      title: 'Resilient GitHub APK updates',
-      detail: 'Retries browser release URLs cleanly and falls back to the GitHub API asset endpoint on HTTP 504.',
-    },
-  ],
+  pipeline: {
+    window: [0.06, 0.92],
+    maxFilteredPercent: 100,
+    eyebrow: '03 · Playback Path',
+    headline: 'Request to stream, distilled.',
+    steps: [
+      {
+        code: 'LEG 01',
+        title: 'Browse all three catalogs',
+        body: 'Home combines matching titles and recommends a source using its listed resolution.',
+      },
+      {
+        code: 'LEG 02',
+        title: 'Strip Ad & Pop-Up Vectors',
+        body: 'Intercepts third-party ad requests and blocks pop-under redirects before embeds load.',
+      },
+      {
+        code: 'LEG 03',
+        title: 'Render Inside Liquid Glass UI',
+        body: 'Frames Home, Explore, Search, and Library cleanly inside the 32dp thumb-zone dock.',
+      },
+      {
+        code: 'LEG 04',
+        title: 'Verify Pushed GitHub APK Updates',
+        body: 'Polls GitHub Releases from the built-in Update tab and downloads signed APK upgrades in-app.',
+      },
+    ],
+  },
 };

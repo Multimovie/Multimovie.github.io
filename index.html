@@ -1,498 +1,404 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#121214">
-  <title>MultiMovies — Android streaming aggregator APK (v3.20)</title>
-  <meta name="description" content="MultiMovies combines HDPlay4u, MovieNation, and MultiMovies into a fast Android APK with 355 bundled offline posters, resolution ranking, and zero popup ads.">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="MultiMovies — Three catalogs, one clean Android APK">
-  <meta property="og:description" content="355 offline-bundled posters, automatic 4K/1080p source matching, pinch-to-zoom 3D poster wall, and strict ad filtering for Android 8.0+.">
-  <meta property="og:image" content="assets/screen-home.webp">
-
-  <link rel="icon" href="assets/app-icon.png" type="image/png">
-  <link rel="apple-touch-icon" href="assets/app-icon-512.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/tokens.css">
-  <link rel="stylesheet" href="styles/main.css">
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand-link" href="#overview">
-        <img class="brand-mark" src="assets/app-icon.png" alt="" width="28" height="28">
-        <span>MultiMovies</span>
-        <span class="brand-ver" data-live-version>v3.20</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#compare">Sources</a>
-        <a href="#ad-filter">Ad filter</a>
-        <a href="#wall">Catalog</a>
-        <a href="#download">Release</a>
-      </nav>
-
-      <div class="header-actions">
-        <a
-          class="btn btn-primary header-dl"
-          data-live-apk-link
-          href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.20/MultiMovies.apk"
-        >Download APK</a>
-
-        <button
-          class="menu-btn"
-          type="button"
-          data-menu-btn
-          aria-expanded="false"
-          aria-controls="mobile-drawer"
-          aria-label="Toggle navigation menu"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
+  <head>
+    <meta charset="UTF-8" />
+    <script>document.documentElement.classList.add('js')</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070c" />
+    <title>MultiMovies for Android — 3D Rotunda Poster Well &amp; Direct APK</title>
+    <meta
+      name="description"
+      content="Download MultiMovies v3.16 for Android. Browse HDPlay4u movies and series on Home and explore the interactive movie poster well."
+    />
+    <link rel="icon" type="image/png" href="assets/app-icon.png" />
+    <link rel="apple-touch-icon" href="assets/app-icon-512.png" />
+    <style>html,body{background:#05070c;color:#f3f5fa;}</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css" />
+    <link rel="stylesheet" href="styles/tokens.css?v=7" />
+    <link rel="stylesheet" href="styles/main.css?v=7" />
+    <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js" defer></script>
+  </head>
+  <body>
+    <div class="dock-wrap">
+      <nav class="glass-dock" aria-label="Primary navigation">
+        <button type="button" class="dock-btn is-active" data-nav="rotunda" aria-label="Round Poster Well">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <ellipse cx="12" cy="6.5" rx="7" ry="2.6" stroke="currentColor" stroke-width="1.6" />
+            <path d="M5 6.5v11c0 1.44 3.13 2.6 7 2.6s7-1.16 7-2.6v-11" stroke="currentColor" stroke-width="1.6" />
           </svg>
+          <span>Well</span>
         </button>
-      </div>
+        <button type="button" class="dock-btn" data-nav="reel" aria-label="Movie Posters">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="5.5" width="7" height="13" rx="1.6" stroke="currentColor" stroke-width="1.6" />
+            <rect x="13.5" y="5.5" width="7" height="13" rx="1.6" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+          <span>Posters</span>
+        </button>
+        <button type="button" class="dock-btn" data-nav="pipeline" aria-label="Playback Path">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="5.5" cy="16.5" r="2.2" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="18.5" cy="7.5" r="2.2" stroke="currentColor" stroke-width="1.6" />
+            <path d="M7.5 15.2C11 13 13 11 16.5 8.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span>Path</span>
+        </button>
+        <button type="button" class="dock-btn" data-nav="install" aria-label="Get APK">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 4.5v10m0 0l-3.8-3.8M12 14.5l3.8-3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M5 17.5v1.3A1.7 1.7 0 006.7 20.5h10.6a1.7 1.7 0 001.7-1.7v-1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <span>APK</span>
+        </button>
+      </nav>
     </div>
-  </header>
 
-  <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer hidden>
-    <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
-      <a href="#overview">Overview</a>
-      <a href="#compare">Source ranking</a>
-      <a href="#ad-filter">Ad filter</a>
-      <a href="#wall">Catalog &amp; 3D wall</a>
-      <a href="#download">APK release &amp; SHA-256</a>
-    </nav>
-  </div>
+    <main>
+      <!-- 1. HERO PAGE: Round Border of 48 Movie Posters in 3D Three.js Rotunda Shaft -->
+      <section class="stage stage--rotunda" id="rotunda" aria-labelledby="hero-title">
+        <div class="stage__pin">
+          <div class="rotunda-preload-ring" data-hero-border aria-hidden="true"></div>
 
-  <main id="main-content">
-    <!-- Hero -->
-    <section class="hero" id="overview" aria-labelledby="hero-heading">
-      <div class="wrap hero-grid">
-        <div class="hero-content">
-          <p class="hero-meta">
-            <span class="meta-dot" aria-hidden="true"></span>
-            <span data-live-version>v3.20</span>
-            <span aria-hidden="true">·</span>
-            <span data-live-build>Build 33</span>
-            <span aria-hidden="true">·</span>
-            <span>Android 8.0+</span>
-          </p>
+          <canvas
+            class="rotunda-canvas"
+            data-rotunda-canvas
+            aria-label="Interactive 3D round border of movie and show posters from three catalogs. Scroll to descend down the shaft, drag sideways to spin, or tap any poster."
+          ></canvas>
 
-          <h1 class="hero-title" id="hero-heading">
-            Three movie catalogs, one clean Android APK
-          </h1>
-
-          <p class="hero-lead">
-            MultiMovies merges HDPlay4u, MovieNation, and MultiMovies into a dark player built for phones and tablets, shipping 355 starter posters offline and blocking third-party ad hosts before playback starts.
-          </p>
-
-          <div class="hero-actions">
-            <a
-              class="btn btn-primary"
-              data-live-apk-link
-              href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.20/MultiMovies.apk"
-            >Download APK</a>
-            <a class="btn" href="#wall">Explore 126 titles</a>
-          </div>
-
-          <dl class="hero-facts">
-            <div>
-              <dt class="hero-fact-label">Live catalog sources</dt>
-              <dd class="hero-fact-val">3</dd>
-            </div>
-            <div>
-              <dt class="hero-fact-label">Offline starter posters</dt>
-              <dd class="hero-fact-val">355</dd>
-            </div>
-            <div>
-              <dt class="hero-fact-label">RAM + disk cache</dt>
-              <dd class="hero-fact-val">48 MB</dd>
-            </div>
-            <div>
-              <dt class="hero-fact-label">Priority loader threads</dt>
-              <dd class="hero-fact-val">18</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="preview-shell" aria-label="Interactive Android interface preview">
-          <div class="preview-tabs">
-            <div class="segmented" role="tablist" aria-label="Screen previews" data-hero-tabs>
-              <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-view-id="home">Home feed</button>
-              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-view-id="player">Ad-free player</button>
-              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-view-id="wall">3D Explore well</button>
-            </div>
-            <span class="mono" style="font-size:12px;color:var(--ink-muted)">com.multimovies.app</span>
-          </div>
-
-          <div class="preview-stage">
-            <img
-              class="preview-img is-portrait"
-              src="assets/screen-home.webp"
-              alt="MultiMovies Android Home feed with source badges and watch dock"
-              width="720"
-              height="1600"
-              data-hero-img
+          <div class="rotunda-chamber-floor" data-chamber-floor aria-hidden="true">
+            <picture>
+              <source media="(orientation: portrait)" srcset="assets/flow-prism-m.webp" />
+              <img src="assets/rotunda-chamber.webp" alt="" width="1280" height="720" decoding="async" />
+            </picture>
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              poster="assets/rotunda-chamber.webp"
+              aria-hidden="true"
             >
+              <source src="assets/rotunda-loop.webm" type="video/webm" />
+              <source src="assets/rotunda-loop.mp4" type="video/mp4" />
+            </video>
+            <div class="rotunda-chamber-scrim"></div>
           </div>
 
-          <div class="preview-foot">
-            <p class="preview-note" data-hero-note>
-              Combined HDPlay4u, MultiMovies, and MovieNation shelves with offline-bundled posters
+          <div class="rotunda-vignette" aria-hidden="true"></div>
+
+          <div class="hero-core" data-hero-core>
+            <div class="hero-core__card">
+              <div class="brand-lockup">
+                <div class="brand-lockup__row">
+                  <img
+                    class="brand-lockup__mark"
+                    src="assets/app-icon.png"
+                    alt="MultiMovies Android app icon"
+                    width="48"
+                    height="48"
+                  />
+                  <span class="brand-lockup__name">MultiMovies</span>
+                </div>
+                <span class="brand-lockup__kicker" data-live-tag-pill>v3.16 · Android Cinema Well</span>
+              </div>
+
+              <h1 id="hero-title" class="hero__title">
+                126 titles.
+                <em class="serif">One round wall.</em>
+              </h1>
+
+              <p class="hero__sub">
+                Browse movies and shows from HDPlay4u, MultiMovies, and MovieNation. Tap a poster to compare listed sources.
+              </p>
+
+              <div class="hero__actions">
+                <a
+                  class="oval-cta"
+                  data-live-apk-link
+                  href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.16/MultiMovies.apk"
+                  download
+                >
+                  <span data-hero-cta-label>Get APK · v3.16</span>
+                </a>
+                <button type="button" class="text-cta" data-open-wall aria-haspopup="dialog">
+                  Explore poster wall &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rotunda-hud">
+            <div class="rotunda-hud__top">
+              <span class="hud" data-hero-left>80 PANELS · 311 KB APK</span>
+              <span class="hud" data-well-depth>WELL DEPTH · 0M / 120M</span>
+            </div>
+
+            <div class="rotunda-hud__bottom">
+              <span class="hud">SCROLL TO DESCEND · TAP ANY POSTER</span>
+              <button type="button" class="rotunda-pull-btn" data-pull-featured>
+                Inspect active poster &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div class="layer--apron" data-well-apron aria-hidden="true">
+            <div class="apron"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Pinned Sideways Live MovieNation Poster Reel -->
+      <section class="stage stage--reel" id="reel" aria-labelledby="reel-title">
+        <div class="stage__pin reel">
+          <div class="reel__intro">
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>02 · Movies and shows · All sources</p>
+            <h2 id="reel-title" class="display-h2">Pull any poster off the curve.</h2>
+            <p class="reel__count hud" aria-hidden="true">
+              <span class="now" data-reel-now>01</span> / <span data-reel-total>12</span>
+              <span class="bar"><span data-reel-bar></span></span>
             </p>
           </div>
+
+          <ol class="reel__track" data-reel-track></ol>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 01: Multi-source comparator (kesai.dev pattern) -->
-    <section class="section" id="compare" aria-labelledby="compare-heading">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-kicker">01 · Source ranking</p>
-          <h2 class="section-title" id="compare-heading">One title, three sources</h2>
-          <p class="section-copy">
-            Duplicate titles across HDPlay4u, MovieNation, and MultiMovies are normalized automatically, ranked from 4K down to CAM, and broken in favor of HDPlay4u when streams match.
-          </p>
-        </div>
-
-        <div class="compare-shell">
-          <div class="compare-left">
-            <div class="title-chips" data-compare-chips role="group" aria-label="Select multi-source title"></div>
-
-            <div class="compare-summary">
-              <h3 class="compare-name" data-compare-title>How to Rob a Bank</h3>
-              <span class="compare-meta" data-compare-meta>2026 · Movie · 2 sources matched</span>
+      <!-- 3. Pinned Self-Drawing Playback Path -->
+      <section class="stage stage--drawn" id="pipeline" aria-labelledby="pipeline-title">
+        <div class="stage__pin drawn">
+          <div class="drawn__inner">
+            <div class="drawn__head">
+              <div>
+                <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>03 · Playback Path</p>
+                <h2 id="pipeline-title" class="display-h2">Request to stream, distilled.</h2>
+              </div>
+              <p class="hud" aria-live="off">
+                FILTERED PIPELINE <span data-pipeline-pct>0</span>%
+              </p>
             </div>
 
-            <div class="source-table" data-compare-table aria-live="polite"></div>
+            <div class="drawn__svg-box">
+              <svg
+                class="drawn__svg"
+                viewBox="0 0 900 380"
+                role="img"
+                aria-label="Four-leg MultiMovies request, ad filter, Liquid Glass UI, and APK update path."
+              >
+                <g fill="none" stroke="rgba(243,245,250,0.12)" stroke-width="1.5" stroke-dasharray="4 7">
+                  <path d="M70 290 C 135 190, 195 130, 265 145" />
+                  <path d="M265 145 C 345 162, 395 305, 470 285" />
+                  <path d="M470 285 C 550 265, 600 95, 675 115" />
+                  <path d="M675 115 C 745 135, 790 230, 835 200" />
+                </g>
+
+                <g fill="none" stroke-width="2.5" stroke-linecap="round">
+                  <path data-leg pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="rgba(243,245,250,0.85)" d="M70 290 C 135 190, 195 130, 265 145" />
+                  <path data-leg pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#e50922" d="M265 145 C 345 162, 395 305, 470 285" />
+                  <path data-leg pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="rgba(243,245,250,0.85)" d="M470 285 C 550 265, 600 95, 675 115" />
+                  <path data-leg pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#e50922" d="M675 115 C 745 135, 790 230, 835 200" />
+                </g>
+
+                <g fill="rgba(243,245,250,0.58)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">
+                  <circle cx="70" cy="290" r="4" fill="#f3f5fa" />
+                  <text x="58" y="325">01</text>
+                  <circle cx="265" cy="145" r="4" fill="rgba(243,245,250,0.45)" />
+                  <text x="255" y="122">02</text>
+                  <circle cx="470" cy="285" r="4" fill="rgba(243,245,250,0.45)" />
+                  <text x="460" y="325">03</text>
+                  <circle cx="675" cy="115" r="4" fill="rgba(243,245,250,0.45)" />
+                  <text x="665" y="92">04</text>
+                  <circle cx="835" cy="200" r="4.5" fill="#e50922" />
+                  <text x="814" y="238">APK</text>
+                </g>
+
+                <g data-rider transform="translate(70 290)">
+                  <circle r="13" fill="#e50922" opacity="0.28" />
+                  <circle r="4.8" fill="#ffffff" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="drawn__step-row">
+              <div aria-live="polite">
+                <h3 class="step-title" data-step-title>Browse all three catalogs</h3>
+                <p class="step-body" data-step-body>Home combines matching titles and recommends a source using its listed resolution.</p>
+              </div>
+              <div class="drawn__bars" aria-hidden="true">
+                <span class="drawn__bar is-active" data-step-bar></span>
+                <span class="drawn__bar" data-step-bar></span>
+                <span class="drawn__bar" data-step-bar></span>
+                <span class="drawn__bar" data-step-bar></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Direct Release & App Capture Proof Band -->
+      <section class="release-band" id="install" aria-labelledby="install-title">
+        <div class="release-band__wrap">
+          <div class="release-band__head" data-reveal style="--i: 0">
+            <div>
+              <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>04 · Verified Release</p>
+              <h2 id="install-title" class="display-h2">Install straight from GitHub.</h2>
+              <p class="release-band__lead">
+                Compiled, v2+v3 APK-signed, and pushed directly via GitHub Releases with verifiable SHA-256 checksums and real in-app screens below.
+              </p>
+            </div>
+            <span class="hud" data-live-status>GITHUB RELEASES · SYNCING</span>
           </div>
 
-          <aside class="compare-poster-card" aria-label="Selected title poster">
-            <button class="compare-poster-btn" type="button" data-compare-inspect aria-label="Open full details for selected title">
-              <img
-                src="assets/posters/p01.webp"
-                alt="Selected title poster"
-                width="320"
-                height="480"
-                data-compare-poster
-              >
-            </button>
-            <div class="compare-card-foot">
-              <span>Selected stream</span>
-              <span class="mono" style="color:var(--ok)" data-compare-winner>HDPlay4u (1080p)</span>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02: Interactive Drag-the-line AdBlocker split (kesai.dev pattern) -->
-    <section class="section" id="ad-filter" aria-labelledby="ad-heading">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-kicker">02 · Ad &amp; popup isolation</p>
-          <h2 class="section-title" id="ad-heading">Drag the line</h2>
-          <p class="section-copy">
-            Third-party video embeds ship with betting banners, countdown overlays, and main-frame hijack scripts. Compare raw embed output against MultiMovies AdBlocker before playback begins.
-          </p>
-        </div>
-
-        <div class="ad-grid">
-          <div class="split-card">
-            <div class="split-frame" data-split-frame style="--split: 50%">
-              <img
-                class="split-img"
-                src="assets/screen-player.webp"
-                alt="MultiMovies fullscreen player with unobstructed controls"
-                width="1600"
-                height="720"
-                loading="lazy"
-              >
-
-              <div class="split-before" aria-hidden="true">
-                <img
-                  class="split-before-img"
-                  src="assets/screen-player.webp"
-                  alt=""
-                  width="1600"
-                  height="720"
-                  loading="lazy"
+          <div class="release-grid">
+            <article class="release-card" data-reveal style="--i: 1">
+              <div class="release-cta-row">
+                <a
+                  class="pill-btn pill-btn--primary"
+                  data-live-apk-link
+                  href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.16/MultiMovies.apk"
+                  download
                 >
-                <div class="raw-clutter">
-                  <div class="raw-banner">
-                    <strong>Raw embed · VSEmbed</strong><br>
-                    DisableDevtool + inline gtag script active
-                  </div>
-                  <div class="raw-popup">
-                    Third-party overlay &amp; popunder redirect blocked by MultiMovies
-                  </div>
+                  <span data-install-cta>Download MultiMovies v3.16 APK</span>
+                </a>
+                <button type="button" class="pill-btn" data-copy-sha>
+                  <span data-copy-label>Copy SHA-256</span>
+                </button>
+              </div>
+
+              <div class="checksum-box">
+                <p class="hud">SHA-256 SIGNATURE</p>
+                <p class="checksum-code" data-sha-text>99c18f1c801224056bf63db309e6a7546d27372072676bc6eeda1c270ec4f06d</p>
+              </div>
+
+              <dl class="spec-list">
+                <div class="spec-item">
+                  <dt>Package ID</dt>
+                  <dd>com.multimovies.app</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Release Tag</dt>
+                  <dd data-spec-tag>v3.16 (Build 29)</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Binary Size</dt>
+                  <dd data-spec-size>311 KB (318,742 bytes)</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Home Sources</dt>
+                  <dd>HDPlay4u · MultiMovies · MovieNation</dd>
+                </div>
+              </dl>
+            </article>
+
+            <aside class="release-card" data-reveal style="--i: 2">
+              <div>
+                <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>In-App Captures</p>
+                <h3 class="step-title" style="margin-top: 8px;" data-notes-title>v3.16 Liquid Glass Shell</h3>
+              </div>
+
+              <div class="app-proof-strip">
+                <div class="app-proof-tile">
+                  <img
+                    src="assets/screen-home.webp"
+                    alt="MultiMovies Android Home screen with 32dp Liquid Glass dock"
+                    width="720"
+                    height="1600"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <div class="app-proof-tile app-proof-tile--contain">
+                  <img
+                    src="assets/screen-player.webp"
+                    alt="MultiMovies fullscreen player interface streaming Eetha without pop-up ads"
+                    width="1600"
+                    height="720"
+                    loading="eager"
+                    decoding="async"
+                  />
                 </div>
               </div>
 
-              <div class="split-divider" aria-hidden="true">
-                <span class="split-knob">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="8 6 2 12 8 18"></polyline>
-                    <polyline points="16 6 22 12 16 18"></polyline>
-                  </svg>
-                </span>
+              <div class="card-foot">
+                <a class="hud" href="https://github.com/munnighosh965-droid/multimovies/releases" target="_blank" rel="noopener noreferrer">
+                  VIEW GITHUB RELEASES &rarr;
+                </a>
+                <span class="hud">V2+V3 SIGNED</span>
               </div>
-
-              <input
-                class="split-range"
-                type="range"
-                min="0"
-                max="100"
-                value="50"
-                data-split-range
-                aria-label="Comparison split between raw embed and MultiMovies filtered player"
-              >
-            </div>
-
-            <div class="split-labels">
-              <span>Raw embed clutter</span>
-              <strong data-split-readout>50%</strong>
-              <span>MultiMovies filtered</span>
-            </div>
-          </div>
-
-          <div class="rules-stack">
-            <div class="rules-table" aria-label="Network and DOM interception rules">
-              <div class="rule-row">
-                <span class="rule-target">window.open &amp; target="_blank"</span>
-                <span class="rule-action">Blocked in WebChromeClient.onCreateWindow</span>
-              </div>
-              <div class="rule-row">
-                <span class="rule-target">DisableDevtool &amp; inline gtag scripts</span>
-                <span class="rule-action">Stripped before HTML parses</span>
-              </div>
-              <div class="rule-row">
-                <span class="rule-target">adsboosters, stokedroster, mysmartprice, 4rabet</span>
-                <span class="rule-action">Dropped at request intercept with HTTP 204</span>
-              </div>
-              <div class="rule-row">
-                <span class="rule-target">Off-host main-frame redirects</span>
-                <span class="rule-action">Rejected by isAllowedPlayerNav allowlist</span>
-              </div>
-            </div>
-
-            <ol class="pipeline-list">
-              <li class="pipeline-item">
-                <span class="pipeline-num">01</span>
-                <div>
-                  <h3>Instant cold-start catalogs</h3>
-                  <p>355 compressed WebP posters ship inside APK assets for zero-wait launch.</p>
-                </div>
-              </li>
-              <li class="pipeline-item">
-                <span class="pipeline-num">02</span>
-                <div>
-                  <h3>Resolution-aware source ranking</h3>
-                  <p>Matches duplicate titles across providers and prefers 4K/1080p before fallbacks.</p>
-                </div>
-              </li>
-              <li class="pipeline-item">
-                <span class="pipeline-num">03</span>
-                <div>
-                  <h3>Sanitized WebView playback</h3>
-                  <p>Drops ad domains, popunder scripts, and off-host redirects at intercept time.</p>
-                </div>
-              </li>
-              <li class="pipeline-item">
-                <span class="pipeline-num">04</span>
-                <div>
-                  <h3>Resilient GitHub APK updates</h3>
-                  <p>Retries release downloads cleanly and falls back to the GitHub API endpoint on HTTP 504.</p>
-                </div>
-              </li>
-            </ol>
+            </aside>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
+    <dialog id="poster-wall" aria-label="Explore poster wall" data-lenis-prevent>
+      <div class="wall-stage" tabindex="0" aria-label="Poster wall. Drag or use the arrow keys to browse."></div>
+      <button class="wall-close" type="button" aria-label="Close poster wall">Close</button>
+    </dialog>
+    <script type="module" src="scripts/poster-wall.js?v=9"></script>
+    <link rel="stylesheet" href="styles/poster-wall.css" />
 
-    <!-- 03: Catalog showcase + pinch-to-zoom 3D wall (recordmee + rotunda pattern) -->
-    <section class="section" id="wall" aria-labelledby="wall-heading">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-kicker">03 · Merged catalog</p>
-          <h2 class="section-title" id="wall-heading">Browse the indexed library or launch the 3D poster wall</h2>
-          <p class="section-copy">
-            Filter titles across HDPlay4u, MovieNation, and MultiMovies, inspect matching provider quality, or switch directly into the pinch-to-zoom cylindrical poster wall.
+    <!-- Pull-out Poster Inspector Modal -->
+    <div
+      class="poster-modal"
+      data-poster-modal
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="inspector-title"
+      aria-hidden="true"
+    >
+      <div class="poster-sheet">
+        <div class="poster-sheet__art">
+          <img src="assets/posters/p01.webp" alt="" data-inspector-img width="320" height="480" />
+        </div>
+        <div class="poster-sheet__body">
+          <div class="poster-sheet__head">
+            <div>
+              <p class="hud" data-inspector-meta>01 / 48 · MOVIENATION HD</p>
+              <h3 id="inspector-title" class="poster-sheet__title" data-inspector-title>Ramayana: Rise of a Legend</h3>
+            </div>
+            <button type="button" class="poster-sheet__close" data-inspector-close aria-label="Close poster inspector">&times;</button>
+          </div>
+
+          <p class="reel__desc" style="font-size: 0.85rem;">
+            <span data-inspector-sources></span>
           </p>
-        </div>
 
-        <div class="catalog-toolbar">
-          <div class="filter-row" role="group" aria-label="Filter catalog titles" data-catalog-filters>
-            <button class="chip-btn is-active" type="button" aria-pressed="true" data-filter="all">All</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-filter="multi">Multi-source</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-filter="HDPlay4u">HDPlay4u</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-filter="MovieNation">MovieNation</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-filter="MultiMovies">MultiMovies</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-filter="movie">Movies</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-filter="show">Shows</button>
-          </div>
-
-          <div class="catalog-controls">
-            <span class="catalog-count" data-catalog-count>126 of 126 titles</span>
-            <div class="segmented" role="tablist" aria-label="Catalog layout mode">
-              <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-catalog-mode="grid">Grid</button>
-              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-catalog-mode="wall3d">3D wall</button>
-            </div>
-            <button class="btn btn-sm" type="button" data-open-fullscreen-wall>Fullscreen wall</button>
-          </div>
-        </div>
-
-        <div class="poster-grid-wrap" data-grid-wrap>
-          <div class="poster-grid" data-poster-grid></div>
-          <div class="grid-more-wrap">
-            <button class="btn" type="button" data-grid-more>Show 24 more</button>
-          </div>
-        </div>
-
-        <div class="wall-embed-wrap" data-wall-embed-wrap hidden>
-          <div
-            class="wall-stage-box"
-            data-inline-wall-stage
-            tabindex="0"
-            aria-label="Interactive 3D poster wall; drag to pan, pinch or scroll to zoom, click any poster to inspect"
-          ></div>
-          <div class="wall-stage-hint">
-            <span>Drag or use arrow keys to pan. Pinch on touch screens or hold Ctrl + scroll to zoom between 65% and 200%.</span>
-            <button class="btn btn-sm" type="button" data-open-fullscreen-wall>Expand fullscreen</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04: Verified GitHub APK release ledger -->
-    <section class="section" id="download" aria-labelledby="release-heading">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-kicker">04 · Verified release</p>
-          <h2 class="section-title" id="release-heading">Direct signed APK with SHA-256 verification</h2>
-          <p class="section-copy">
-            Release metadata synchronizes automatically with GitHub Releases so version tags, package byte counts, and SHA-256 digests stay verifiable before installing.
-          </p>
-        </div>
-
-        <div class="release-grid">
-          <div class="spec-card">
-            <dl class="spec-list">
-              <div class="spec-row">
-                <dt>Release tag</dt>
-                <dd data-live-version>v3.20</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Version code</dt>
-                <dd data-live-build>Build 33</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Package ID</dt>
-                <dd>com.multimovies.app</dd>
-              </div>
-              <div class="spec-row">
-                <dt>APK size</dt>
-                <dd data-live-size>12.4 MB (12,978,541 bytes)</dd>
-              </div>
-              <div class="spec-row">
-                <dt>SHA-256</dt>
-                <dd data-live-sha>ee712851b5459eb2c2188282f16c33e3bd5f549b1ece68b77af984d58ca0ea84</dd>
-              </div>
-            </dl>
-
-            <div class="release-actions">
-              <a
-                class="btn btn-primary"
-                data-live-apk-link
-                href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.20/MultiMovies.apk"
-              >Download APK</a>
-              <button class="btn" type="button" data-copy-sha>Copy SHA-256</button>
-              <a
-                class="btn btn-ghost"
-                href="https://github.com/munnighosh965-droid/multimovies/releases"
-                target="_blank"
-                rel="noopener noreferrer"
-              >All releases</a>
+          <div class="poster-sheet__actions">
+            <a
+              class="pill-btn pill-btn--primary"
+              style="padding: 10px 18px; font-size: 0.8rem;"
+              data-live-apk-link
+              href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.16/MultiMovies.apk"
+              download
+            >
+              Watch via APK
+            </a>
+            <div class="poster-sheet__flip">
+              <button type="button" class="mini-pill" data-inspector-prev>&larr; Prev</button>
+              <button type="button" class="mini-pill" data-inspector-next>Next &rarr;</button>
             </div>
           </div>
-
-          <div class="notes-card">
-            <div class="notes-head">
-              <h3>Recent changelog</h3>
-              <span class="mono" style="font-size:12px;color:var(--ink-muted)" data-live-version>v3.20</span>
-            </div>
-            <ul class="notes-list" data-live-notes>
-              <li>v3.20 bundles 355 WebP posters inside APK assets so Home shelves and the Explore 3D wall render offline at launch.</li>
-              <li>v3.19 adds retry backoff and automatic GitHub API asset fallback when release downloads return HTTP 504.</li>
-              <li>v3.18 removes the Explore zoom button strip in favor of native pinch gestures and upgrades image loading to 18 priority threads with 48 MB RAM + 48 MB disk caching.</li>
-              <li>v3.16 adds a top-bar provider switcher inside the player to change sources without leaving playback.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>MultiMovies</strong> · com.multimovies.app · Android 8.0+ ·
-        Design system calibrated with <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">unslop</a> (CC BY 4.0 by @heydamir), open-design, and taste-skill.
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/munnighosh965-droid/multimovies" target="_blank" rel="noopener noreferrer">Android repo</a>
-        <a href="https://github.com/munnighosh965-droid/multimovies/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-        <a data-live-apk-link href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.20/MultiMovies.apk">Latest APK</a>
-        <a href="https://github.com/Multimovie/Multimovie.github.io" target="_blank" rel="noopener noreferrer">Website repo</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Fullscreen 3D pinch-to-zoom poster wall (zero overlay -/+ zoom buttons) -->
-  <dialog id="poster-wall" class="wall-dialog" aria-label="Fullscreen 3D poster wall">
-    <button class="wall-close" type="button" data-close-fullscreen-wall>Close</button>
-    <div class="wall-dialog-stage" data-fullscreen-wall-stage tabindex="0"></div>
-  </dialog>
-
-  <!-- Title inspector modal -->
-  <dialog class="inspector-dialog" data-poster-modal aria-label="Title source inspector">
-    <div class="inspector-body">
-      <img class="inspector-poster" src="assets/posters/p01.webp" alt="" width="320" height="480" data-modal-poster>
-      <div class="inspector-info">
-        <div class="inspector-top">
-          <div>
-            <h3 class="inspector-title" data-modal-title>Title</h3>
-            <p class="inspector-meta" data-modal-meta>2026 · Movie · 1080p</p>
-          </div>
-          <button class="btn btn-sm" type="button" data-modal-close>Close</button>
-        </div>
-
-        <div class="source-table" data-modal-sources></div>
-
-        <div class="inspector-actions">
-          <button class="btn btn-sm" type="button" data-modal-prev>Prev title</button>
-          <button class="btn btn-sm" type="button" data-modal-next>Next title</button>
-          <a
-            class="btn btn-primary btn-sm"
-            data-live-apk-link
-            href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.20/MultiMovies.apk"
-          >Stream in APK</a>
         </div>
       </div>
     </div>
-  </dialog>
 
-  <script type="module" src="scripts/app.js"></script>
-</body>
+    <!-- 5. Measured Wordmark Closing -->
+    <footer class="closing">
+      <div class="closing__meta hud">
+        <span>MULTIMOVIES ANDROID · COM.MULTIMOVIES.APP</span>
+        <span>OMNI 1.2 FLASH · NANO BANANA 3 · THREE SOURCE CATALOGS</span>
+      </div>
+      <div class="closing__wordmark-box">
+        <span class="wordmark" data-fit-wordmark>MULTIMOVIES</span>
+      </div>
+    </footer>
+
+    <script type="module" src="scripts/app.js?v=9"></script>
+  </body>
 </html>
