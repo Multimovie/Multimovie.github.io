@@ -329,6 +329,11 @@ async function hydrateReleaseMetadata() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const apk = (data.assets || []).find((a) => a.name && a.name.endsWith('.apk'));
+    if (!apk?.browser_download_url || !/^sha256:[a-f0-9]{64}$/i.test(apk.digest || '')) {
+      throw new Error('Incomplete APK metadata');
+    }
+    const shaText = document.querySelector('[data-sha-text]');
+    if (shaText) shaText.textContent = apk.digest.slice(7);
     const tag = data.tag_name || brand.versionFallback;
     const sizeKb = apk?.size ? Math.round(apk.size / 1024) : null;
     const sizeLabel = apk?.size ? `${sizeKb} KB (${apk.size.toLocaleString('en-US')} bytes)` : brand.sizeFallback;
@@ -338,7 +343,7 @@ async function hydrateReleaseMetadata() {
     if (heroCta) heroCta.textContent = `Get APK · ${tag}`;
     if (heroLeft && sizeKb) heroLeft.textContent = `${MOVIE_POSTERS.length} FILMS · ${sizeKb} KB APK`;
     if (installCta) installCta.textContent = `Download MultiMovies ${tag} APK`;
-    if (specTag) specTag.textContent = `${tag} (${brand.buildFallback})`;
+    if (specTag) specTag.textContent = tag === brand.versionFallback ? `${tag} (${brand.buildFallback})` : tag;
     if (specSize) specSize.textContent = sizeLabel;
     if (notesTitle) notesTitle.textContent = `${tag} Liquid Glass Shell`;
     apkLinks.forEach((a) => (a.href = url));
