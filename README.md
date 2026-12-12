@@ -1,12 +1,12 @@
 # MultiMovies Official Website
 
-Mobile-first 3D curved poster wall and `v3.32` APK download page for **MultiMovies for Android** (`com.multimovies.app`), published at [https://multimovie.github.io/](https://multimovie.github.io/).
+Mobile-first 3D curved poster wall and `v3.33` APK download page for **MultiMovies for Android** (`com.multimovies.app`), published at [https://multimovie.github.io/](https://multimovie.github.io/).
 
 ## Highlights
 - **3D gallery ([gallery.js](scripts/gallery.js))** uses Three.js and GSAP ScrollTrigger to carry 126 indexed titles from a curved wall into a filmstrip. Drag in any direction or use the arrow keys and Enter. On touchscreens, swipe on the lower scroll strip or tap Scroll down to reach the reel. Pinch zoom and vertical scrolling remain native. Reduced motion and unavailable WebGL use scrollable HTML galleries.
-- **Corner Download APK Button (`index.html`, `styles/main.css`)**: Fixed top-right accent pill (`Download APK v3.32`, hydrated with the live GitHub release tag) accessible across mobile and desktop screens.
+- **Corner Download APK Button (`index.html`, `styles/main.css`)**: Fixed top-right accent pill (`Download APK v3.33`, hydrated with the live GitHub release tag) accessible across mobile and desktop screens.
 - **Interactive Tap-to-Inspect Poster Sheet & Sideways Reel (`#reel`)**: Tap any curved poster or sideways reel card to compare listed stream qualities across providers.
-- **Verified v3.32 APK Release (`#install`)**: Synced live with GitHub Releases (`munnighosh965-droid/multimovies`), bundling `v3.32` (`Build 45`, `12.6 MB / 13,171,410 bytes`, SHA-256) and real in-app screenshots.
+- **Verified v3.33 APK Release (`#install`)**: Synced live with GitHub Releases (`munnighosh965-droid/multimovies`), bundling `v3.33` (`Build 46`, `95.85 MB / 95,845,201 bytes`, SHA-256) and real in-app screenshots.
 
 ## Local preview
 

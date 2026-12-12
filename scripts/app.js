@@ -1,4 +1,4 @@
-import { SITE_CONTENT } from './content.js?v=45';
+import { SITE_CONTENT } from './content.js?v=46';
 import { MOVIE_POSTERS } from './posters.js?v=10';
 import { fitText } from './scroll-engine.js?v=16';
 const $ = (q) => document.querySelector(q);
@@ -154,10 +154,10 @@ function setupCopyChecksum() {
 
 function formatApkSize(bytes) {
   if (!Number.isFinite(bytes) || bytes <= 0) return brand.sizeFallback;
-  if (bytes >= 1048576) {
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB (${bytes.toLocaleString('en-US')} bytes)`;
+  if (bytes >= 1000000) {
+    return `${(bytes / 1000000).toFixed(2)} MB (${bytes.toLocaleString('en-US')} bytes)`;
   }
-  return `${Math.round(bytes / 1024)} KB (${bytes.toLocaleString('en-US')} bytes)`;
+  return `${Math.round(bytes / 1000)} KB (${bytes.toLocaleString('en-US')} bytes)`;
 }
 
 async function hydrateReleaseMetadata() {
@@ -214,7 +214,7 @@ hint.onclick = () => (hint.hidden = true);
 wall.addEventListener('pointerdown', hint.onclick);
 reduced.onchange = () => location.reload();
 if (!reduced.matches && window.ScrollTrigger && window.gsap) {
-  import('./gallery.js?v=45')
+  import('./gallery.js?v=46')
     .then(({ mount }) => {
       scene = mount(MOVIE_POSTERS, open, () => {
         scene = null;
