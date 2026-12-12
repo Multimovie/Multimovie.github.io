@@ -2,16 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>document.documentElement.classList.add('js')</script>
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
-    />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#05070c" />
-    <title>MultiMovies for Android — v3.20 APK &amp; Curved Poster Wall</title>
+    <title>MultiMovies for Android — v3.26 APK &amp; Curved Poster Wall</title>
     <meta
       name="description"
-      content="Download MultiMovies v3.20 for Android. 3D curved poster wall with 126+ indexed titles from HDPlay4u, MovieNation, and MultiMovies — no popups, no ads."
+      content="Download MultiMovies v3.26 for Android. 3D curved poster wall with 126+ indexed titles from HDPlay4u, MovieNation, and MultiMovies — no popups, no ads."
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://multimovie.github.io/" />
@@ -20,16 +19,16 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MultiMovies" />
     <meta property="og:url" content="https://multimovie.github.io/" />
-    <meta property="og:title" content="MultiMovies for Android — v3.20 APK" />
+    <meta property="og:title" content="MultiMovies for Android — v3.26 APK" />
     <meta
       property="og:description"
-      content="Download MultiMovies v3.20 for Android. Browse 126+ titles from HDPlay4u, MovieNation, and MultiMovies, and watch with ad-free playback."
+      content="Download MultiMovies v3.26 for Android. Browse 126+ titles from HDPlay4u, MovieNation, and MultiMovies, and watch with ad-free playback."
     />
     <meta property="og:image" content="https://multimovie.github.io/assets/screen-home.webp" />
     <meta property="og:image:alt" content="MultiMovies Android Home feed with source badges" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="MultiMovies for Android — v3.20 APK" />
+    <meta name="twitter:title" content="MultiMovies for Android — v3.26 APK" />
     <meta
       name="twitter:description"
       content="MultiMovies APK for Android. Offline-bundled posters, three source catalogs, and playback without popups."
@@ -43,10 +42,10 @@
         "name": "MultiMovies",
         "operatingSystem": "Android 8.0+",
         "applicationCategory": "EntertainmentApplication",
-        "softwareVersion": "3.20",
-        "fileSize": "12.4 MB",
+        "softwareVersion": "3.26",
+        "fileSize": "12.6 MB",
         "url": "https://multimovie.github.io/",
-        "downloadUrl": "https://github.com/munnighosh965-droid/multimovies/releases/download/v3.20/MultiMovies.apk",
+        "downloadUrl": "https://github.com/munnighosh965-droid/multimovies/releases/download/v3.26/MultiMovies.apk",
         "image": "https://multimovie.github.io/assets/app-icon-512.png",
         "screenshot": [
           "https://multimovie.github.io/assets/screen-home.webp",
@@ -62,44 +61,64 @@
     </script>
     <link rel="icon" type="image/png" href="assets/app-icon.png" />
     <link rel="apple-touch-icon" href="assets/app-icon-512.png" />
-    <style>html,body{background:#05070c;color:#f3f5fa;}</style>
+    <style>
+      html,
+      body {
+        background: #05070c;
+        color: #f3f5fa;
+      }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css" />
-    <link rel="stylesheet" href="styles/tokens.css?v=15" />
-    <link rel="stylesheet" href="styles/poster-wall.css?v=15" />
-    <link rel="stylesheet" href="styles/main.css?v=15" />
-    <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js" defer></script>
+    <link rel="stylesheet" href="styles/tokens.css?v=39" />
+    <link rel="stylesheet" href="styles/poster-wall.css?v=39" />
+    <link rel="stylesheet" href="styles/main.css?v=39" />
+    <script defer src="vendor/gsap.js"></script>
+    <script defer src="vendor/ScrollTrigger.js"></script>
   </head>
   <body>
     <!-- Fixed Top-Right Corner Download Button -->
     <a
       class="corner-download"
       data-live-apk-link
-      href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.20/MultiMovies.apk"
+      href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.26/MultiMovies.apk"
       download
     >
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 4.5v10m0 0l-3.8-3.8M12 14.5l3.8-3.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M5 17.5v1.3A1.7 1.7 0 006.7 20.5h10.6a1.7 1.7 0 001.7-1.7v-1.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+        <path
+          d="M12 4.5v10m0 0l-3.8-3.8M12 14.5l3.8-3.8"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M5 17.5v1.3A1.7 1.7 0 006.7 20.5h10.6a1.7 1.7 0 001.7-1.7v-1.3"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+        />
       </svg>
-      <span data-hero-cta-label>Download APK v3.20</span>
+      <span data-hero-cta-label>Download APK v3.26</span>
     </a>
 
     <main>
+      <a class="skip" href="#install">Skip to download</a>
       <!-- 1. HERO: Fixed-Zoom 3D Curved Poster Wall -->
       <section class="stage stage--rotunda" id="rotunda" aria-label="Interactive curved poster wall">
         <div class="stage__pin">
           <div
             class="hero-wall-stage"
             data-hero-wall
-            tabindex="0"
-            aria-label="3D poster wall. Swipe to explore, tap a poster for details."
+            tabindex="-1"
+            aria-label="3D poster wall. Drag in any direction or use arrow keys. Tap or press Enter for details."
           ></div>
+          <div class="wall-scroll"><a href="#reel">Scroll down ↓</a></div>
+          <button class="hint">Drag to explore · Tap for details　×</button>
           <div class="rotunda-vignette" aria-hidden="true"></div>
         </div>
       </section>
@@ -115,15 +134,15 @@
       <section class="release-band" id="install" aria-label="Download MultiMovies">
         <div class="release-band__wrap">
           <div class="release-grid">
-            <article class="release-card" data-reveal style="--i: 0">
+            <article class="release-card" data-panel style="--i: 0">
               <div class="release-cta-row">
                 <a
                   class="pill-btn pill-btn--primary"
                   data-live-apk-link
-                  href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.20/MultiMovies.apk"
+                  href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.26/MultiMovies.apk"
                   download
                 >
-                  <span data-install-cta>Download MultiMovies v3.20 APK</span>
+                  <span data-install-cta>Download MultiMovies v3.26 APK</span>
                 </a>
                 <button type="button" class="pill-btn" data-copy-sha>
                   <span data-copy-label>Copy SHA-256</span>
@@ -132,7 +151,9 @@
 
               <div class="checksum-box">
                 <p class="checksum-label">SHA-256 signature</p>
-                <p class="checksum-code" data-sha-text>ee712851b5459eb2c2188282f16c33e3bd5f549b1ece68b77af984d58ca0ea84</p>
+                <p class="checksum-code" data-sha-text>
+                  cf5c78ae9f6625bfdd98101fa883686479b1df18ceb2298a2122bfd1d6a3d595
+                </p>
               </div>
 
               <dl class="spec-list">
@@ -142,11 +163,11 @@
                 </div>
                 <div class="spec-item">
                   <dt>Release Tag</dt>
-                  <dd data-spec-tag>v3.20 (Build 33)</dd>
+                  <dd data-spec-tag>v3.26 (Build 39)</dd>
                 </div>
                 <div class="spec-item">
                   <dt>Binary Size</dt>
-                  <dd data-spec-size>12.4 MB (12,978,541 bytes)</dd>
+                  <dd data-spec-size>12.6 MB (13,163,140 bytes)</dd>
                 </div>
                 <div class="spec-item">
                   <dt>Home Sources</dt>
@@ -155,12 +176,16 @@
               </dl>
             </article>
 
-            <aside class="release-card" data-reveal style="--i: 1">
+            <aside class="release-card" data-panel style="--i: 1">
               <div>
-                <h3 class="step-title" data-notes-title>v3.20 interface</h3>
+                <h3 class="step-title" data-notes-title>v3.26 interface</h3>
                 <p class="card-caption">Home and player screens from the app</p>
               </div>
 
+              <div class="device" aria-label="Drag to rotate phone"></div>
+              <div class="modes">
+                <button aria-pressed="true">Home</button><button aria-pressed="false">Player</button>
+              </div>
               <div class="app-proof-strip">
                 <div class="app-proof-tile">
                   <img
@@ -185,7 +210,11 @@
               </div>
 
               <div class="card-foot">
-                <a href="https://github.com/munnighosh965-droid/multimovies/releases" target="_blank" rel="noopener noreferrer">
+                <a
+                  href="https://github.com/munnighosh965-droid/multimovies/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   View GitHub releases
                 </a>
                 <span>V2 + V3 signed</span>
@@ -199,6 +228,7 @@
     <!-- Poster Inspector Modal -->
     <div
       class="poster-modal"
+      inert
       data-poster-modal
       role="dialog"
       aria-modal="true"
@@ -213,9 +243,18 @@
           <div class="poster-sheet__head">
             <div>
               <p class="poster-sheet__meta" data-inspector-meta>01 / 126 · MovieNation</p>
-              <h3 id="inspector-title" class="poster-sheet__title" data-inspector-title>Ramayana: Rise of a Legend</h3>
+              <h3 id="inspector-title" class="poster-sheet__title" data-inspector-title>
+                Ramayana: Rise of a Legend
+              </h3>
             </div>
-            <button type="button" class="poster-sheet__close" data-inspector-close aria-label="Close poster inspector">&times;</button>
+            <button
+              type="button"
+              class="poster-sheet__close"
+              data-inspector-close
+              aria-label="Close poster inspector"
+            >
+              &times;
+            </button>
           </div>
 
           <p class="poster-sheet__sources">
@@ -226,7 +265,7 @@
             <a
               class="pill-btn pill-btn--primary"
               data-live-apk-link
-              href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.20/MultiMovies.apk"
+              href="https://github.com/munnighosh965-droid/multimovies/releases/download/v3.26/MultiMovies.apk"
               download
             >
               Watch via APK
@@ -244,13 +283,13 @@
     <footer class="closing">
       <div class="closing__meta">
         <span>Android · com.multimovies.app</span>
-        <span>355 bundled posters · three source catalogs · v3.20</span>
+        <span>355 bundled posters · three source catalogs · v3.26</span>
       </div>
       <div class="closing__wordmark-box">
         <span class="wordmark" data-fit-wordmark>MultiMovies</span>
       </div>
     </footer>
 
-    <script type="module" src="scripts/app.js?v=15"></script>
+    <script type="module" src="scripts/app.js?v=39"></script>
   </body>
 </html>

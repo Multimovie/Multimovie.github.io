@@ -1,9 +1,10 @@
-import { SITE_CONTENT } from './content.js?v=12';
+import { SITE_CONTENT } from './content.js?v=39';
 import { MOVIE_POSTERS } from './posters.js?v=10';
-import { clamp, range } from './scroll-math.js?v=7';
-import { drive, fitText, startScroll, watchReveals } from './scroll-engine.js?v=7';
-import { mountCurvedWall } from './poster-wall.js?v=13';
-
+import { fitText } from './scroll-engine.js?v=16';
+const $ = (q) => document.querySelector(q);
+const wall = $('[data-hero-wall]');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let scene, origin;
 const { brand } = SITE_CONTENT;
 
 function setupPosterInspector() {
@@ -36,44 +37,64 @@ function setupPosterInspector() {
     }
   };
 
-  const openPoster = (idx = 0) => {
+  function openPoster(idx, button) {
+    origin = button;
     renderPoster(idx);
+    modal.inert = false;
+    $('main').inert = true;
+    $('footer').inert = true;
+    document.documentElement.style.overflow = 'hidden';
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
-  };
+    closeBtn.focus({ preventScroll: true });
+    scene?.lift(idx);
+  }
 
-  const close = () => {
+  function close() {
+    if (modal.inert) return;
+    scene?.returnCard();
+    modal.inert = true;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
-  };
+    $('main').inert = $('footer').inert = false;
+    document.documentElement.style.overflow = '';
+    (scene ? wall : origin)?.focus({ preventScroll: true });
+  }
 
-  closeBtn?.addEventListener('click', close);
-  modal.addEventListener('click', (e) => {
+  function step(dir) {
+    renderPoster(current + dir);
+    scene?.step(dir);
+    if (!reduced.matches) {
+      img.getAnimations().forEach((a) => a.cancel());
+      img.animate(
+        [
+          { transform: 'translateX(' + dir * 45 + '%)', opacity: 0.25 },
+          { transform: 'none', opacity: 1 },
+        ],
+        { duration: 240 },
+      );
+    }
+  }
+  closeBtn.onclick = close;
+  modal.onclick = (e) => {
     if (e.target === modal) close();
-  });
-  prevBtn?.addEventListener('click', () => renderPoster(current - 1));
-  nextBtn?.addEventListener('click', () => renderPoster(current + 1));
+  };
+  prevBtn.onclick = () => step(-1);
+  nextBtn.onclick = () => step(1);
   window.addEventListener('keydown', (e) => {
-    if (!modal.classList.contains('is-open')) return;
+    if (modal.inert) return;
     if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') renderPoster(current - 1);
-    if (e.key === 'ArrowRight') renderPoster(current + 1);
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'Tab') {
+      const nodes = [...modal.querySelectorAll('button,a')];
+      e.preventDefault();
+      nodes[
+        (nodes.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1) + nodes.length) % nodes.length
+      ].focus();
+    }
   });
-
   return openPoster;
-}
-
-function setupHeroExploreWall(openPoster) {
-  const heroStage = document.querySelector('[data-hero-wall]');
-  if (!heroStage) return;
-
-  const lockedZoom = window.innerWidth < 768 ? 0.71 : 0.78;
-  mountCurvedWall({
-    stage: heroStage,
-    posters: MOVIE_POSTERS,
-    lockedZoom,
-    onSelect: (_item, idx) => openPoster(idx),
-  });
 }
 
 function buildReelCards(openPoster) {
@@ -101,43 +122,8 @@ function buildReelCards(openPoster) {
     `;
     li.querySelector('.reel__cap').textContent = item.title;
     li.querySelector('img').alt = `${item.title} poster`;
-    li.querySelector('[data-open-poster]')?.addEventListener('click', () => openPoster(i));
+    li.querySelector('[data-open-poster]')?.addEventListener('click', (e) => openPoster(i, e.currentTarget));
     track.appendChild(li);
-  });
-}
-
-function setupReelStage() {
-  const stageEl = document.getElementById('reel');
-  if (!stageEl) return;
-
-  const track = stageEl.querySelector('[data-reel-track]');
-  const cards = [...stageEl.querySelectorAll('[data-reel-card]')];
-  const imgs = cards.map((card) => card.querySelector('img'));
-
-  drive(stageEl, (p, _rect, _vh, reduced) => {
-    const vw = window.innerWidth;
-    const focus = vw < 768 ? 0.5 : 0.62;
-    const k = range(p, 0.04, 0.96);
-    const lastW = cards[cards.length - 1]?.offsetWidth || 0;
-    const travel = Math.max(0, track.offsetLeft + track.scrollWidth - lastW / 2 - vw * focus);
-    track.style.transform = `translate3d(${(-k * travel).toFixed(1)}px, 0, 0)`;
-
-    const rects = cards.map((card) => card.getBoundingClientRect());
-
-    rects.forEach((rect, i) => {
-      const off = (rect.left + rect.width / 2 - vw * focus) / vw;
-      const absOff = Math.abs(off);
-      const atten = clamp(absOff * 1.55);
-
-      cards[i].style.opacity = String(1 - atten * 0.52);
-      cards[i].style.transform = `scale(${(1 - atten * 0.07).toFixed(4)})`;
-
-      if (imgs[i]) {
-        imgs[i].style.transform = reduced
-          ? 'none'
-          : `translate3d(${(off * -42).toFixed(1)}px, 0, 0) scale(1.12)`;
-      }
-    });
   });
 }
 
@@ -153,7 +139,12 @@ function setupCopyChecksum() {
       await navigator.clipboard.writeText(value);
       if (label) label.textContent = 'SHA-256 Copied';
     } catch {
-      if (label) label.textContent = 'Select SHA Below';
+      const range = document.createRange();
+      range.selectNodeContents(shaEl);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      if (label) label.textContent = 'SHA-256 selected';
     }
     setTimeout(() => {
       if (label) label.textContent = 'Copy SHA-256';
@@ -205,48 +196,29 @@ async function hydrateReleaseMetadata() {
   }
 }
 
-function lockZoomGestures() {
-  const preventDefault = (e) => e.preventDefault();
-
-  // iOS/iPadOS Safari gesture events and trackpad pinch (reported as ctrl+wheel).
-  document.addEventListener('gesturestart', preventDefault, { passive: false });
-  document.addEventListener('gesturechange', preventDefault, { passive: false });
-  document.addEventListener('gestureend', preventDefault, { passive: false });
-  window.addEventListener(
-    'wheel',
-    (e) => {
-      if (e.ctrlKey) e.preventDefault();
-    },
-    { passive: false },
-  );
-
-  // Safety net for browsers that ignore the viewport lock.
-  document.addEventListener(
-    'touchmove',
-    (e) => {
-      if (e.touches.length > 1) e.preventDefault();
-    },
-    { passive: false },
-  );
-}
-
-function init() {
-  lockZoomGestures();
-  startScroll();
-  watchReveals(document);
-  const openPoster = setupPosterInspector();
-  setupHeroExploreWall(openPoster);
-  buildReelCards(openPoster);
-  setupReelStage();
-  setupCopyChecksum();
-  hydrateReleaseMetadata();
-
-  const wordmark = document.querySelector('[data-fit-wordmark]');
-  if (wordmark) fitText(wordmark);
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init, { once: true });
-} else {
-  init();
+const open = setupPosterInspector();
+buildReelCards(open);
+setupCopyChecksum();
+hydrateReleaseMetadata();
+fitText($('[data-fit-wordmark]'));
+MOVIE_POSTERS.forEach((item, i) => {
+  const button = document.createElement('button');
+  button.innerHTML = '<img loading="lazy" alt="">';
+  button.firstChild.src = item.poster;
+  button.firstChild.alt = item.title;
+  button.onclick = () => open(i, button);
+  wall.append(button);
+});
+const hint = $('.hint');
+hint.onclick = () => (hint.hidden = true);
+wall.addEventListener('pointerdown', hint.onclick);
+reduced.onchange = () => location.reload();
+if (!reduced.matches && window.ScrollTrigger && window.gsap) {
+  import('./gallery.js?v=39')
+    .then(({ mount }) => {
+      scene = mount(MOVIE_POSTERS, open, () => {
+        scene = null;
+      });
+    })
+    .catch(() => document.documentElement.classList.remove('cinema'));
 }

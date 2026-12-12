@@ -1,9 +1,13 @@
 # MultiMovies Official Website
 
-Mobile-first 3D curved poster wall and `v3.20` APK download page for **MultiMovies for Android** (`com.multimovies.app`), published at [https://multimovie.github.io/](https://multimovie.github.io/).
+Mobile-first 3D curved poster wall and `v3.26` APK download page for **MultiMovies for Android** (`com.multimovies.app`), published at [https://multimovie.github.io/](https://multimovie.github.io/).
 
 ## Highlights
-- **Fixed Curved Poster Hero ([poster-wall.js](scripts/poster-wall.js))**: Opens full-screen into a swipe-to-glide 3D curved grid (`0.71` mobile / `0.78` desktop locked zoom) mapping all **126 merged `HDPlay4u`, `MovieNation`, and `MultiMovies` posters**. Site-wide pinch/double-tap zoom is disabled with the viewport lock plus touch/gesture guards, keeping the wall and page at their intended scale.
-- **Corner Download APK Button (`index.html`, `styles/main.css`)**: Fixed top-right accent pill (`Download APK v3.20`, hydrated with the live GitHub release tag) accessible across mobile and desktop screens.
+- **3D gallery ([gallery.js](scripts/gallery.js))** uses Three.js and GSAP ScrollTrigger to carry 126 indexed titles from a curved wall into a filmstrip. Drag in any direction or use the arrow keys and Enter. On touchscreens, swipe on the lower scroll strip or tap Scroll down to reach the reel. Pinch zoom and vertical scrolling remain native. Reduced motion and unavailable WebGL use scrollable HTML galleries.
+- **Corner Download APK Button (`index.html`, `styles/main.css`)**: Fixed top-right accent pill (`Download APK v3.26`, hydrated with the live GitHub release tag) accessible across mobile and desktop screens.
 - **Interactive Tap-to-Inspect Poster Sheet & Sideways Reel (`#reel`)**: Tap any curved poster or sideways reel card to compare listed stream qualities across providers.
-- **Verified v3.20 APK Release (`#install`)**: Synced live with GitHub Releases (`munnighosh965-droid/multimovies`), bundling `v3.20` (`Build 33`, `12.4 MB / 12,978,541 bytes`, SHA-256) and real in-app screenshots.
+- **Verified v3.26 APK Release (`#install`)**: Synced live with GitHub Releases (`munnighosh965-droid/multimovies`), bundling `v3.26` (`Build 39`, `12.6 MB / 13,163,140 bytes`, SHA-256) and real in-app screenshots.
+
+## Local preview
+
+Run `python -m http.server 8056 --bind 127.0.0.1` from this directory and visit http://127.0.0.1:8056/. No build step is required. Serve the repository root on GitHub Pages. Three.js 0.160.1 and GSAP 3.13.0 are local in `vendor/`. Google Fonts and release metadata use network requests with local fallbacks.
