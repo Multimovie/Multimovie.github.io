@@ -1,4 +1,4 @@
-import { SITE_CONTENT } from './content.js?v=41';
+import { SITE_CONTENT } from './content.js?v=43';
 import { MOVIE_POSTERS } from './posters.js?v=10';
 import { fitText } from './scroll-engine.js?v=16';
 const $ = (q) => document.querySelector(q);
@@ -214,7 +214,7 @@ hint.onclick = () => (hint.hidden = true);
 wall.addEventListener('pointerdown', hint.onclick);
 reduced.onchange = () => location.reload();
 if (!reduced.matches && window.ScrollTrigger && window.gsap) {
-  import('./gallery.js?v=41')
+  import('./gallery.js?v=43')
     .then(({ mount }) => {
       scene = mount(MOVIE_POSTERS, open, () => {
         scene = null;
