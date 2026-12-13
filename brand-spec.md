@@ -8,4 +8,4 @@
 - Ground: `#05070c` / `#0b0e16` (`#0e131e` cards)
 - Accent: `#e50922`
 - Typography: `Inter` · `Inter Tight` (display wordmark) · system `monospace` (checksums only)
-- Release Fallback: `v3.36` (`Build 49`, `95.85 MB / 95,845,201 bytes`)
+- Release Fallback: `v3.37` (`Build 50`, `95.85 MB / 95,845,201 bytes`)
